@@ -549,6 +549,12 @@ people get the general body (`docs/OPEN_DECISIONS.md`).
 
 ---
 
+**Two experiments, two questions (the creator, 29 November 2026):** "I think it would be 2 different experiment like we did
+before one acl and one is cradle right". Inheriting a language is itself cumulative (no child invents English), so the
+goal splits in two: **Cradle** tests whether a mind can *learn* a language and culture that others already have (the
+agent raised among English-speaking AI people); **ACL** tests whether a world can *invent* one from nothing. The
+individual mind needs the first; the world needs the second, once, over generations.
+
 ## Rules that never change
 
 These hold at every stage, whatever the results:
