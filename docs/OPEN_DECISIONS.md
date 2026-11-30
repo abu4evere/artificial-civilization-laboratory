@@ -392,3 +392,10 @@ The assistant's reading, for the creator to decide later (nothing is built):
 - To decide at the review: whether ACL's people get Mind Lab's Standard Body (raw senses, feelings, move, use, operate,
   and a meaning-free signal action) in a copy of nature first, and whether `acl/information.py`'s hand-written telling
   gives way to free signals in that copy. Nature stays frozen until then; nothing is changed now.
+
+## When to move parts of Mind Lab / ACL to C++ (the creator, 29 Nov 2026: "you gotta tell that exact moment when we need C++")
+Python + numpy stays for research. The assistant tells the creator as soon as any of these holds: (1) a study would need
+more than about 2 weeks of runs on the machines available and profiling shows the slow parts cannot be sped up inside
+Python; (2) a robot body or anything real-time; (3) ACL or the Atlas moves to a game engine; (4) the brain design is
+stable and long ACL runs begin; (5) memory, not processor time, limits runs per machine. A C++ version would not repeat
+Python bit for bit: it would be a new version with re-run baselines.
