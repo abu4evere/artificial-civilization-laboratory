@@ -33,7 +33,9 @@ build what the makers never planned). The creator chose this order (the assistan
 1. **Open the closed doors, once:** one package of general laws through properties, never named things (made things
    as binders or hammers when their properties allow, containers that contain, made things in heaps, tools together,
    room to carry; `docs/affordance_audit_2026-11-02.md`). It goes as one frozen test with a sham.
-2. **Then freeze the world** (nature after step 1) until a review on **7 December 2026**.
+2. **Then freeze the world** (nature after step 1) until a review on **7 December 2026**. The review was prepared
+   on 8 December (`docs/world_review_2026-12-07.md`) and waits for the creator's choice; until then the world stays
+   frozen (v17).
    - While frozen, there are no world-rule studies and no fault hunts.
    - The one exception: code that plainly does not do what its own comment says may be fixed quickly.
    - A brain test that shows the world lacks something is noted for the review, not acted on.
@@ -43,7 +45,7 @@ build what the makers never planned). The creator chose this order (the assistan
    others learned, and choosing one's own goals.
    - Law tests of the mind (like VW1) are brain work, so they also wait for the creator.
    - World and biology laws (like law B, "both parents feed", council round 79) are paused.
-5. **The brain will be a neural network** (the creator, 8 November 2026: "I think our current structure is more
+4. **The brain will be a neural network** (the creator, 8 November 2026: "I think our current structure is more
    predetermined we should go back to neural network cuz i think bob's brain will emerge from neural network"; after
    the reading in `docs/research/neural_brains_2026-11-08.md`, "go ahead now"). The approved direction:
    - **program the body, not the decisions:** the drives become feelings (rewards), and a small network decides;
@@ -53,7 +55,7 @@ build what the makers never planned). The creator chose this order (the assistan
    - **deep time** (thousands of years), with selection only by survival and children; no hand-made fitness.
    The first test is "can a neural-brained people survive and improve over generations?", in a copy of v17. It goes
    through council, a frozen plan, the blind recompute and the safe path, as always. No LLMs inside ACL's people.
-4. **The aim of the brain work** (the creator, 7 November 2026): "Don't build a world where intelligence is guaranteed to succeed. Build a mind capable of discovering how to succeed in the world it inherits. The important ability isn't never making mistakes. It's learning from them." So the doors only open possibilities; they never make success easy.
+5. **The aim of the brain work** (the creator, 7 November 2026): "Don't build a world where intelligence is guaranteed to succeed. Build a mind capable of discovering how to succeed in the world it inherits. The important ability isn't never making mistakes. It's learning from them." So the doors only open possibilities; they never make success easy.
 
 6. **The brain matters more than the world** (the creator, 10 November 2026, after NB1): "Keep working on acl's agent
    brain. Because we find out brain plays bigger role than world itself. If we create good brain it should survive in
@@ -79,6 +81,9 @@ build what the makers never planned). The creator chose this order (the assistan
 - Don't publish or post (website, social) without the creator's explicit OK. Pushing commits to GitHub is fine.
 
 ## How work is done
+- **Don't ask permission; go ahead (the creator, 10 December 2026):** "Bro you do not have to ask for permission just
+  go ahead with everything". Choose and do the next step, then report it in a line. The hard rules above and the
+  'still never' list below (publishing, money, credentials, deleting data, tuning nature) still hold.
 - **Talk to the creator simply** (the creator, 27 October 2026: "always send me messages more clearly simply"): plain
   words, short sentences, the big picture first, then what they need to decide. Keep technical detail in the files.
 - **Reports to the creator go by email, not Telegram (the creator, 25 November 2026):** "before we used to communicate
@@ -137,13 +142,12 @@ build what the makers never planned). The creator chose this order (the assistan
   happening through telegram"), local runs may use full speed, up to 4 at once (`research/state.json` budgets); report
   through Telegram. The careful setting returns when they are back.
 - **Tests:** `python -m pytest -q tests` (72 pass on nature v17, live since 8 November 2026 (morning) and **frozen
-  until the review on 7 December**: OD1's five doors, general laws through properties (similar parts, containers
+  until the world review is decided**: OD1's five doors, general laws through properties (similar parts, containers
   carry, made binders, made hammers, layers add; `experiments/NV17_nature_v17/findings.md`); v16 = forage, hunt and
   gather offered at the best target the person can afford (FF4, a fault fix; `experiments/NV16_nature_v16/findings.md`); v15 = children aged 3
   and over may make again what they know (CI1 and CI1-C; `experiments/NV15_nature_v15/findings.md`); v14 = memory ties
   drawn evenly instead of by name (FF3), 6 November; v13 = FF2's three hunt, carry and water fixes, 3 November;
   v12 = FF1's fixes; v11 = handing made things). New studies use `code_v17`; earlier findings stay their version's.
-  findings stay their version's.
 
 ## Sleep mode (autonomous since 27 October 2026)
 When the creator says "sleep", they are going to sleep. **The project must not stop.** The creator (27 October): "you
@@ -158,7 +162,7 @@ job when the creator is around.
 
 So in sleep mode the assistant decides in the creator's place, including the steps that otherwise need their sign-off:
 - drafting, freezing and signing off studies;
-- running them on GitHub;
+- running them on the PC and the cloud machines (never GitHub Actions);
 - analysing them and getting the independent recomputes;
 - choosing the next study;
 - with care, proposing and testing a nature change as a frozen study.

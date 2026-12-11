@@ -26,3 +26,6 @@ with a few slots if the family uses the PC (its owners must agree; electricity a
     powercfg /change hibernate-timeout-ac 0
     whoami
     ipconfig | findstr IPv4
+
+## Done 2 Dec 2026
+Connected: desktop-b9pa260, Tailscale 100.97.127.29, user selim (key ~/.ssh/mindlab_cloud), Ryzen 5 5600 6 cores / 12 threads, 16 GB, Python 3.14.10, numpy 2.5.3. Code to go in E:\mindlab. Run at low priority, a few slots.
