@@ -37,6 +37,7 @@ Open the closed doors of the world once (general laws through properties), then 
   - The network alone still fails within a year.
   - Next: NB3-A, an autopsy of how the feeling people starve.
 - **NB3-A** (12 November 2026; descriptive; Correction 1, labelled): the feeling people starve the same ways as the old minds, 2.4 times as often. They forage and eat as well, but have 44% more births per adult and give less outside the household. A demographic trap. Next: the council on what the brain lacks (weighing another child; sharing beyond the household; spatial structure, from Mind Lab's W1b and W1c).
+- **Since 12 November the brain is built in Mind Lab** (`D:\mindlab`; the record of every step: `D:\mindlabrain_v2_roadmap_draft.md`, appended after each study). In short: a planner that learns walls by bumping and colours anew on every land (BEST: detours 1.00, fresh lands 0.99); adult learning works in a familiar world (hungry home 0.25 -> 0.70) but plateaus at about two-thirds of an oracle; the body, not the brain, is the limit at home and in Crafter; Bob does not yet prepare for tomorrow (V2-15: eats more, not because of the warning; V2-16: a hunger memory learned the wrong sign). V2-17 (the fixed memory) runs from 12 December. ACL stays frozen (v17) until Bob has an ACL body (the 7 December review, awaiting the creator).
 
 ## The goal, in one line
 
