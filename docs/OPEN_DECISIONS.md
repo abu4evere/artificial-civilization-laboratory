@@ -4,7 +4,7 @@ Kept short and current by the assistant. `tools/project_status.py` prints the li
 the file named.
 
 - [ ] **After V2-17 (results about 14:00, 12 Dec): the next brain step.** Options in plain words: `docs/brain_next_options_2026-12-12.md` (A look back from the pain = V2-19 sketch; B evolution; C a sense of time; D the turning body = V2-18 draft). The cloud credits end about 19-20 Dec; later studies need the PCs or new machines.
-- [ ] **V2-18, a body that must turn (the creator's squeeze idea):** draft only, `D:\mindlabrain_v2\V218\questions_draft.md`; council, then the creator's yes.
+- [ ] **V2-18, a body that must turn (the creator's squeeze idea):** draft only, `D:\mindlab\brain_v2\V218\questions_draft.md`; council, then the creator's yes.
 - [ ] **An ACL body for Bob (scoping, read-only):** `docs/acl_body_scoping_2026-12-12.md`; stages S1 (one Bob among the old minds), S2 (a Bob band), S3 (a Bob people over deep time). Waits for the world review and a Bob who thinks about tomorrow.
 - [ ] **Website after each study:** `bob.html`'s 'Now' paragraph is out of date once V2-17 is in; an update is drafted then and published only on the creator's OK.
 - [ ] **The 7 December world review is ready** (prepared 8 Dec): the world blocked nothing (no brain study ran in ACL); Bob is not ready for ACL (25-step horizon, no ACL body). Choose A (keep frozen, fix the display fault, next review when Bob has an ACL body; recommended), B (unfreeze) or C (unfreeze the clock only) (`docs/world_review_2026-12-07.md`)
