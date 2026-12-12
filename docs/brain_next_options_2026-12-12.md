@@ -30,6 +30,16 @@ human measure to copy: people turn before a door narrower than 1.3 times their s
 - Good: a different wall (the body), with a clean published measure.
 - Risk: needs a new childhood (more computer time).
 
+## Also worth knowing
+- **Pain is a teacher, from Cradle (C2-P, final 18 Nov):** when a wrong try hurt, Cradle's children opened the puzzle
+  boxes more often in most groups (copying everyone: 0.10 -> 0.16 full boxes by day 30). Another project's evidence for
+  your idea; V2-17's ANTIC2R arm (anticipated hunger that hurts) tests the same principle for Bob.
+- **Cradle has been idle since 18 November** (its last study, C2-P). Its next rung waits for a faster-learning brain
+  from Mind Lab, or for your choice to restart it.
+- **V2-17's gate passed** (12 Dec, 06:31): the fixed memory now learns that autumn means hunger ahead, through the slow
+  trace of the season sense. One risk to watch: the felt hunger it produces is small (about 0.03-0.05 on a 0-1 scale in
+  late autumn), while the gate's behaviour test used 0.6; whether that small push is enough is what the main runs show.
+
 ## My suggestion (you decide)
 If V2-17 fails: **A** next (it targets the exact wall, in a small form), with **D** when we have computers again. **B**
 is the long-term road for ACL itself. If V2-17 works: test it in a harder world, then take it to ACL's people.
