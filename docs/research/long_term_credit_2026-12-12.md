@@ -2,7 +2,7 @@
 
 Why now: V2-15 found Bob's wall is credit over time (the winter's pain comes 165-365 steps after the moment to act), and
 V2-16 / V2-17 try a slow memory of hunger. These are the main published answers to the same problem. **What was read:**
-search records and abstracts only, no full texts. A source suggests; only a frozen study decides.
+search records and abstracts; for TVT also an automated summary of the full text (see below). A source suggests; only a frozen study decides.
 
 ## The three ideas
 1. **Temporal Value Transport (TVT).** Hung, C.-C., Lillicrap, T., Abramson, J., Wu, Y., Mirza, M., Carnevale, F.,
