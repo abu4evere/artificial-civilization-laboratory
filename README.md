@@ -36,7 +36,23 @@ before it runs, every world replays bit for bit, and every wrong guess stays in 
 | What decides whether a small world survives? | **How far people can see.** Halve sight: 49 of 64 worlds die; double it: 8. | [SA1](experiments/SA1_sensitivity/findings.md) |
 | Where does cumulative culture break? | **At the first hand-over.** About 1 useful invention in 10 is ever learned by anyone else. | [CA1](experiments/CA1_chain_audit/findings.md), [CA2](experiments/CA2_teaching_gates/findings.md), [CA3](experiments/CA3_opportunity/findings.md) |
 
-Website: **[abu4evere.github.io/artificial-civilization-laboratory](https://abu4evere.github.io/artificial-civilization-laboratory/)**. All 76 studies, with their predictions and results: [`experiments/INDEX.md`](experiments/INDEX.md).
+Website: **[abu4evere.github.io/artificial-civilization-laboratory](https://abu4evere.github.io/artificial-civilization-laboratory/)**. All of ACL's studies (about 190), with their predictions and results: [`experiments/INDEX.md`](experiments/INDEX.md).
+
+## Since November 2026: building the mind
+
+The worlds kept showing the same thing: the world was not the problem, the minds were. So ACL's world is frozen, and
+a mind is being built from scratch in a workshop called **Mind Lab**, one ability at a time. I call him **Bob**: a
+tiny neural network (a few hundred numbers, no language model) that learns only from his own life.
+
+- He learned to plan around walls by bumping into them (finds food behind a wall every time, up from 28%), and what
+  things mean on lands he has never seen (survives 99% of them).
+- As an adult he keeps learning: in a hungrier world his survival rose from 25% to 70% with no loss of old skills.
+- He cannot yet prepare for tomorrow. Given a warned winter, he learned to eat a little more always, not when warned,
+  the same habit ACL's people had. Finding out why is the current work.
+
+Plain-words summary: **[Bob's brain](https://abu4evere.github.io/artificial-civilization-laboratory/bob.html)**. Code and
+every study record: **[mindlab-brain](https://github.com/abu4evere/mindlab-brain)**.
+
 
 ## Read the story
 
