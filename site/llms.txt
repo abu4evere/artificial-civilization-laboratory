@@ -5,3 +5,6 @@
 - [ACL](https://abu4evere.github.io/artificial-civilization-laboratory/): the mission and the film
 - [Code and every experiment record](https://github.com/abu4evere/artificial-civilization-laboratory) (public; all rights reserved)
 - [The book: The World That Nobody Wrote, Part One](https://www.amazon.com/dp/B0HNVKRLFL)
+- [Bob's brain](https://abu4evere.github.io/artificial-civilization-laboratory/bob.html): Mind Lab, a small neural brain that learns only from its own life
+- [About the researcher](https://abu4evere.github.io/artificial-civilization-laboratory/about.html): Abdurashid Khudoyberdiev (also written Abdurashid Khudayberdiyev, Abdurashid Khudoyberdiyev, Abdurashid Khudayberdiev, Abdurashid Xudoyberdiyev)
+- [Mind Lab code and records](https://github.com/abu4evere/mindlab-brain)

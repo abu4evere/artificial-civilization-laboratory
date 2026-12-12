@@ -18,8 +18,14 @@ GITHUB = f"https://github.com/abu4evere/{REPO}"
 AMAZON = "https://www.amazon.com/dp/B0HNVKRLFL"
 NAME = "Artificial Civilization Laboratory (ACL)"
 AUTHOR = "Abdurashid Khudoyberdiev"
+# The same name in the spellings people use (the creator's passport, emails and introductions differ)
+AUTHOR_ALT = ["Abdurashid Khudayberdiyev", "Abdurashid Khudoyberdiyev", "Abdurashid Khudayberdiev",
+              "Abdurashid Xudoyberdiyev"]
+MINDLAB = "https://github.com/abu4evere/mindlab-brain"
+CRADLE = "https://github.com/abu4evere/cradle"
 TODAY = date.today().isoformat()
-OLD_PAGES = ["book.html", "method.html", "faq.html", "about.html",
+# about.html is a real page again (11 Dec 2026); the others stay tiny redirects so shared links do not break
+OLD_PAGES = ["book.html", "method.html", "faq.html",
              "findings/why-inventions-disappear.html", "findings/why-small-worlds-die-out.html"]
 
 TITLE = "Artificial Civilization Laboratory (ACL)"
@@ -29,7 +35,8 @@ DESCRIPTION = ("The Artificial Civilization Laboratory (ACL) is an artificial ci
 
 LD = [{"@context": "https://schema.org", "@type": "ResearchProject", "name": "Artificial Civilization Laboratory",
        "alternateName": ["ACL", "Artificial Civilization Lab"], "url": BASE, "description": DESCRIPTION,
-       "founder": {"@type": "Person", "name": AUTHOR}, "sameAs": [GITHUB]},
+       "founder": {"@type": "Person", "name": AUTHOR, "alternateName": AUTHOR_ALT, "url": BASE + "about.html"},
+       "sameAs": [GITHUB, MINDLAB]},
       {"@context": "https://schema.org", "@type": "Book", "name": "The World That Nobody Wrote, Part One",
        "alternativeHeadline": "How I Tried to Build a Civilization Instead of Simulating One",
        "author": {"@type": "Person", "name": AUTHOR}, "isbn": "9798163874385", "numberOfPages": 87,
@@ -65,7 +72,7 @@ HTML = f"""<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=36">
+<link rel="stylesheet" href="style.css?v=37">
 <script type="application/ld+json">{json.dumps(LD)}</script>
 </head>
 <body>
@@ -81,6 +88,7 @@ built to test whether civilization and intelligence can emerge from nature alone
 <nav class="actions" aria-label="ACL">
 <button class="act primary" type="button" id="play-film">Watch the film</button>
 <a class="act" href="{GITHUB}">Code and records</a>
+<a class="act" href="bob.html">Bob's brain</a>
 <a class="act" href="{AMAZON}">The book</a>
 </nav>
 </section>
@@ -88,7 +96,7 @@ built to test whether civilization and intelligence can emerge from nature alone
 <ul class="marks">
 <li>Agent-based simulation</li><li>Preregistered experiments</li><li>Open code and records</li>
 </ul>
-<p class="credit">An independent research project by {AUTHOR} <span class="photo-credit"><span class="sep">· </span>Background image: AI-generated</span></p>
+<p class="credit">An independent research project by <a href="about.html">{AUTHOR}</a> <span class="photo-credit"><span class="sep">· </span>Background image: AI-generated</span></p>
 </footer>
 </main>
 <dialog class="film" id="film" aria-label="The ACL film">
@@ -112,6 +120,156 @@ built to test whether civilization and intelligence can emerge from nature alone
 (HERE / "index.html").write_text(HTML, encoding="utf-8")
 
 
+# --------------------------------------------------------------------------------------------------------------------
+# Two reading pages (11 Dec 2026, the creator: "we should add our new things there"): Bob's brain, and the researcher.
+# The home page stays one screen; these are plain articles on the same parchment. Every number is from a final,
+# blind-recomputed study record (Mind Lab: brain_v2/*/findings.md; ACL: experiments/INDEX.md).
+def article(path, title, description, body, ld):
+    (HERE / path).write_text(f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{description}">
+<link rel="canonical" href="{BASE}{path}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="{BASE}{path}">
+<meta property="og:image" content="{BASE}img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<meta name="theme-color" content="#f4ecdf">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=37">
+<script type="application/ld+json">{json.dumps(ld)}</script>
+</head>
+<body class="reading">
+<nav class="crumbs"><a href="./">ACL</a> <span>/</span> <a href="bob.html">Bob's brain</a> <span>/</span> <a href="about.html">About</a></nav>
+<article class="sheet">
+{body}
+</article>
+<footer class="sheet-foot">An independent research project by <a href="about.html">{AUTHOR}</a> ·
+<a href="{GITHUB}">ACL code and records</a> · <a href="{MINDLAB}">Mind Lab code and records</a> · updated {TODAY}</footer>
+</body>
+</html>
+""", encoding="utf-8")
+
+
+BOB_DESC = ("Bob is a tiny neural network brain that learns only from its own life: no language model, no answers "
+            "written in. What it can do, what it cannot do yet, and how each step is tested.")
+article("bob.html", "Bob: building a mind one part at a time | ACL", BOB_DESC, f"""
+<header>
+<p class="kicker">Mind Lab · the brain behind ACL</p>
+<h1>Bob: building a mind one part at a time</h1>
+<p class="lede">ACL's people survived, found partners and lived for centuries, but they never built on what they
+learned: about nine in ten useful inventions died with the person who made them. The world was not the problem. The
+minds were. So in November 2026 I froze the world and started building a mind from scratch. I call him Bob.</p>
+</header>
+
+<h2>What Bob is</h2>
+<p>Bob is a very small neural network: a few hundred numbers, nothing like a large AI model, and <strong>no language
+model inside</strong>. He has a body that gets hungry and tired, eyes that see a little of the land around him, and a
+memory of the map he has seen. Nobody tells him what anything is. Even the colours change on every new land, so he has
+to learn again what is food and what is a wall. His knowledge lives in his numbers, and those numbers come from
+learning, never from being typed in.</p>
+<p>He is built in a workshop called <strong>Mind Lab</strong>, one ability at a time, each in a small fast world. Then
+he faces an outside exam he was never trained for (the Crafter game world), and in the end ACL itself.</p>
+
+<h2>What he can do now</h2>
+<ul>
+<li><strong>Plan around walls.</strong> He learned where he can and cannot go by bumping into things, and now finds
+food behind a wall every time (100%, up from 28% for the brain before).</li>
+<li><strong>Learn what things mean on a new land.</strong> He survives 99% of lands he has never seen.</li>
+<li><strong>Keep learning as an adult.</strong> Moved to a harder, hungrier world, his survival rose from 25% to 70%
+without losing his old skills.</li>
+<li><strong>Beat the forager I wrote by hand.</strong> In that hungry world my hand-written forager dies every time.
+Bob reaches about two-thirds of what a forager that sees everything can do.</li>
+</ul>
+
+<h2>What he cannot do yet</h2>
+<ul>
+<li><strong>Plan for tomorrow.</strong> In the latest finished study, winters came with a warning. Bob learned to eat a
+little more in general, but not to fill up when warned. A hand-written rule shows his body could survive the winter
+ten times as often; his brain did not learn it. This is the same wall ACL's people hit.</li>
+<li><strong>Choose goals of his own.</strong> He pursues the goals his body gives him, by new routes when the old ones
+are blocked, but he does not form new goals.</li>
+<li><strong>Learn a new world without losing the old one.</strong> In the outside exam, learning the new world wiped
+out his home skills unless part of his brain was protected.</li>
+</ul>
+
+<h2>Ideas from other researchers, tested</h2>
+<p>Some steps test published ideas directly. Following Michael Levin's proposal to test whether goals are an agent's
+own by disturbing it in new ways, Bob recovered from a silently broken move far more often than chance (31% against
+1%), mostly by persisting. Following Pierre-Yves Oudeyer's learning-progress curiosity, Bob learned his world faster
+but survived worse, because the signal paid him for repeating what he already knew; a corrected version helped, but
+not enough to beat his simpler curiosity.</p>
+
+<h2>How it is kept honest</h2>
+<ul>
+<li>Every study's plan and predictions are frozen before any data exists.</li>
+<li>Each plan is criticised by several AI models acting as a review panel before it is approved.</li>
+<li>Every key result is recomputed independently, without seeing the original analysis.</li>
+<li>Failures stay in the record. Most studies answer "no", and corrections are added openly, never rewritten.</li>
+</ul>
+<p>Across ACL, Mind Lab and Cradle (a sister project: can a learning child grow up among AI people?) there are now more
+than 250 pre-registered studies.</p>
+
+<h2>Now</h2>
+<p>Running in December 2026: <strong>hunger that remembers</strong>. Bob gets a small memory that learns, from his own
+life, how much hungrier than usual he is about to be, and feels that prediction as hunger now, so that the pain of last
+winter can teach him in autumn.</p>
+
+<p class="links"><a href="{MINDLAB}">Mind Lab code and every study record</a> · <a href="{GITHUB}">ACL code and
+records</a> · <a href="{CRADLE}">Cradle</a> · <a href="{AMAZON}">The book about ACL's first part</a></p>
+""", [{"@context": "https://schema.org", "@type": "Article", "headline": "Bob: building a mind one part at a time",
+       "description": BOB_DESC, "url": BASE + "bob.html", "dateModified": TODAY,
+       "author": {"@type": "Person", "name": AUTHOR, "alternateName": AUTHOR_ALT, "url": BASE + "about.html"},
+       "about": ["artificial intelligence", "neural networks", "cognitive architecture", "artificial life"]}])
+
+ABOUT_DESC = (f"{AUTHOR} is an independent researcher and student in New York who builds the Artificial Civilization "
+              "Laboratory (ACL) and Mind Lab, and wrote The World That Nobody Wrote.")
+article("about.html", f"{AUTHOR} | Artificial Civilization Laboratory", ABOUT_DESC, f"""
+<header>
+<p class="kicker">About</p>
+<h1>{AUTHOR}</h1>
+<p class="aka">Also written {", ".join(AUTHOR_ALT[:-1])} or {AUTHOR_ALT[-1]}</p>
+<p class="lede">I am a student at Borough of Manhattan Community College (CUNY) in New York, and an independent
+researcher. I want to know whether a mind that thinks for itself, and a culture that builds on itself, can grow from
+nothing but simple laws of nature, with no answers written in.</p>
+</header>
+
+<h2>Projects</h2>
+<ul>
+<li><strong><a href="./">Artificial Civilization Laboratory (ACL)</a></strong>: a world of early people where only
+nature is programmed. About 190 pre-registered studies so far.</li>
+<li><strong><a href="bob.html">Mind Lab</a></strong>: building Bob, a small neural brain that learns only from its own
+life, one ability at a time.</li>
+<li><strong><a href="{CRADLE}">Cradle</a></strong>: can a learning child keep up with an ordinary life among AI
+people?</li>
+<li><strong><a href="{AMAZON}">The World That Nobody Wrote, Part One</a></strong>: the book about ACL's first stage.</li>
+</ul>
+
+<h2>How I work</h2>
+<p>Every study is planned and frozen before any data, criticised by a panel of AI models, and recomputed
+independently. I use AI tools as assistants for coding, checking and review. The questions, decisions and direction are
+mine. Failures stay in the record.</p>
+
+<p class="links"><a href="https://github.com/abu4evere">GitHub</a> · <a href="{GITHUB}">ACL records</a> ·
+<a href="{MINDLAB}">Mind Lab records</a> · <a href="{AMAZON}">The book on Amazon</a></p>
+""", [{"@context": "https://schema.org", "@type": "ProfilePage", "url": BASE + "about.html", "dateModified": TODAY,
+       "mainEntity": {"@type": "Person", "name": AUTHOR, "alternateName": AUTHOR_ALT, "url": BASE + "about.html",
+                      "description": ABOUT_DESC,
+                      "affiliation": {"@type": "CollegeOrUniversity",
+                                      "name": "Borough of Manhattan Community College (CUNY)"},
+                      "knowsAbout": ["artificial life", "agent-based simulation", "neural networks",
+                                     "cognitive science", "cultural evolution"],
+                      "sameAs": ["https://github.com/abu4evere", GITHUB, MINDLAB, AMAZON]}}])
+
+
 def redirect(path):
     """A link already shared to an old page lands on the home page."""
     target = "../" * path.count("/") + "index.html"
@@ -133,7 +291,8 @@ for _p in OLD_PAGES:
 
 (HERE / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    f"  <url><loc>{BASE}</loc><lastmod>{TODAY}</lastmod></url>\n</urlset>\n", encoding="utf-8")
+    + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in ("", "bob.html", "about.html"))
+    + "</urlset>\n", encoding="utf-8")
 (HERE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
 (HERE / ".nojekyll").write_text("", encoding="utf-8")
 (HERE / "llms.txt").write_text("\n".join([
@@ -145,5 +304,8 @@ for _p in OLD_PAGES:
     f"- [ACL]({BASE}): the mission and the film",
     f"- [Code and every experiment record]({GITHUB}) (public; all rights reserved)",
     f"- [The book: The World That Nobody Wrote, Part One]({AMAZON})",
+    f"- [Bob's brain]({BASE}bob.html): Mind Lab, a small neural brain that learns only from its own life",
+    f"- [About the researcher]({BASE}about.html): {AUTHOR} (also written {', '.join(AUTHOR_ALT)})",
+    f"- [Mind Lab code and records]({MINDLAB})",
 ]) + "\n", encoding="utf-8")
 print("built the one-page site for", BASE)

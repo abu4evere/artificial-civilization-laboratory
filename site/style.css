@@ -256,3 +256,41 @@ body {
 @media (max-width: 640px) { .photo-credit .sep { display: none; } }
 .foot .marks, .foot .credit { color: var(--charcoal); }
 .foot .photo-credit { color: #5d5650; }
+
+/* --------------------------------------------------------------------------
+   Reading pages (Bob's brain, About; 11 Dec 2026): the same parchment, one column
+   -------------------------------------------------------------------------- */
+body.reading { background: var(--parchment); }
+.crumbs {
+  max-width: 760px; margin: 0 auto; padding: 22px 20px 0;
+  font-family: var(--font-inscription); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+}
+.crumbs a { color: var(--bronze); text-decoration: none; }
+.crumbs a:hover { color: var(--charcoal); }
+.crumbs span { color: var(--bronze-soft); padding: 0 6px; }
+.sheet {
+  max-width: 760px; margin: 18px auto 0; padding: clamp(24px, 5vw, 56px);
+  background: rgba(248, 243, 234, 0.9); border: 1px solid var(--bronze-soft);
+  box-shadow: 0 18px 50px rgba(60, 40, 20, 0.08);
+}
+.sheet h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(32px, 5vw, 46px); line-height: 1.15;
+  margin: 6px 0 0; color: var(--charcoal); text-wrap: balance; }
+.sheet h2 { font-family: var(--font-inscription); font-weight: 500; font-size: 15px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--bronze); margin: 40px 0 10px; }
+.sheet p, .sheet li { color: var(--charcoal); }
+.sheet ul { padding-left: 1.2em; }
+.sheet li { margin: 8px 0; }
+.sheet a { color: var(--brown); text-decoration-color: var(--bronze-soft); text-underline-offset: 3px; }
+.sheet a:hover { color: var(--charcoal); }
+.kicker { font-family: var(--font-inscription); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--bronze); margin: 0; }
+.lede { font-size: 20px; line-height: 1.6; color: var(--brown); margin-top: 18px; }
+.aka { font-family: var(--font-display); font-style: italic; font-size: 18px; color: var(--warm-gray); margin: 6px 0 0; }
+.links { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--bronze-soft); font-size: 16px; }
+.sheet-foot { max-width: 760px; margin: 0 auto; padding: 18px 20px 40px; font-size: 14px; color: var(--warm-gray); }
+.sheet-foot a { color: var(--brown); }
+.credit a { color: inherit; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .sheet { margin-top: 12px; border-left: 0; border-right: 0; }
+  .lede { font-size: 18px; }
+}
