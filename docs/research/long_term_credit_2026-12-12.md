@@ -7,7 +7,10 @@ search records and abstracts only, no full texts. A source suggests; only a froz
 ## The three ideas
 1. **Temporal Value Transport (TVT).** Hung, C.-C., Lillicrap, T., Abramson, J., Wu, Y., Mirza, M., Carnevale, F.,
    Ahuja, A. and Wayne, G. (2019). Optimizing agent behavior over long time scales by transporting value. *Nature
-   Communications* 10, 5223. doi:10.1038/s41467-019-13073-w (record + abstract). An agent with an episodic memory
+   Communications* 10, 5223. doi:10.1038/s41467-019-13073-w (record + abstract; then, 12 Dec 09:18 by the clock, an
+   automated summary of the open full text, PMC6864102: value at the recall moment is added to the reward of the
+   recalled past steps, in proportion to the read weight, only when the read is strong and only to steps more than
+   about 1/(1-gamma) back; the authors note it learns slowly and can hurt tasks needing only short-term credit). An agent with an episodic memory
    *recalls* a past moment when it later needs it, and the value of what happens later is "transported" back to that
    recalled moment, so a choice can be credited across a long, distracting gap that ordinary discounting cannot bridge.
 2. **RUDDER.** Arjona-Medina, J. A., Gillhofer, M., Widrich, M., Unterthiner, T., Brandstetter, J. and Hochreiter, S.
