@@ -55,6 +55,15 @@ A source suggests; only a frozen study decides.
   (even weakly, as in V2-15) could make an inherited season connection worth selecting. A population study would test
   this (it needs many generations, so new computers).
 
+## 6. Bob's reward has a name: homeostatic reinforcement learning
+- **Keramati, M. and Gutkin, B. (2014). Homeostatic reinforcement learning for integrating reward collection and
+  physiological stability. *eLife* 3, e04811. PubMed 25457346** (record + summary only). A formal theory in which reward
+  is the reduction of the body's distance from its setpoints, linking the hypothalamus (needs) with the reward system,
+  and accounting for behaviours that classical drive-reduction could not.
+- **For Bob:** Bob's reward (the drop in drive, with drive = squared deficits from the setpoints) is this kind of
+  reward. The full text should be read next (it is open access) for what it says about anticipatory behaviour under
+  such a reward; this note does not claim it, because only the record was read.
+
 ## What to do with this
 1. If V2-17's gate or main run fails, the evolutionary route (section 2) and a clock test (section 3) are better next
    candidates than another learned-memory variant.
