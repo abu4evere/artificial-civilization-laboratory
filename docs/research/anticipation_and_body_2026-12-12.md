@@ -60,9 +60,18 @@ A source suggests; only a frozen study decides.
   physiological stability. *eLife* 3, e04811. PubMed 25457346** (record + summary only). A formal theory in which reward
   is the reduction of the body's distance from its setpoints, linking the hypothalamus (needs) with the reward system,
   and accounting for behaviours that classical drive-reduction could not.
-- **For Bob:** Bob's reward (the drop in drive, with drive = squared deficits from the setpoints) is this kind of
-  reward. The full text should be read next (it is open access) for what it says about anticipatory behaviour under
-  such a reward; this note does not claim it, because only the record was read.
+- **Then read (12 Dec, 09:17 by the clock; through an automated summary of the open full text at
+  PMC4270100, not a line-by-line reading):** drive D(H) = sum over needs of |setpoint - state|^(n/m); reward
+  r = D(H_t) - D(H_t + K_t), the drop in drive an outcome causes. **Anticipatory responding is learned:** when a cue
+  predicts a coming deviation (their example: a cue that predicts a fall in body temperature), the agent learns to
+  respond *before* it, even pushing the state *past* the setpoint, because that minimises the future deviation. They
+  also argue discounting is needed for stability (without it, the agent would postpone recovery).
+- **For Bob:** Bob's reward is this reward (squared deficits). Two differences explain why he did not anticipate in
+  V2-15: (1) in their example the cue comes shortly before the challenge, while Bob's warning comes 200-365 steps
+  early, beyond his discount's reach (the wall); (2) Bob's drive counts only hunger *below* 150, so filling up past the
+  setpoint costs him nothing, unlike their |setpoint - state| that also penalises overshoot. So Bob's failure is purely
+  the time gap, not a cost of filling up, which supports the memory routes (V2-17, V2-19's look-back) over changing
+  the reward.
 
 ## What to do with this
 1. If V2-17's gate or main run fails, the evolutionary route (section 2) and a clock test (section 3) are better next
