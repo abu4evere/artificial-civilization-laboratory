@@ -47,6 +47,14 @@ A source suggests; only a frozen study decides.
 - **For Bob (the creator's squeeze idea, 12 Dec):** a test can measure the same thing as Warren and Whang: the gap
   width at which a learned two-cell Bob starts to turn *before* reaching the gap, versus only after bumping.
 
+## 5. Learning and evolution together (for route B)
+- **Hinton, G. E. and Nowlan, S. J. (1987). How learning can guide evolution. *Complex Systems* 1, 495-502** (record +
+  abstract). In a simulated population, learning within a life makes partly-right genes worth having, so evolution finds
+  hard solutions far faster, even though nothing learned is inherited (the Baldwin effect).
+- **For Bob:** a strong argument for combining the two routes rather than choosing: Bobs that partly learn the warning
+  (even weakly, as in V2-15) could make an inherited season connection worth selecting. A population study would test
+  this (it needs many generations, so new computers).
+
 ## What to do with this
 1. If V2-17's gate or main run fails, the evolutionary route (section 2) and a clock test (section 3) are better next
    candidates than another learned-memory variant.
