@@ -18,6 +18,8 @@ search records and abstracts; for TVT also an automated summary of the full text
    the final return; the reward is then moved to the key events where that prediction changes, so learning sees the
    credit at the moment that mattered. Reported to be much faster than TD(lambda) and reward shaping on delayed-reward
    tasks.
+   (Arxiv page read 12 Dec 09:18: it works on finite, episodic tasks, decomposing each episode's return; Bob's lives are
+   episodes of up to 3,000 steps, so the setting fits; the paper's return model is an LSTM, much larger than Bob.)
 3. **Hindsight Credit Assignment (HCA).** Harutyunyan, A., Dabney, W., Mesnard, T., Azar, M. G., Piot, B., Heess, N.,
    van Hasselt, H. P., Wayne, G., Singh, S., Precup, D. and Munos, R. (2019). *NeurIPS 32*, arXiv:1912.02503 (record +
    abstract). Learn, given an outcome, how relevant each past decision was ("in hindsight"), and credit decisions by that.
