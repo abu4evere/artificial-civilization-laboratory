@@ -81,3 +81,16 @@ the decisions").
 - A whole-fly-brain test in Crafter or ACL (the creator's question, 13 Dec) is possible only with a sensory/motor
   adapter and a learning version of the wiring; scoped separately before any download of the public data.
 
+## G. Build the higher Bob Profile tests (added 13 Dec, the creator's yes)
+The Bob Profile (five abilities, 20 points each; the creator's target 60+ overall and 10+ in each) has only its level-2
+tests and two half-built level-5 tests (`D:\mindlab\scorecardob_profile_draft.md`, `scorecard/bp/`). So the highest
+score any brain can get today is **10/100** (MBb measured 2/2/2/2/2 = 10 on 25 Nov), and Bob's newer abilities
+(preparing for tomorrow, V2-17/V2-20; the seed of his own pull, V2-21) earn no points yet.
+- The job: build and freeze the level-5 and level-10 tests for each ability, each with a scripted positive control,
+  random/greedy floors and a pass line on the seed lower bound fixed before any data (the profile's own rules), then
+  score BEST, the V2-17 brains and later brains on them.
+- Candidates already shaped by the studies: Reasoning 5 value half (a plan whose payoff is far ahead), Memory 5 (his
+  own memory carries a lesson over a gap; V2-17's felt hunger), Autonomy 5 information half, Generalization 5
+  (untrained transfer to a new world; V2-20, Crafter), Learning 5 (keeps old skills while learning a new world).
+- When: after V2-22, as a scorecard study through the council and the creator's yes.
+
