@@ -50,6 +50,11 @@ tiny neural network (a few hundred numbers, no language model) that learns only 
 - Preparing for tomorrow took three tries. Given a warned winter, plain learning only made him eat a little more
   always (the same habit ACL's people had). In December 2026, with a slow memory of his own hunger that he feels,
   and that hurts, he learned to fill up when warned and survived both winters in 44 lives of 100 (untrained: 5).
+  Tested untrained in new worlds (longer winters, three winters, scarcer food), the skill held; with a much shorter
+  warning it did not, because the memory needs time to build.
+- Then we read his mind from the inside. His winter preparation really comes from that felt memory of hunger. The
+  closest thing he has to a goal of his own is a quiet pull to the edge of what he knows, too weak to call a goal yet;
+  the next study asks whether it can grow.
 
 Plain-words summary: **[Bob's brain](https://abu4evere.github.io/artificial-civilization-laboratory/bob.html)**. Code and
 every study record: **[mindlab-brain](https://github.com/abu4evere/mindlab-brain)**.
