@@ -64,3 +64,20 @@ actions, people, seasons) he will need more room.
 - Good: answers V2-10's capacity wall directly; needed for ACL.
 - Risk: more compute (after the clouds end); a grown brain is harder to read, so the mind reader (V2-21) should come
   first.
+
+## F. Borrow fly circuits (added 13 Dec, the creator's yes)
+The adult fruit fly's whole brain wiring was published in 2024 (FlyWire: about 140,000 neurons, about 50 million
+connections). Not to copy it whole (it is wired for a fly's body), but to borrow small circuit designs that nature
+tested, as a starting *shape* of Bob's brain; what fills it is still learned from his own life ("program the body, not
+the decisions").
+- **The mushroom body** stores each new memory in its own sparse group of neurons, so new learning barely overwrites
+  old: a candidate answer to V2-10's forgetting wall and a first version of E (a brain that grows). AI work has already
+  used it for learning without forgetting (Navlakha's lab, "continual learning from fruit flies"; known, to be read and
+  labelled before any plan).
+- **The central complex** keeps a compass (a ring of neurons tracking heading) and plans direction: a candidate for
+  finding his way in ACL's big map, beyond Bob's ~25-step planning reach.
+- When: after the mind reader (V2-21) shows what structure is missing; the mushroom body first (with E), the compass
+  before ACL. Each through council, a frozen plan with a sham, and the creator's yes.
+- A whole-fly-brain test in Crafter or ACL (the creator's question, 13 Dec) is possible only with a sensory/motor
+  adapter and a learning version of the wiring; scoped separately before any download of the public data.
+
