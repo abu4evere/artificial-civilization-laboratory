@@ -47,8 +47,9 @@ tiny neural network (a few hundred numbers, no language model) that learns only 
 - He learned to plan around walls by bumping into them (finds food behind a wall every time, up from 28%), and what
   things mean on lands he has never seen (survives 99% of them).
 - As an adult he keeps learning: in a hungrier world his survival rose from 25% to 70% with no loss of old skills.
-- He cannot yet prepare for tomorrow. Given a warned winter, he learned to eat a little more always, not when warned,
-  the same habit ACL's people had. Finding out why is the current work.
+- Preparing for tomorrow took three tries. Given a warned winter, plain learning only made him eat a little more
+  always (the same habit ACL's people had). In December 2026, with a slow memory of his own hunger that he feels,
+  and that hurts, he learned to fill up when warned and survived both winters in 44 lives of 100 (untrained: 5).
 
 Plain-words summary: **[Bob's brain](https://abu4evere.github.io/artificial-civilization-laboratory/bob.html)**. Code and
 every study record: **[mindlab-brain](https://github.com/abu4evere/mindlab-brain)**.
