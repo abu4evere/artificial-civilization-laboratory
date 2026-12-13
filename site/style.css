@@ -294,3 +294,32 @@ body.reading { background: var(--parchment); }
   .sheet { margin-top: 12px; border-left: 0; border-right: 0; }
   .lede { font-size: 18px; }
 }
+
+/* --------------------------------------------------------------------------
+   Colour for emphasis on reading pages (12 Dec 2026, the creator: "use different colors to focus more"):
+   green = what Bob can do, rust = not yet, slate blue = next; a highlighted card for the newest result.
+   -------------------------------------------------------------------------- */
+:root {
+  --sage: #3e6b4b;            /* about 6:1 on the parchment */
+  --sage-wash: rgba(62, 107, 75, 0.09);
+  --rust: #9a4a26;            /* about 5.5:1 */
+  --slate: #3f5f80;           /* about 6:1 */
+  --slate-wash: rgba(63, 95, 128, 0.08);
+}
+.sheet .num { color: var(--sage); font-weight: 500; }
+.sheet ul.can, .sheet ul.cannot, .sheet ul.honest { list-style: none; padding-left: 0; }
+.sheet ul.can li, .sheet ul.cannot li, .sheet ul.honest li { padding: 6px 0 6px 16px; border-left: 3px solid; margin: 10px 0; }
+.sheet ul.can li { border-color: var(--sage); }
+.sheet ul.can li strong { color: var(--sage); }
+.sheet ul.cannot li { border-color: var(--rust); }
+.sheet ul.cannot li strong { color: var(--rust); }
+.sheet ul.honest li { border-color: var(--bronze-soft); }
+.callout { margin: 32px 0 8px; padding: 18px 22px 8px; border-radius: 2px; }
+.callout h2 { margin-top: 4px; }
+.callout.new { background: var(--sage-wash); border: 1px solid rgba(62, 107, 75, 0.35); border-left: 5px solid var(--sage); }
+.callout.new h2 { color: var(--sage); }
+.callout.next { background: var(--slate-wash); border: 1px solid rgba(63, 95, 128, 0.30); border-left: 5px solid var(--slate); }
+.callout.next h2 { color: var(--slate); }
+.sheet .badge { display: inline-block; margin: 0; padding: 3px 10px; font-family: var(--font-inscription); font-size: 11px;
+  letter-spacing: 0.18em; text-transform: uppercase; color: #fff; background: var(--sage); border-radius: 2px; }
+@media (max-width: 640px) { .callout { padding: 14px 14px 6px; } }
