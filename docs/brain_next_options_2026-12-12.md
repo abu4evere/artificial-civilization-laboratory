@@ -83,7 +83,7 @@ the decisions").
 
 ## G. Build the higher Bob Profile tests (added 13 Dec, the creator's yes)
 The Bob Profile (five abilities, 20 points each; the creator's target 60+ overall and 10+ in each) has only its level-2
-tests and two half-built level-5 tests (`D:\mindlab\scorecardob_profile_draft.md`, `scorecard/bp/`). So the highest
+tests and two half-built level-5 tests (`D:/mindlab/scorecard/bob_profile_draft.md`, `scorecard/bp/`). So the highest
 score any brain can get today is **10/100** (MBb measured 2/2/2/2/2 = 10 on 25 Nov), and Bob's newer abilities
 (preparing for tomorrow, V2-17/V2-20; the seed of his own pull, V2-21) earn no points yet.
 - The job: build and freeze the level-5 and level-10 tests for each ability, each with a scripted positive control,
