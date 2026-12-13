@@ -43,3 +43,9 @@ human measure to copy: people turn before a door narrower than 1.3 times their s
 ## My suggestion (you decide)
 If V2-17 fails: **A** next (it targets the exact wall, in a small form), with **D** when we have computers again. **B**
 is the long-term road for ACL itself. If V2-17 works: test it in a harder world, then take it to ACL's people.
+
+## Update, 12 Dec evening: V2-17 worked
+The felt-and-hurts memory passed everything (`D:/mindlab/brain_v2/V217/findings.md`). So the next steps shift to
+"if V2-17 works": (1) does it hold in a harsher or different world, and with no warning sense at all (route C, a
+sense of time); (2) the turning body (D, V2-18); (3) toward ACL: one Bob among ACL's old minds
+(`docs/acl_body_scoping_2026-12-12.md`, stage S1). Route A (look back) and B (evolution) stay as backups.
