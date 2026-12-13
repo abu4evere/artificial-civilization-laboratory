@@ -49,3 +49,18 @@ The felt-and-hurts memory passed everything (`D:/mindlab/brain_v2/V217/findings.
 "if V2-17 works": (1) does it hold in a harsher or different world, and with no warning sense at all (route C, a
 sense of time); (2) the turning body (D, V2-18); (3) toward ACL: one Bob among ACL's old minds
 (`docs/acl_body_scoping_2026-12-12.md`, stage S1). Route A (look back) and B (evolution) stay as backups.
+
+## E. A brain that grows (added 12 Dec night, the creator's yes)
+Bob's brain has stayed small on purpose (about 236 numbers in BEST, about 280 with the season sense and V2-17's hunger
+memory): small enough to read and fast enough for our computers, and his walls so far were body and time, not size.
+The exception is V2-10: two worlds (home and Crafter) pull the same numbers in opposite directions, so a small fixed
+brain cannot hold both. V2-11's separate part for Crafter protected home but learned nothing new. For ACL (many
+actions, people, seasons) he will need more room.
+- The idea: when Bob meets a new world or a new kind of problem, he **grows new parts** (new units or a new head) while
+  the old parts are protected, like a child's brain growing connections; or a bigger brain from birth, compared fairly.
+- Known work to read before drafting: progressive networks (new columns per task, old ones frozen), dynamically
+  expandable networks, and growth in biology (synapse growth and pruning in childhood). To be read and labelled before
+  any plan.
+- Good: answers V2-10's capacity wall directly; needed for ACL.
+- Risk: more compute (after the clouds end); a grown brain is harder to read, so the mind reader (V2-21) should come
+  first.
