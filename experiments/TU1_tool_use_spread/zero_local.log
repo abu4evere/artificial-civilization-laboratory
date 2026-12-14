@@ -1,0 +1,7 @@
+arm s25, seed 501, 20 years: identical with and without the observer: yes
+arm s25, seed 601, 20 years: identical with and without the observer: yes
+arm b50, seed 501, 20 years: identical with and without the observer: yes
+arm b50, seed 601, 20 years: identical with and without the observer: yes
+code_fx2 fingerprint: a178003797d9658d9bf2a9ff2db7577622d9e1a25f2acfd7212608cb8188346a
+All: PASS
+

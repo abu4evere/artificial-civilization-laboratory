@@ -1,0 +1,3 @@
+I chose: forage tile (21, 19) (here)
+   {'t': 2095, 'k': 'give', 'a': 'p00055', 'b': 'p00036', 'at': [20, 20], 'amount': 4.5, 'returned': True}
+   {'t': 2095, 'k': 'forage', 'a': 'p00036', 'at': [21, 19], 'got': 11.8}
