@@ -1,0 +1,72 @@
+# HA1 — Why does handing stay rare? Results
+
+Frozen as `HA1-frozen`. run_ha1.py, analyse_ha1.py (written before data).
+
+## Validity
+
+- Zero checks (All: PASS, same `code_v11` fingerprint): **yes**
+- All worlds present (1 of 1): **yes**
+- One fingerprint, `code_v11`'s: **yes**
+- Every handing came from a decision seen with a handing option to that receiver (mismatches 0): **yes**
+
+**Valid.**
+
+## Primary (frozen)
+
+Eligible decisions (a person holding a made thing, reaching the choice, years 100-200): 30,015.
+
+| quantity | value [95%] |
+|---|---|
+| **E**: share with at least one handing option | **0.0770 [0.0770, 0.0770]** |
+| **C**: mean softmax mass on handing, given an option | **0.0403 [0.0403, 0.0403]** |
+
+Rule (hierarchical, on the pooled point estimates): opportunity-limited if E < 0.1; else choice-limited if C < 0.05; else neither.
+
+**Reading: opportunity-limited.**
+
+## Secondary (described, not decisive)
+
+### The funnel (share of eligible decisions)
+
+| stage | share |
+|---|---|
+| someone within reach with room | 0.9818 |
+| someone with net > 0 | 0.0878 |
+| a handing option | 0.0770 |
+| expected handings (summed mass) | 93.1 |
+| handings done | 93 |
+| handings per adult-year | 0.210 |
+
+### By the giver's age
+
+| giver | decisions | E | C | top score minus best handing score |
+|---|---|---|---|---|
+| child | 4,955 | 0.0603 | 0.1850 | 0.620 |
+| 12-15 | 2,965 | 0.0890 | 0.0255 | 1.224 |
+| 16+ | 22,095 | 0.0791 | 0.0178 | 1.292 |
+
+### By relation
+
+| relation | share of handing options | share of handing mass | share of handings |
+|---|---|---|---|
+| kin | 0.294 | 0.569 | 0.538 |
+| partner | 0.004 | 0.002 | 0.000 |
+| other | 0.702 | 0.429 | 0.462 |
+
+### Knowledge with the object: receivers who made the kind they received within 5 years
+
+| receiver | handings counted | made it within 5 years |
+|---|---|---|
+| did not know the kind | 0 | - |
+| already knew it | 0 | - |
+
+### Who holds made things (yearly census, years 100-200)
+
+| holder | share of made things held |
+|---|---|
+| child | 0.148 |
+| 12-15 | 0.096 |
+| 16-59 | 0.658 |
+| 60+ | 0.098 |
+
+

@@ -1,0 +1,11 @@
+seed 11, 5 years: first_season_grace 0 = code_v3: yes
+seed 501, 5 years: first_season_grace 0 = code_v3: yes
+seed 501, 20 years: first_season_grace 0 = code_v3: yes
+seed 601, 20 years: first_season_grace 0 = code_v3: yes
+arm g, seed 501, 20 years: the setting changes the world (it acts): yes
+arm c, seed 501, 20 years: identical with and without observers: yes
+arm g, seed 501, 20 years: identical with and without observers: yes
+arm g, seed 501: saved at year 10 (with first-held weeks) and reloaded, continues exactly to year 15: yes
+code_g1 fingerprint: 5739f65a15624c9557f31595a242dcbccd30715e55200c596e59e24e87a165bb
+All: PASS
+

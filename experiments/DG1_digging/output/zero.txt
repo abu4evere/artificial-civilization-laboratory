@@ -1,0 +1,10 @@
+seed 11, 5 years: digging 0 = code_v4: yes
+seed 501, 5 years: digging 0 = code_v4: yes
+seed 501, 20 years: digging 0 = code_v4: yes
+seed 601, 20 years: digging 0 = code_v4: yes
+arm d, seed 501, 20 years: the setting changes the world (it acts): yes
+arm c, seed 501, 20 years: identical with and without observers and logging: yes
+arm d, seed 501, 20 years: identical with and without observers and logging: yes
+arm d, seed 501: saved at year 10 (a pit held) and reloaded, continues exactly to year 15: yes
+code_dg1 fingerprint: df8215727f1745c6664e8cacff8a48b31fe7458b81c803a17956836e840d9565
+All: PASS
