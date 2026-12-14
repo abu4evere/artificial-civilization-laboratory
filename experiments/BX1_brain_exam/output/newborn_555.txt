@@ -1,0 +1,6 @@
+--- OLD: Sailai (p00021); world pop at end 44; 0.0316 s/week (131.5 s for 4160 weeks)
+    alive for 27 of 80 years; died: starvation at age 26.5
+--- NEW: Sailai (p00021); world pop at end 0; 0.0102 s/week (39.9 s for 3907 weeks)
+    alive for 26 of 75 years; died: starvation at age 26.1
+    weekly choices (brain on): {'forage': 575, 'rest': 235, 'talk': 142, 'join': 107, 'gather': 60, 'play': 53}
+saved output/newborn_555.json

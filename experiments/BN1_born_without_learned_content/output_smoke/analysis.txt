@@ -1,0 +1,53 @@
+# BN1 — Born without learned content: results
+
+Frozen as `BN1-frozen`. run_bn1.py, analyse_bn1.py (written before data).
+
+## Validity
+
+- Zero checks (All: PASS, same `code_bn1` fingerprint): **NO**
+- All worlds present (4 arm worlds, 1 reference worlds): **yes**
+- One fingerprint, `code_bn1`'s: **yes**
+- Every habit update replays exactly, and every newborn follows its arm's law (mismatches 0): **yes**
+
+**NOT VALID: no reading is drawn.**
+
+## Primary (frozen): early-life calibration (ages 52-103 weeks), standardized over cells
+
+| arm | E (mean abs(q - G)) | early-life updates | coverage |
+|---|---|---|---|
+| v11 | 0.5097 | 2,669 | 0.891 |
+| z (born at 0) | 0.5128 | 2,733 | 0.898 |
+| x (scrambled) | 0.4799 | 2,704 | 0.926 |
+| sham | 0.5054 | 2,499 | 0.914 |
+
+Common cells: 9 of 34; weights from 1 reference worlds.
+
+| contrast | difference [95%] |
+|---|---|
+| **D_z = z - v11** | **+0.0031 [+0.0031, +0.0031]** |
+| sham - v11 | -0.0043 [-0.0043, -0.0043] |
+| x - v11 (content) | -0.0298 [-0.0298, -0.0298] |
+| x - z (level) | -0.0328 [-0.0328, -0.0328] |
+
+Rule: inconclusive if coverage < 0.8 in any arm, or if the sham's point difference lies outside +-0.01; else z better if D_z's upper bound < -0.02; z not worse if its upper bound < +0.02; z worse if its lower bound > +0.02; else inconclusive.
+
+**Reading: z not worse.** No guard raised.
+
+GPT's caution: this measures early-life calibration, not pure learning speed.
+
+## Guards (z against v11)
+
+- Child deaths per 1,000 child-years: z 51.08, v11 59.28; difference [-8.20, -8.20]: **not raised**
+- Population z / v11: 1.001 [1.001, 1.001]: **not raised**
+- Extinctions: v11 0, z (born at 0) 0, x (scrambled) 0, sham 0: **not raised**
+
+## Secondary (described, not decisive)
+
+| arm | early signed bias mean(q - G) | death-closed early updates | all-age calibration | recipes per adult | making per adult-year | mean living |
+|---|---|---|---|---|---|---|
+| v11 | -0.5119 | 45 | 0.6499 | 2.42 | 0.2147 | 8.2 |
+| z (born at 0) | -0.5155 | 49 | 0.6567 | 2.20 | 0.2270 | 8.2 |
+| x (scrambled) | -0.4771 | 37 | 0.6356 | 2.43 | 0.2841 | 8.2 |
+| sham | -0.5085 | 53 | 0.6421 | 2.09 | 0.2064 | 8.3 |
+
+

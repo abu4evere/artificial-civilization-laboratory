@@ -1,0 +1,6 @@
+--- OLD: Dizaik (p00001); world pop at end 57; 0.0426 s/week (133.0 s for 3120 weeks)
+    alive for 29 of 60 years; died: starvation at age 80.8
+--- NEW: Dizaik (p00001); world pop at end 51; 0.0367 s/week (114.7 s for 3120 weeks)
+    alive for 16 of 60 years; died: starvation at age 80.8
+    weekly choices (brain on): {'forage': 450, 'join': 88, 'rest': 52, 'explore': 47, 'gather': 44, 'talk': 36}
+saved output/watch_7.json

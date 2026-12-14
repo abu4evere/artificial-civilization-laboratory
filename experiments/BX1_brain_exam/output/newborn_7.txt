@@ -1,0 +1,6 @@
+--- OLD: Baneiras (p00021); world pop at end 63; 0.0638 s/week (265.3 s for 4160 weeks)
+    alive for 5 of 80 years; died: illness at age 4.8
+--- NEW: Baneiras (p00021); world pop at end 56; 0.0564 s/week (234.7 s for 4160 weeks)
+    alive for 21 of 80 years; died: thirst at age 21.2
+    weekly choices (brain on): {'forage': 410, 'talk': 227, 'rest': 174, 'join': 73, 'give': 46, 'gather': 38}
+saved output/newborn_7.json

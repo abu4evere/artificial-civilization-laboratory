@@ -1,0 +1,6 @@
+--- OLD: Zaimem (p00001); world pop at end 37; 0.033 s/week (103.1 s for 3120 weeks)
+    alive for 9 of 60 years; died: thirst at age 76.5
+--- NEW: Zaimem (p00001); world pop at end 12; 0.0229 s/week (71.6 s for 3120 weeks)
+    alive for 3 of 60 years; died: starvation at age 76.5
+    weekly choices (brain on): {'forage': 70, 'join': 28, 'rest': 19, 'explore': 16, 'talk': 13, 'give': 5}
+saved output/watch_555.json

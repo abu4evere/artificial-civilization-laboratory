@@ -1,0 +1,11 @@
+seed 11, 5 years: bodies_stay 0 = code_v3: yes
+seed 501, 5 years: bodies_stay 0 = code_v3: yes
+seed 501, 20 years: bodies_stay 0 = code_v3: yes
+seed 601, 20 years: bodies_stay 0 = code_v3: yes
+arm b, seed 501, 20 years: the setting changes the world (it acts): yes
+arm c, seed 501, 20 years: identical with and without observers and logging: yes
+arm b, seed 501, 20 years: identical with and without observers and logging: yes
+arm b, seed 501: saved at year 10 (bodies held) and reloaded, continues exactly to year 15: yes
+code_bd1 fingerprint: bfb926377ca3fa228f492d1eaa13da2ef76578d563f2a87390e2cf38dd6c4216
+All: PASS
+

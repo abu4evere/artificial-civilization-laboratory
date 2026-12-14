@@ -1,0 +1,6 @@
+--- OLD: Sira (p00021); world pop at end 14; 0.0341 s/week (141.8 s for 4160 weeks)
+    alive for 66 of 80 years; died: old age at age 66.0
+--- NEW: Sira (p00021); world pop at end 19; 0.031 s/week (129.0 s for 4160 weeks)
+    alive for 4 of 80 years; died: starvation at age 3.2
+    weekly choices (brain on): {'rest': 62, 'talk': 51, 'give': 1, 'gather': 1}
+saved output/newborn_42.json

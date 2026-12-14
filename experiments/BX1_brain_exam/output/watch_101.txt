@@ -1,0 +1,6 @@
+--- OLD: Bebisik (p00001); world pop at end 4; 0.0144 s/week (45.1 s for 3120 weeks)
+    alive for 2 of 60 years; died: thirst at age 86.8
+--- NEW: Bebisik (p00001); world pop at end 5; 0.0138 s/week (43.1 s for 3120 weeks)
+    alive for 1 of 60 years; died: starvation at age 86.8
+    weekly choices (brain on): {'forage': 42, 'join': 15, 'rest': 10, 'explore': 7, 'gather': 6, 'play': 4}
+saved output/watch_101.json

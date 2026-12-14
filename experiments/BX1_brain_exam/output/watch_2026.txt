@@ -1,0 +1,6 @@
+--- OLD: Shaigoun (p00001); world pop at end 9; 0.0204 s/week (63.7 s for 3120 weeks)
+    alive for 8 of 60 years; died: starvation at age 80.3
+--- NEW: Shaigoun (p00001); world pop at end 4; 0.0175 s/week (54.6 s for 3120 weeks)
+    alive for 7 of 60 years; died: starvation at age 80.3
+    weekly choices (brain on): {'forage': 193, 'join': 62, 'rest': 33, 'talk': 24, 'explore': 19, 'gather': 19}
+saved output/watch_2026.json

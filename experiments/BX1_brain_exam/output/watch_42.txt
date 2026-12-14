@@ -1,0 +1,6 @@
+--- OLD: Thatai (p00001); world pop at end 22; 0.0341 s/week (106.5 s for 3120 weeks)
+    alive for 16 of 60 years; died: starvation at age 79.2
+--- NEW: Thatai (p00001); world pop at end 31; 0.0231 s/week (72.2 s for 3120 weeks)
+    alive for 2 of 60 years; died: starvation at age 79.2
+    weekly choices (brain on): {'forage': 73, 'join': 22, 'care': 12, 'rest': 9, 'explore': 8, 'gather': 8}
+saved output/watch_42.json

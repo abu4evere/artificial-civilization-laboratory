@@ -1,0 +1,6 @@
+--- OLD: Theithethour (p00021); world pop at end 1; 0.0184 s/week (76.7 s for 4160 weeks)
+    alive for 36 of 80 years; died: starvation at age 35.9
+--- NEW: Theithethour (p00021); world pop at end 1; 0.0098 s/week (40.9 s for 4160 weeks)
+    alive for 5 of 80 years; died: illness at age 4.2
+    weekly choices (brain on): {'rest': 66, 'talk': 66, 'play': 16, 'gather': 13, 'give': 5}
+saved output/newborn_2026.json

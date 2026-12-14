@@ -1,0 +1,6 @@
+--- OLD: Soubom (p00021); world pop at end 0; 0.015 s/week (62.2 s for 4143 weeks)
+    alive for 23 of 78 years; died: starvation at age 23.4
+--- NEW: Soubom (p00021); world pop at end 2; 0.0154 s/week (63.9 s for 4160 weeks)
+    alive for 12 of 79 years; died: starvation at age 12.4
+    weekly choices (brain on): {'talk': 190, 'forage': 167, 'rest': 146, 'play': 40, 'gather': 16, 'give': 13}
+saved output/newborn_101.json

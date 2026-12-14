@@ -1,0 +1,17 @@
+{
+ "seed": 26902,
+ "years": 130,
+ "counted_from_year": 100,
+ "living_at_end": 95,
+ "child_weeks": 37316,
+ "carer_mother": 30018,
+ "father_dead_or_none": 3269,
+ "father_d2plus": 23257,
+ "father_is_mothers_partner": 26749,
+ "carer_not_mother": 7298,
+ "father_d1": 1902,
+ "father_d0": 1590,
+ "partner_father_d0": 1590,
+ "father_d0_with_surplus": 1560,
+ "father_d0_mother_short": 37
+}
