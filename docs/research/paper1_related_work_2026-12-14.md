@@ -14,7 +14,20 @@ unread.
     say this plainly. It is the mechanism, and the honest limit.
 - **Mulcahy & Call (2006), "Apes save tools for future use", Science 312:1038-1040, doi 10.1126/science.1125456.**
   Read: abstract. Bonobos and orangutans selected, carried and kept tools for use 1 h and 14 h later.
-- Suddendorf & Corballis (2007), "The evolution of foresight", BBS: **not read yet** (to read before citing).
+- **Suddendorf & Corballis (2007), "The evolution of foresight: What is mental time travel, and is it unique to
+  humans?", Behavioral and Brain Sciences 30(3):299-313, doi 10.1017/S0140525X07001975.** Read: abstract. Mental time
+  travel lets humans foresee and shape specific futures; the authors find "no convincing evidence" of it in other
+  animals; it is made of several sub-mechanisms.
+- **Brea & Gerstner (2019), "A memory-augmented reinforcement learning model of food caching behaviour in birds",
+  Conference on Cognitive Computational Neuroscience (CCN 2019).** Read: full text of pages 1-2 (abstract and
+  introduction). A structured RL model with latent hunger variables for motivation, an associative memory of caching
+  events, and reward-modulated caching and retrieval policies; in quantitative agreement with 22 jay experiments. It
+  frames the debate: jays' future-oriented caching read as mental time travel (Raby et al. 2007) against a
+  mnemonic-associative account in which earlier actions are re-evaluated (Clayton et al. 2005; Dickinson 2011).
+  - **For us, the key framing:** Bob's felt memory is an associative mechanism of exactly this second kind: a learned
+    prediction of his own need, felt now, drives preparation. Bob shows that such a mechanism suffices for
+    warning-specific preparation in a learner (with the U sham and the probes), without mental time travel. That is
+    the honest claim, and it places paper 1 inside a live debate.
 
 ## Need-based (homeostatic) reinforcement learning (the theory Bob's reward belongs to)
 - **Keramati & Gutkin (2014), "Homeostatic reinforcement learning for integrating reward collection and physiological
@@ -56,5 +69,12 @@ unread.
    with a sham world where the warning predicts nothing, a limit test (short warning), and an inside reading. Also not
    found: the specific mechanism, a learned forecast of one's own need felt as present need, which turns a
    200-step credit problem into an immediate one.
-4. To search before writing: "fat reserves" models in behavioural ecology (optimal body mass under seasonal or
+4. Behavioural ecology of reserves: **McNamara & Houston (1990), "The value of fat reserves and the tradeoff between
+   starvation and predation", Acta Biotheoretica (doi 10.1007/BF00047272): search record only**; small wintering
+   birds should neither minimise nor maximise reserves but optimise them (search summary of the review PMC2442386,
+   record only). For us: Bob's world has no predation cost of carrying energy, only the cap at 200; a limit to name.
+5. Value iteration networks: **Tamar, Wu, Thomas, Levine & Abbeel (2016), NeurIPS 29:2154-2162 (arXiv 1602.02867).**
+   Read: abstract. Value iteration as a differentiable convolutional module trained end to end; better generalisation
+   to unseen domains. Bob's MoveVIN descends from it.
+6. Still to search before writing: "fat reserves" models in behavioural ecology (optimal body mass under seasonal or
    unpredictable food), and any RL work on caching or hoarding agents.
