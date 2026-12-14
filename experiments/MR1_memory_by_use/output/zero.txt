@@ -1,0 +1,10 @@
+seed 11, 5 years: memory_by_use 0 = code_v3: yes
+seed 501, 5 years: memory_by_use 0 = code_v3: yes
+seed 501, 20 years: memory_by_use 0 = code_v3: yes
+seed 601, 20 years: memory_by_use 0 = code_v3: yes
+arm u, seed 501, 20 years: the setting changes the world (it acts): yes
+arm c, seed 501, 20 years: identical with and without observers: yes
+arm u, seed 501, 20 years: identical with and without observers: yes
+arm u, seed 501: saved at year 10 (with last-used weeks held) and reloaded, continues exactly to year 15: yes
+code_mr1 fingerprint: 8c992acc5214318ad62603fc3a884eb58f0e1b940a21e40c5ce8a33172ca9586
+All: PASS
