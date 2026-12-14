@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Their world</title>
+<style>
+/* ACL observatory: the living world as a control-room display. Every number and every light is read from the running
+   world; nothing is decorative data. The pixel-art page is kept at /story. */
+:root{--bg:#03060b;--panel:rgba(9,16,28,.86);--panel-2:#0b1424;--ink:#d6e8ff;--muted:#7189a6;--dim:#3c5270;--line:#17263c;
+ --cyan:#38d6ff;--amber:#ffb547;--mag:#ff4fa3;--green:#5fe08a;--white:#fff;--blue:#4f86c6}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 42%,#0a1729 0%,#03060b 70%);color:var(--ink);
+ font:13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+.mono,.cap,h2,.top .seg .k{font-family:ui-monospace,"Cascadia Mono","Consolas","SFMono-Regular",monospace}
+.cap,h2{font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0}
+.app{display:grid;height:100vh;grid-template-rows:58px minmax(0,1fr) 178px 30px;gap:10px;padding:10px 12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 0 0 1px rgba(56,214,255,.03),0 10px 30px rgba(0,0,0,.35);backdrop-filter:blur(4px)}
+/* top bar */
+.top{display:flex;align-items:stretch;gap:0;padding:0 6px;overflow-x:auto}
+.top .brand{padding:8px 14px;min-width:230px}
+.top .brand b{display:block;font:600 15px ui-monospace,Consolas,monospace;letter-spacing:2px;color:var(--white)}
+.top .brand span{font-size:10.5px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.top .seg{padding:9px 14px;border-left:1px solid var(--line);white-space:nowrap}
+.top .seg .k{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}
+.top .seg .v{font:600 13px ui-monospace,Consolas,monospace;color:var(--white);margin-top:3px}
+.led{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--green);box-shadow:0 0 8px var(--green)}
+.led.off{background:var(--mag);box-shadow:0 0 8px var(--mag)}
+.top .right{margin-left:auto;display:flex;align-items:center;gap:6px;padding:0 8px;border-left:1px solid var(--line)}
+button{background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer}
+button:hover{border-color:var(--cyan)}
+button.on{border-color:var(--cyan);color:var(--white);box-shadow:0 0 10px rgba(56,214,255,.35)}
+/* middle */
+.mid{display:grid;grid-template-columns:268px minmax(0,1fr) 300px;gap:10px;min-height:0}
+.col{display:flex;flex-direction:column;gap:10px;min-height:0}
+.box{padding:11px 12px;min-height:0}
+.box h2{margin-bottom:9px;display:flex;justify-content:space-between;gap:6px}
+.box h2 em{font-style:normal;color:var(--cyan)}
+.kv{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed #12203a;font-size:12.5px}
+.kv:last-child{border-bottom:0}
+.kv b{font:600 12.5px ui-monospace,Consolas,monospace;color:var(--white)}
+.kv b.g{color:var(--green)}.kv b.m{color:var(--mag)}.kv b.a{color:var(--amber)}.kv b.c{color:var(--cyan)}
+.stage{position:relative;min-height:0;overflow:hidden;border-radius:14px}
+canvas#map{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none}
+.tip{position:absolute;pointer-events:none;background:rgba(4,10,20,.95);border:1px solid var(--cyan);border-radius:8px;padding:7px 10px;font-size:12px;display:none;max-width:300px;z-index:3}
+.tip b{color:var(--white)}
+.legend{position:absolute;left:10px;top:10px;max-width:min(330px,55%);display:flex;flex-wrap:wrap;gap:3px 10px;font-size:11px;color:var(--muted);pointer-events:none;background:rgba(6,12,22,.7);border:1px solid var(--line);border-radius:10px;padding:7px 9px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0}
+.zoom{position:absolute;right:10px;top:10px;display:flex;gap:5px}
+.feed{overflow-y:auto;min-height:0;flex:1}
+.feed p{margin:0;padding:6px 0;border-bottom:1px dashed #12203a;font-size:12px;display:grid;grid-template-columns:1fr auto;gap:8px}
+.feed p .y{font:11px ui-monospace,Consolas,monospace;color:var(--muted);white-space:nowrap}
+.feed p.first span:first-child{color:var(--white)}
+.feed p.first{border-left:2px solid var(--amber);padding-left:7px}
+canvas.chart{width:100%;display:block}
+.gauges{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.g{text-align:center}.g canvas{width:100%;max-width:110px;display:block;margin:0 auto}
+.g div{font-size:11px;color:var(--muted)}
+/* bottom */
+.bottom{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;min-height:0}
+.bottom .box{display:flex;flex-direction:column;overflow:hidden}
+.bottom canvas{flex:1;min-height:0;width:100%}
+.split{display:grid;grid-template-columns:42% 58%;gap:6px;flex:1;min-height:0}
+.list{font-size:12px;overflow-y:auto;min-height:0}
+.list .kv{font-size:11.5px;padding:2px 8px 2px 0}
+.status{display:flex;align-items:center;gap:18px;padding:0 14px;font:11px ui-monospace,Consolas,monospace;letter-spacing:1px;text-transform:uppercase;color:var(--muted);overflow:hidden;white-space:nowrap}
+.status b{color:var(--white);font-weight:500}
+/* person drawer */
+.drawer{position:absolute;top:10px;right:10px;bottom:10px;width:min(360px,calc(100% - 20px));overflow-y:auto;padding:12px;z-index:4}
+.drawer .n{font-size:19px;font-weight:650;color:var(--white)}
+.drawer .tags{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.drawer .tag{background:#0a1322;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:11.5px}
+.drawer .k2{font:10.5px ui-monospace,Consolas,monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);margin:11px 0 4px}
+.bar{display:grid;grid-template-columns:140px 1fr 34px;gap:8px;align-items:center;font-size:12px;margin:3px 0}
+.bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meter{height:6px;background:#0a1322;border-radius:3px;overflow:hidden}.meter i{display:block;height:100%;border-radius:3px}
+.v2{text-align:right;color:var(--muted);font:11px ui-monospace,Consolas,monospace}
+.drawer ul{margin:0;padding-left:16px}.drawer li{font-size:12px;margin:2px 0}
+.note{font-size:11.5px;color:var(--muted);margin:6px 0 0}
+a{color:var(--cyan)}
+@media (max-width:1100px){
+  body{overflow:auto}.app{height:auto;grid-template-rows:auto auto auto auto}
+  .mid{grid-template-columns:1fr}.stage{height:70vh}.bottom{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bottom .box{height:200px}.col .feed{max-height:320px}
+}
+@media (max-width:560px){.bottom{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="panel top">
+    <div class="brand"><b>ACL · THEIR WORLD</b><span>one living world, read as it runs</span></div>
+    <div class="seg"><div class="k">World</div><div class="v" id="tMode"><span class="led"></span>—</div></div>
+    <div class="seg"><div class="k">Date</div><div class="v" id="tDate">—</div></div>
+    <div class="seg"><div class="k">Sky</div><div class="v" id="tSky">—</div></div>
+    <div class="seg"><div class="k">Growing year</div><div class="v" id="tYear">—</div></div>
+    <div class="seg"><div class="k">People</div><div class="v" id="tPop">—</div></div>
+    <div class="seg"><div class="k">Generations</div><div class="v" id="tGen">—</div></div>
+    <div class="right" id="speed"><span class="cap">weeks / s</span></div>
+  </header>
+
+  <section class="mid">
+    <div class="col">
+      <div class="panel box">
+        <h2>World overview <em id="ovState">—</em></h2>
+        <div id="overview"></div>
+      </div>
+      <div class="panel box" style="flex:1;display:flex;flex-direction:column;min-height:0">
+        <h2>Population <em id="popNow">—</em></h2>
+        <canvas class="chart" id="popChart" width="500" height="230" style="flex:1;min-height:0"></canvas>
+        <p class="note">Since this page was opened · births <b id="bY">0</b> · deaths <b id="dY">0</b> this year</p>
+      </div>
+    </div>
+
+    <div class="panel stage" id="stage">
+      <canvas id="map" aria-label="Their world as a plane, with the year as a ring around it"></canvas>
+      <div class="zoom"><button id="zin">+</button><button id="zout">−</button><button id="zall">Reset</button></div>
+      <div class="tip" id="tip"></div>
+      <div class="legend" id="legend"></div>
+      <div class="panel drawer" id="drawer" hidden></div>
+    </div>
+
+    <div class="col">
+      <div class="panel box" style="flex:1;display:flex;flex-direction:column;min-height:0">
+        <h2>Chronicle <a href="/chronicle" target="_blank" rel="noopener" style="font-size:10.5px">full ↗</a></h2>
+        <div class="feed" id="feed"></div>
+      </div>
+      <div class="panel box">
+        <h2>World health <em id="hState">—</em></h2>
+        <div class="gauges" id="gauges"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bottom">
+    <div class="panel box"><h2>Activity <em id="actN">—</em></h2><div class="split"><canvas id="actRing" width="300" height="300"></canvas><div class="list" id="actList"></div></div></div>
+    <div class="panel box"><h2>Families <em id="famN">—</em></h2><canvas id="famNet" width="520" height="300"></canvas></div>
+    <div class="panel box"><h2>Food on the land <em id="foodN">—</em></h2><canvas id="foodChart" width="520" height="300"></canvas></div>
+    <div class="panel box"><h2>Brain <em id="brainN">click a person</em></h2><canvas id="brain" width="520" height="300"></canvas></div>
+    <div class="panel box"><h2>Discoveries <em id="discN">—</em></h2><div class="list" id="disc" style="overflow-y:auto"></div></div>
+  </section>
+
+  <footer class="panel status" id="status"><span>World state <b id="sState">—</b></span><span>Last event <b id="sLast">—</b></span><span>Next season in <b id="sNext">—</b></span></footer>
+</div>
+<script>
+"use strict";
+// ---------- meanings ----------------------------------------------------------------------------
+const KINDS = {
+  food:   {label: "getting food",     col: "#5fe08a", acts: ["forage", "hunt", "fish", "take", "fill"]},
+  work:   {label: "making, carrying", col: "#ffb547", acts: ["make", "gather", "put", "heat"]},
+  social: {label: "with others",      col: "#38d6ff", acts: ["talk", "give", "care", "court", "play"]},
+  move:   {label: "on the move",      col: "#e8f4ff", acts: ["explore", "join"]},
+  danger: {label: "conflict, flight", col: "#ff4fa3", acts: ["attack", "steal", "flee"]},
+  rest:   {label: "resting",          col: "#4f86c6", acts: ["rest", ""]},
+};
+const KIND_OF = {}; for (const [k, v] of Object.entries(KINDS)) for (const a of v.acts) KIND_OF[a] = k;
+const WORDS = {rest:"resting", forage:"gathering plants", hunt:"hunting", fish:"fishing", gather:"picking up", put:"setting down",
+  take:"fetching stored food", make:"making something", play:"playing", explore:"exploring", give:"giving food", care:"caring for someone",
+  talk:"talking", court:"courting", steal:"stealing", attack:"attacking", flee:"fleeing", join:"going to someone", heat:"tending a fire", fill:"fetching water"};
+const STAGE = ["infant", "child", "teen", "adult", "elder"];
+const P = {id:0, name:1, x:2, y:3, fx:4, fy:5, sex:6, stage:7, doing:8, aim:9, line:10, carer:11, things:12, mood:13,
+  sick:14, starving:15, grief:16, pregnant:17, health:18, partner:19, age:20, thought:21, state:22};
+const SEASONS = ["spring", "summer", "autumn", "winter"];
+const FOOD = ["under ½ week of food, or ill", "½–2 weeks of food", "2–6 weeks of food", "6+ weeks of food"];
+const act = d => (d || "").split(" ")[0];
+const kindOf = d => KIND_OF[act(d)] || "rest";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = id => document.getElementById(id);
+function wrapD(d, n){ d = ((d % n) + n) % n; return d > n / 2 ? d - n : d; }
+function hexRgb(h){ const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function mixc(a, b, t){ const x = hexRgb(a), y = hexRgb(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(",")})`; }
+function fit(c){ const r = c.getBoundingClientRect(), d = devicePixelRatio || 1; const w = Math.max(10, Math.round(r.width * d)), h = Math.max(10, Math.round(r.height * d));
+  if (c.width !== w || c.height !== h){ c.width = w; c.height = h; } return [w, h, d]; }
+
+// ---------- state -----------------------------------------------------------------------------------
+let terrain = null, W = 40, H = 40, live = false, frame = null, prev = null, frameAt = 0, interval = 500;
+let selected = null, personInfo = null, personAt = -1, lastFrameKey = "";
+const popHist = [], foodHist = [], news = [];
+const view = {zoom: 1, panX: 0, panY: 0, tilt: 0.95};
+
+$("legend").innerHTML = Object.values(KINDS).map(k => `<span><span class="dot" style="background:${k.col};box-shadow:0 0 6px ${k.col}"></span>${k.label}</span>`).join("") +
+  `<span><span class="dot" style="background:#ffb547"></span>fire</span><span>pillar = a group (height = people) · ring = the year, marker = this week · land: brighter = more wild food</span>`;
+
+// ---------- projection: the world as a tilted plane --------------------------------------------------
+const map = $("map"), g = map.getContext("2d");
+let MW = 0, MH = 0, DPR = 1, S = 1, CX = 0, CY = 0;
+const DIST = 95;
+function setupMap(){ [MW, MH, DPR] = fit(map); S = Math.min(MW / (W * 1.95), MH / (H * 1.18)) * view.zoom; CX = MW / 2 + view.panX; CY = MH * 0.5 + view.panY; }
+function proj(x, y, hgt = 0){   // x,y in tiles (0..W, 0..H); hgt in tiles above the ground
+  const u = x - W / 2, v = y - H / 2, ct = Math.cos(view.tilt), st = Math.sin(view.tilt);
+  const z = DIST - v * st, k = DIST / z;
+  return [CX + u * S * k, CY + (v * ct - hgt) * S * k, k];
+}
+const groundCache = document.createElement("canvas"), gc = groundCache.getContext("2d");
+function paintGround(){
+  groundCache.width = MW; groundCache.height = MH;
+  gc.clearRect(0, 0, MW, MH);
+  // the year ring and its weeks
+  const R = W * 0.78;
+  const ring = (r, col, lw, a0 = 0, a1 = Math.PI * 2) => { gc.beginPath(); for (let i = 0; i <= 120; i++){ const a = a0 + (a1 - a0) * i / 120;
+    const [sx, sy] = proj(W / 2 + r * Math.cos(a), H / 2 + r * Math.sin(a)); i ? gc.lineTo(sx, sy) : gc.moveTo(sx, sy); } gc.strokeStyle = col; gc.lineWidth = lw; gc.stroke(); };
+  ring(R + 3.2, "rgba(56,214,255,.10)", 1 * DPR); ring(R, "rgba(56,214,255,.22)", 1.2 * DPR); ring(R - 2.2, "rgba(255,181,71,.10)", 1 * DPR);
+  for (let wk = 0; wk < 52; wk++){
+    const a = -Math.PI / 2 + wk / 52 * Math.PI * 2, big = wk % 13 === 0;
+    const [x1, y1] = proj(W / 2 + R * Math.cos(a), H / 2 + R * Math.sin(a)), [x2, y2] = proj(W / 2 + (R + (big ? 2.4 : 1.1)) * Math.cos(a), H / 2 + (R + (big ? 2.4 : 1.1)) * Math.sin(a));
+    gc.strokeStyle = big ? "rgba(255,181,71,.6)" : "rgba(56,214,255,.3)"; gc.lineWidth = (big ? 2 : 1) * DPR; gc.beginPath(); gc.moveTo(x1, y1); gc.lineTo(x2, y2); gc.stroke();
+  }
+  SEASONS.forEach((s, i) => { const a = -Math.PI / 2 + (i * 13 + 6.5) / 52 * Math.PI * 2, [sx, sy] = proj(W / 2 + (R + 4.2) * Math.cos(a), H / 2 + (R + 4.2) * Math.sin(a));
+    gc.fillStyle = "rgba(214,232,255,.75)"; gc.font = `${11 * DPR}px ui-monospace,Consolas,monospace`; gc.textAlign = "center"; gc.textBaseline = "middle"; gc.fillText(s.toUpperCase(), sx, sy); });
+  // the land and water, tile by tile
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
+    const i = y * W + x, tr = terrain.tiles[i], fr = frame.tiles[i];
+    const a = proj(x, y), b = proj(x + 1, y), c = proj(x + 1, y + 1), d = proj(x, y + 1);
+    gc.beginPath(); gc.moveTo(a[0], a[1]); gc.lineTo(b[0], b[1]); gc.lineTo(c[0], c[1]); gc.lineTo(d[0], d[1]); gc.closePath();
+    gc.fillStyle = tr[5] ? "#06121f" : mixc("#0c1714", "#2f7d5a", Math.min(1, fr[0] / 9));
+    gc.fill();
+    if (!tr[5]){ gc.strokeStyle = "rgba(56,214,255,.05)"; gc.lineWidth = 1; gc.stroke(); }
+    if (!tr[5] && fr[1] > 0){ gc.fillStyle = "rgba(255,216,107,.16)"; gc.fill(); }
+  }
+  // the edge of the world (it wraps: walk off one side and you come back on the other)
+  const e = [proj(0, 0), proj(W, 0), proj(W, H), proj(0, H)];
+  gc.beginPath(); e.forEach((p, i) => i ? gc.lineTo(p[0], p[1]) : gc.moveTo(p[0], p[1])); gc.closePath();
+  gc.strokeStyle = "rgba(56,214,255,.35)"; gc.lineWidth = 1.5 * DPR; gc.shadowColor = "#38d6ff"; gc.shadowBlur = 12 * DPR; gc.stroke(); gc.shadowBlur = 0;
+}
+
+function personPos(r, t){
+  if (!prev) return [r[P.x], r[P.y]];
+  const dx = wrapD(r[P.x] - r[P.fx], W), dy = wrapD(r[P.y] - r[P.fy], H), e = t < 1 ? t * t * (3 - 2 * t) : 1;
+  return [((r[P.fx] + dx * e) % W + W) % W, ((r[P.fy] + dy * e) % H + H) % H];
+}
+function groupsOf(rows){
+  const n = rows.length, parent = rows.map((_, i) => i);
+  const find = i => { while (parent[i] !== i){ parent[i] = parent[parent[i]]; i = parent[i]; } return i; };
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++)
+    if (Math.max(Math.abs(wrapD(rows[i][P.x] - rows[j][P.x], W)), Math.abs(wrapD(rows[i][P.y] - rows[j][P.y], H))) <= 2) parent[find(i)] = find(j);
+  const gs = new Map(); rows.forEach((r, i) => { const k = find(i); if (!gs.has(k)) gs.set(k, []); gs.get(k).push(r); });
+  return [...gs.values()];
+}
+
+let picks = [];
+function drawMap(now){
+  requestAnimationFrame(drawMap);
+  if (!terrain || !frame) return;
+  const [w, h] = fit(map);
+  if (w !== MW || h !== MH || lastFrameKey !== frame.t + ":" + view.zoom + ":" + view.panX + ":" + view.panY){ setupMap(); paintGround(); lastFrameKey = frame.t + ":" + view.zoom + ":" + view.panX + ":" + view.panY; }
+  g.clearRect(0, 0, MW, MH);
+  g.drawImage(groundCache, 0, 0);
+  const t = Math.min(1, (now - frameAt) / Math.max(200, interval * 0.8)), pulse = (Math.sin(now / 420) + 1) / 2;
+  // this week on the year ring
+  { const R = W * 0.78, a = -Math.PI / 2 + frame.week / 52 * Math.PI * 2, [sx, sy] = proj(W / 2 + R * Math.cos(a), H / 2 + R * Math.sin(a));
+    g.fillStyle = "#fff"; g.shadowColor = "#38d6ff"; g.shadowBlur = 20 * DPR; g.beginPath(); g.arc(sx, sy, (4 + 2 * pulse) * DPR, 0, 7); g.fill(); g.shadowBlur = 0; }
+  // fires
+  for (let i = 0; i < frame.tiles.length; i++) if (frame.tiles[i][4]){
+    const x = i % W, y = Math.floor(i / W), [sx, sy, k] = proj(x + .5, y + .5), [tx, ty] = proj(x + .5, y + .5, 1.6);
+    const grad = g.createLinearGradient(sx, sy, tx, ty); grad.addColorStop(0, "rgba(255,181,71,.9)"); grad.addColorStop(1, "rgba(255,181,71,0)");
+    g.strokeStyle = grad; g.lineWidth = 2.5 * DPR; g.beginPath(); g.moveTo(sx, sy); g.lineTo(tx, ty); g.stroke();
+    g.fillStyle = "#ffb547"; g.shadowColor = "#ffb547"; g.shadowBlur = 16 * DPR; g.beginPath(); g.arc(sx, sy, 3 * DPR * k, 0, 7); g.fill(); g.shadowBlur = 0;
+  }
+  const pos = new Map(); frame.people.forEach(r => pos.set(r[P.id], personPos(r, t)));
+  // couples
+  g.lineWidth = 1.2 * DPR; g.strokeStyle = "rgba(214,232,255,.4)";
+  frame.people.forEach(r => { const q = r[P.partner]; if (!q || r[P.id] > q || !pos.has(q)) return;
+    const a = pos.get(r[P.id]), b = pos.get(q); if (Math.abs(a[0] - b[0]) > W / 2 || Math.abs(a[1] - b[1]) > H / 2) return;
+    const [x1, y1] = proj(a[0] + .5, a[1] + .5), [x2, y2] = proj(b[0] + .5, b[1] + .5); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); });
+  // groups as light pillars
+  g.globalCompositeOperation = "lighter";
+  for (const grp of groupsOf(frame.people)){
+    if (grp.length < 2) continue;
+    const r0 = pos.get(grp[0][P.id]); let mx = 0, my = 0;
+    grp.forEach(r => { const p = pos.get(r[P.id]); mx += r0[0] + wrapD(p[0] - r0[0], W); my += r0[1] + wrapD(p[1] - r0[1], H); });
+    mx = ((mx / grp.length) % W + W) % W; my = ((my / grp.length) % H + H) % H;
+    const hgt = 2 + 1.8 * Math.sqrt(grp.length),   // grows with size; the label gives the exact count
+          [bx, by, k] = proj(mx + .5, my + .5), [tx, ty] = proj(mx + .5, my + .5, hgt);
+    const grad = g.createLinearGradient(bx, by, tx, ty); grad.addColorStop(0, "rgba(56,214,255,.55)"); grad.addColorStop(1, "rgba(56,214,255,0)");
+    g.strokeStyle = grad; g.lineWidth = (3 + grp.length * .4) * DPR * k; g.beginPath(); g.moveTo(bx, by); g.lineTo(tx, ty); g.stroke();
+    g.strokeStyle = `rgba(56,214,255,${.25 + .25 * pulse})`; g.lineWidth = 1.2 * DPR;
+    g.beginPath(); g.ellipse(bx, by, (10 + grp.length * 2) * DPR * k, (10 + grp.length * 2) * DPR * k * Math.cos(view.tilt), 0, 0, 7); g.stroke();
+    g.globalCompositeOperation = "source-over";
+    g.fillStyle = "rgba(214,232,255,.9)"; g.font = `${10.5 * DPR}px ui-monospace,Consolas,monospace`; g.textAlign = "center"; g.fillText(`${grp.length} PEOPLE`, tx, ty - 6 * DPR);
+    g.globalCompositeOperation = "lighter";
+  }
+  g.globalCompositeOperation = "source-over";
+  // people
+  picks = []; const seen = new Map();
+  for (const r of frame.people){
+    let [x, y] = pos.get(r[P.id]); const key = Math.round(x) + "," + Math.round(y), n = (seen.get(key) || 0) + 1; seen.set(key, n);
+    if (n > 1){ x += Math.cos(n * 2.4) * .28; y += Math.sin(n * 2.4) * .28; }
+    const [sx, sy, k] = proj(x + .5, y + .5), grown = r[P.stage] >= 2, col = KINDS[kindOf(r[P.doing])].col, rad = (grown ? 3.4 : 2) * DPR * k * Math.max(1, view.zoom * .8);
+    g.fillStyle = col; g.shadowColor = col; g.shadowBlur = (grown ? 12 : 6) * DPR; g.globalAlpha = grown ? 1 : .8;
+    g.beginPath(); g.arc(sx, sy, rad, 0, 7); g.fill(); g.shadowBlur = 0; g.globalAlpha = 1;
+    if (r[P.starving]){ g.strokeStyle = "#ff4fa3"; g.lineWidth = 1.4 * DPR; g.beginPath(); g.arc(sx, sy, rad + 3 * DPR, 0, 7); g.stroke(); }
+    if (r[P.id] === selected){
+      g.strokeStyle = "#fff"; g.lineWidth = 2 * DPR; g.beginPath(); g.arc(sx, sy, rad + 6 * DPR + 2 * pulse * DPR, 0, 7); g.stroke();
+      const R = terrain.perception || 4, c = [proj(x - R, y - R), proj(x + R + 1, y - R), proj(x + R + 1, y + R + 1), proj(x - R, y + R + 1)];
+      g.setLineDash([5 * DPR, 4 * DPR]); g.strokeStyle = "rgba(56,214,255,.7)"; g.lineWidth = 1.2 * DPR; g.beginPath(); c.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.stroke(); g.setLineDash([]);
+      g.fillStyle = "#fff"; g.font = `${12 * DPR}px system-ui,Segoe UI,sans-serif`; g.textAlign = "center"; g.fillText(r[P.name], sx, sy - rad - 10 * DPR);
+    }
+    picks.push([sx, sy, r]);
+  }
+}
+requestAnimationFrame(drawMap);
+
+// map interaction
+const tip = $("tip");
+function pickAt(e){ const r = map.getBoundingClientRect(), x = (e.clientX - r.left) * DPR, y = (e.clientY - r.top) * DPR; let best = null, bd = 1e9;
+  for (const [sx, sy, row] of picks){ const d = Math.hypot(sx - x, sy - y); if (d < bd){ bd = d; best = row; } } return bd < 14 * DPR ? best : null; }
+let drag = null;
+map.addEventListener("pointerdown", e => { drag = {x: e.clientX, y: e.clientY, moved: false}; map.setPointerCapture(e.pointerId); });
+map.addEventListener("pointermove", e => {
+  if (drag){ const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+    if (drag.moved){ view.panX += dx * DPR; view.panY += dy * DPR; drag.x = e.clientX; drag.y = e.clientY; } return; }
+  const r = pickAt(e), box = map.getBoundingClientRect();
+  if (r){ tip.style.display = "block"; tip.style.left = Math.min(e.clientX - box.left + 14, box.width - 310) + "px"; tip.style.top = (e.clientY - box.top + 14) + "px";
+    tip.innerHTML = `<b>${esc(r[P.name])}</b> · ${r[P.sex] === "F" ? "woman" : "man"}, ${r[P.age]} (${STAGE[r[P.stage]]})<br>${esc(WORDS[act(r[P.doing])] || r[P.doing] || "resting")}${r[P.thought] ? `<br><span style="color:#7189a6">on their mind: ${esc(r[P.thought])}</span>` : ""}`; }
+  else tip.style.display = "none";
+});
+map.addEventListener("pointerup", e => { if (drag && !drag.moved){ const r = pickAt(e); if (r) select(r[P.id]); } drag = null; });
+map.addEventListener("pointerleave", () => tip.style.display = "none");
+map.addEventListener("wheel", e => { e.preventDefault(); view.zoom = Math.max(.6, Math.min(4, view.zoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12))); }, {passive: false});
+$("zin").onclick = () => view.zoom = Math.min(4, view.zoom * 1.3);
+$("zout").onclick = () => view.zoom = Math.max(.6, view.zoom / 1.3);
+$("zall").onclick = () => { view.zoom = 1; view.panX = 0; view.panY = 0; };
+
+// ---------- panels ----------------------------------------------------------------------------------
+function kv(k, v, cls = ""){ return `<div class="kv"><span>${k}</span><b class="${cls}">${v}</b></div>`; }
+function topBar(){
+  const sky = frame.sky || {}, wx = sky.flood ? "flood" : sky.storm ? "storm" : sky.rain ? (frame.season === "winter" ? "snow" : "rain") : "dry";
+  $("tMode").innerHTML = `<span class="led${frame.pop ? "" : " off"}"></span>${live ? "LIVE" : "WATCH"} · SEED ${terrain.seed}`;
+  $("tDate").textContent = `YEAR ${frame.year} · WEEK ${frame.week + 1} · ${frame.season.toUpperCase()}${!live && frame.wps === 0 ? " · PAUSED" : ""}`;
+  $("tSky").textContent = wx.toUpperCase();
+  $("tYear").textContent = `${frame.weather >= 1.1 ? "GOOD" : frame.weather <= 0.9 ? "POOR" : "ORDINARY"} ×${(+frame.weather).toFixed(2)}`;
+  $("tPop").textContent = frame.pop; $("tGen").textContent = frame.gen + 1;
+}
+function overview(){
+  const rows = frame.people, adults = rows.filter(r => r[P.stage] >= 3).length, kids = rows.filter(r => r[P.stage] < 2).length;
+  const couples = rows.filter(r => r[P.partner] && r[P.id] < r[P.partner]).length, starving = rows.filter(r => r[P.starving]).length;
+  const single = rows.filter(r => r[P.stage] === 3 && !r[P.partner] && r[P.age] < 45).length, groups = groupsOf(rows).length;
+  $("overview").innerHTML = kv("People alive", frame.pop) + kv("Adults · children", `${adults} · ${kids}`) + kv("Couples", couples, "c") +
+    kv("Single adults under 45", single, single ? "a" : "") + kv("Groups (within 2 tiles)", groups) + kv("Starving now", starving, starving ? "m" : "g") +
+    kv("Born · died this year", `${frame.born_year ?? "–"} · ${frame.died_year ?? "–"}`);
+  $("ovState").textContent = frame.pop ? (starving > frame.pop / 4 ? "HUNGRY" : "LIVING") : "NO ONE LEFT";
+  $("bY").textContent = frame.born_year ?? 0; $("dY").textContent = frame.died_year ?? 0;
+}
+function line(c, series, col, label, fixedHi){
+  const [w, h, d] = fit(c), x = c.getContext("2d"); x.clearRect(0, 0, w, h);
+  if (series.length < 2){ x.fillStyle = "#3c5270"; x.font = `${11 * d}px ui-monospace,Consolas,monospace`; x.fillText(frame && frame.wps === 0 && !live ? "world paused: press a speed to continue" : "collecting… (one point per week)", 8 * d, 18 * d); return; }
+  const top = Math.max(...series), low = Math.min(...series), lo = 0, hi = fixedHi || Math.max(1, top * 1.2), n = series.length;   // honest scale: from zero
+  x.strokeStyle = "#12203a"; x.lineWidth = 1; for (let k = 1; k < 4; k++){ x.beginPath(); x.moveTo(0, h * k / 4); x.lineTo(w, h * k / 4); x.stroke(); }
+  const pts = series.map((v, i) => [i / (n - 1) * w, h - (v - lo) / (hi - lo) * h]);
+  const grad = x.createLinearGradient(0, 0, 0, h); grad.addColorStop(0, col + "55"); grad.addColorStop(1, col + "00");
+  x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.lineTo(w, h); x.lineTo(0, h); x.closePath(); x.fillStyle = grad; x.fill();
+  x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.strokeStyle = col; x.lineWidth = 2 * d; x.shadowColor = col; x.shadowBlur = 8 * d; x.stroke(); x.shadowBlur = 0;
+  x.fillStyle = "#7189a6"; x.font = `${10.5 * d}px ui-monospace,Consolas,monospace`; x.textAlign = "right"; x.fillText(label(top, low), w - 6 * d, 14 * d); x.textAlign = "left";
+}
+function gauges(){
+  const rows = frame.people, n = Math.max(1, rows.length), adults = rows.filter(r => r[P.stage] >= 3);
+  const items = [
+    ["Fed", rows.filter(r => !r[P.starving]).length / n, "not starving", "#5fe08a"],
+    ["Health", rows.reduce((s, r) => s + r[P.health], 0) / n / 100, "average", "#38d6ff"],
+    ["Mood", rows.reduce((s, r) => s + Math.max(0, r[P.mood]), 0) / n, "average", "#ffb547"],
+    ["Partnered", adults.length ? adults.filter(r => r[P.partner]).length / adults.length : 0, "of adults", "#ff4fa3"],
+  ];
+  if (!$("gauges").children.length) $("gauges").innerHTML = items.map((_, i) => `<div class="g"><canvas id="g${i}" width="220" height="150"></canvas><div id="gl${i}"></div></div>`).join("");
+  items.forEach(([name, v, sub, col], i) => {
+    const c = $("g" + i), x = c.getContext("2d"), w = c.width, h = c.height, R = 62, cx = w / 2, cy = 88;
+    x.clearRect(0, 0, w, h); x.lineCap = "round";
+    x.strokeStyle = "#12203a"; x.lineWidth = 12; x.beginPath(); x.arc(cx, cy, R, Math.PI * .8, Math.PI * 2.2); x.stroke();
+    x.strokeStyle = col; x.shadowColor = col; x.shadowBlur = 12; x.beginPath(); x.arc(cx, cy, R, Math.PI * .8, Math.PI * (.8 + 1.4 * Math.max(0, Math.min(1, v)))); x.stroke(); x.shadowBlur = 0;
+    x.fillStyle = "#fff"; x.font = "600 28px ui-monospace,Consolas,monospace"; x.textAlign = "center"; x.fillText(name === "Mood" ? v.toFixed(2) : Math.round(v * 100) + "%", cx, cy + 10);
+    $("gl" + i).textContent = `${name} · ${sub}`;
+  });
+  const fed = items[0][1]; $("hState").textContent = fed > .9 ? "STEADY" : fed > .7 ? "STRAINED" : "FAMINE";
+}
+function activity(){
+  const grown = frame.people.filter(r => r[P.stage] >= 2), cnt = {}; for (const k in KINDS) cnt[k] = 0;
+  grown.forEach(r => cnt[kindOf(r[P.doing])]++);
+  const c = $("actRing"), [w, h, d] = fit(c), x = c.getContext("2d"), cx = w / 2, cy = h / 2, R = Math.min(w, h) * .38, n = Math.max(1, grown.length);
+  x.clearRect(0, 0, w, h); let a0 = -Math.PI / 2;
+  x.lineWidth = R * .32; x.strokeStyle = "#12203a"; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.stroke();
+  for (const [k, v] of Object.entries(KINDS)){ if (!cnt[k]) continue; const a1 = a0 + cnt[k] / n * Math.PI * 2;
+    x.strokeStyle = v.col; x.shadowColor = v.col; x.shadowBlur = 10 * d; x.beginPath(); x.arc(cx, cy, R, a0 + .03, a1 - .03); x.stroke(); a0 = a1; }
+  x.shadowBlur = 0; x.fillStyle = "#fff"; x.font = `600 ${18 * d}px ui-monospace,Consolas,monospace`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(grown.length, cx, cy);
+  $("actList").innerHTML = Object.entries(KINDS).map(([k, v]) => `<div class="kv"><span><span class="dot" style="background:${v.col}"></span>${v.label}</span><b>${cnt[k]}</b></div>`).join("");
+  $("actN").textContent = `${grown.length} teens & adults`;
+}
+function families(){
+  const rows = frame.people, c = $("famNet"), [w, h, d] = fit(c), x = c.getContext("2d"); x.clearRect(0, 0, w, h);
+  const groups = groupsOf(rows).sort((a, b) => b.length - a.length), place = new Map();
+  // each group on its own arc of a circle, so families sit together
+  let k = 0; const N = rows.length, cx = w / 2, cy = h / 2, R = Math.min(w, h) * .4;
+  groups.forEach(gr => { gr.forEach(r => { const a = -Math.PI / 2 + (k++ + .5) / Math.max(1, N) * Math.PI * 2; place.set(r[P.id], [cx + R * Math.cos(a), cy + R * Math.sin(a), r]); }); k += .6; });
+  x.globalCompositeOperation = "lighter";
+  rows.forEach(r => { const a = place.get(r[P.id]);
+    if (r[P.partner] && r[P.id] < r[P.partner] && place.has(r[P.partner])){ const b = place.get(r[P.partner]);
+      x.strokeStyle = "rgba(255,255,255,.75)"; x.lineWidth = 1.6 * d; x.beginPath(); x.moveTo(a[0], a[1]); x.quadraticCurveTo(cx, cy, b[0], b[1]); x.stroke(); }
+    if (r[P.carer] && place.has(r[P.carer])){ const b = place.get(r[P.carer]);
+      x.strokeStyle = "rgba(56,214,255,.6)"; x.lineWidth = 1.2 * d; x.beginPath(); x.moveTo(a[0], a[1]); x.quadraticCurveTo(cx, cy, b[0], b[1]); x.stroke(); } });
+  x.globalCompositeOperation = "source-over";
+  place.forEach(([px, py, r]) => { const col = r[P.stage] < 2 ? "#7189a6" : r[P.sex] === "F" ? "#ff8cc0" : "#7fb6ff";
+    x.fillStyle = col; x.shadowColor = col; x.shadowBlur = 6 * d; x.beginPath(); x.arc(px, py, (r[P.stage] < 2 ? 2.4 : 3.6) * d, 0, 7); x.fill(); });
+  x.shadowBlur = 0;
+  const couples = rows.filter(r => r[P.partner] && r[P.id] < r[P.partner]).length, cared = rows.filter(r => r[P.carer]).length;
+  $("famN").textContent = `${couples} couples · ${cared} cared for`;
+  x.fillStyle = "#7189a6"; x.font = `${10 * d}px ui-monospace,Consolas,monospace`; x.textAlign = "left";
+  x.fillText("white couple · cyan carer", 6 * d, h - 6 * d);
+}
+function food(){
+  const land = frame.tiles.filter((_, i) => !terrain.tiles[i][5]), mean = land.reduce((s, t) => s + t[0], 0) / Math.max(1, land.length) / 9;
+  foodHist.push(mean); if (foodHist.length > 600) foodHist.shift();
+  line($("foodChart"), foodHist, "#5fe08a", (t, l) => `wild food, share of capacity (0–100%)`, 1);
+  const fires = frame.tiles.filter(t => t[4]).length, crops = frame.tiles.filter(t => t[1] > 0).length;
+  $("foodN").textContent = `${Math.round(mean * 100)}% full · ${fires} fires · ${crops} sown`;
+}
+function brain(){
+  const c = $("brain"), [w, h, d] = fit(c), x = c.getContext("2d"); x.clearRect(0, 0, w, h);
+  const b = personInfo && personInfo.brain;
+  if (!b){ x.fillStyle = "#3c5270"; x.font = `${11 * d}px ui-monospace,Consolas,monospace`; x.fillText("click a person on the map", 8 * d, 18 * d); $("brainN").textContent = "click a person"; return; }
+  const NA = b.actions.length, NC = b.n_contexts, cxp = k => w * .14 + (k % 2 ? 6 : -6) * d, cyp = k => 10 * d + k * (h - 20 * d) / (NC - 1), ax = w * .64, ay = j => 10 * d + j * (h - 20 * d) / (NA - 1);
+  const mx = Math.max(5, ...b.q.map(Math.abs));
+  x.globalCompositeOperation = "lighter";
+  for (let k = 0; k < NC; k++) for (let j = 0; j < NA; j++){ const v = b.q[k * NA + j]; if (!v) continue; const on = k === b.ctx;
+    x.globalAlpha = (on ? .2 : .04) + (on ? .75 : .3) * Math.abs(v) / mx; x.strokeStyle = v > 0 ? "#38d6ff" : "#ff4fa3"; x.lineWidth = (on ? 1 + 3 * Math.abs(v) / mx : .8) * d;
+    x.beginPath(); x.moveTo(cxp(k), cyp(k)); x.bezierCurveTo(w * .4, cyp(k), w * .4, ay(j), ax, ay(j)); x.stroke(); }
+  x.globalCompositeOperation = "source-over"; x.globalAlpha = 1;
+  for (let k = 0; k < NC; k++){ const on = k === b.ctx; x.fillStyle = on ? "#fff" : "#2f6f9a"; x.beginPath(); x.arc(cxp(k), cyp(k), (on ? 4 : 1.8) * d, 0, 7); x.fill(); }
+  b.actions.forEach((a, j) => { const ch = a === b.chosen, wd = b.weighed.includes(a); x.fillStyle = ch ? "#fff" : wd ? "#38d6ff" : "#2f6f9a";
+    x.beginPath(); x.arc(ax, ay(j), (ch ? 4 : wd ? 3 : 1.8) * d, 0, 7); x.fill();
+    if (ch || wd){ x.font = `${9.5 * d}px ui-monospace,Consolas,monospace`; x.textAlign = "left"; x.textBaseline = "middle"; x.fillText(a + (ch ? " ✓" : ""), ax + 7 * d, ay(j)); } });
+  $("brainN").textContent = `${personInfo.name} · ${b.learned}/608 learned`;
+}
+function discoveries(){
+  const firsts = news.filter(([, , kind, text]) => kind === "first" || /the first|beginning of/.test(text || ""));
+  $("discN").textContent = `${firsts.length} firsts`;
+  $("disc").innerHTML = firsts.slice(-14).reverse().map(([y, text]) => {
+    const m = /: (the (first|beginning of)[^.]*)/.exec(text); return `<div class="kv"><span>${esc(m ? m[1] : text)}</span><b>Y${y}</b></div>`; }).join("") || '<p class="note">None yet.</p>';
+}
+function feed(){
+  $("feed").innerHTML = news.slice(-60).reverse().map(([y, text, kind]) =>
+    `<p class="${kind === "first" || /the first|beginning of/.test(text) ? "first" : ""}"><span>${esc(text)}</span><span class="y">Y${y}</span></p>`).join("") || '<p class="note">Nothing yet.</p>';
+}
+function status(){
+  $("sState").textContent = frame.pop ? `living · ${frame.pop} people` : "no one is left";
+  const last = news[news.length - 1]; $("sLast").textContent = last ? `Y${last[0]} · ${last[1].slice(0, 70)}${last[1].length > 70 ? "…" : ""}` : "—";
+  const left = 13 - (frame.week % 13); $("sNext").textContent = `${left} week${left === 1 ? "" : "s"} (${SEASONS[(SEASONS.indexOf(frame.season) + 1) % 4]})`;
+}
+
+// ---------- a person ----------------------------------------------------------------------------------
+function select(id){ selected = id; personInfo = null; personAt = -1; loadPerson(); }
+function loadPerson(){
+  if (!selected) return; const id = selected;
+  fetch("/person?id=" + encodeURIComponent(id)).then(r => r.json()).then(p => { if (id !== selected) return; personInfo = p; personAt = frame ? frame.t : 0; drawer(); brain(); });
+}
+function bars(obj, max, col){ return Object.entries(obj).map(([k, v]) =>
+  `<div class="bar"><span>${esc(k)}</span><div class="meter"><i style="width:${Math.max(0, Math.min(1, v / max)) * 100}%;background:${col}"></i></div><span class="v2">${(+v).toFixed(2)}</span></div>`).join(""); }
+function drawer(){
+  const el = $("drawer"), p = personInfo; if (!selected || !p){ el.hidden = true; return; }
+  el.hidden = false; const m = p.mind || {};
+  const tags = [`${p.sex === "F" ? "woman" : "man"}, ${p.age}`, p.stage, `generation ${p.generation + 1}`, `health ${p.health}`];
+  const fam = [p.partner ? `partner: ${esc(p.partner)}` : "no partner", p.mother ? `mother: ${esc(p.mother)}` : "", p.father ? `father: ${esc(p.father)}` : "",
+    p.children && p.children.length ? `children: ${p.children.map(esc).join(", ")}` : ""].filter(Boolean);
+  const chosen = (m.weighed || []).find(o => o.chosen), mx = Math.max(.01, ...(m.weighed || []).map(o => o.score));
+  el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="n">${esc(p.name)}</span><button id="closeP">×</button></div>
+    <div class="tags">${tags.map(t => `<span class="tag">${t}</span>`).join("")}${p.alive ? "" : `<span class="tag" style="color:#ff4fa3">died: ${esc(p.death)}</span>`}</div>
+    <div class="note">${fam.join(" · ")}</div>
+    ${chosen ? `<div class="k2">This week</div><div>They chose to <b style="color:#fff">${esc(chosen.text)}</b>.</div>` : ""}
+    ${p.brain ? `<div class="k2">How they decide</div><div class="note" style="margin:0">Situation lit this week: <b style="color:#fff">${esc(FOOD[Math.floor(p.brain.ctx / 8)])}, ${(p.brain.ctx % 8) >= 4 ? "with company" : "alone"}, ${SEASONS[p.brain.ctx % 4]}</b>. ${p.brain.learned} of 608 habits learned (brain panel below).</div>` : ""}
+    ${(m.weighed || []).length ? `<div class="k2">Choices weighed</div>${m.weighed.map(o => `<div class="bar"><span title="${esc(o.text)}">${esc(o.text)}${o.chosen ? " ✓" : ""}</span><div class="meter"><i style="width:${Math.max(0, o.score) / mx * 100}%;background:${o.chosen ? "#fff" : "#38d6ff"}"></i></div><span class="v2">${o.score.toFixed(2)}</span></div>`).join("")}` : ""}
+    ${(m.thoughts || []).length ? `<div class="k2">On their mind</div>${m.thoughts.slice(0, 5).map(o => `<div class="bar"><span title="${esc(o.text)}">${esc(o.text)}</span><div class="meter"><i style="width:${Math.min(1, o.pull) * 100}%;background:#ffb547"></i></div><span class="v2">${o.pull.toFixed(2)}</span></div>`).join("")}` : ""}
+    ${m.feelings ? `<div class="k2">Feelings</div>${bars(m.feelings, 1, "#ff4fa3")}` : ""}
+    <div class="k2">Temperament (inborn)</div>${bars(p.temperament || {}, 1, "#ffb547")}
+    ${(p.memories || []).length ? `<div class="k2">Remembers</div><ul>${p.memories.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    ${(p.makes || []).length ? `<div class="k2">Knows how to make</div><ul>${p.makes.map(x => `<li>${esc(x.what)}: ${esc(x.how)}</li>`).join("")}</ul>` : ""}
+    ${(p.beliefs || []).length ? `<div class="k2">Has come to believe</div><ul>${p.beliefs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}`;
+  $("closeP").onclick = () => { selected = null; personInfo = null; drawer(); brain(); };
+}
+
+// ---------- the stream ------------------------------------------------------------------------------
+function speedButtons(){
+  const el = $("speed"); if (live){ el.innerHTML = '<span class="cap">their own clock</span>'; return; }
+  if (!el.querySelector("button")) [["❚❚", 0], ["1", 1], ["4", 4], ["16", 16], ["52", 52]].forEach(([l, v]) => { const b = document.createElement("button"); b.textContent = l; b.dataset.v = v; b.onclick = () => fetch("/speed?wps=" + v); el.appendChild(b); });
+  el.querySelectorAll("button").forEach(b => b.classList.toggle("on", +b.dataset.v === frame.wps));
+}
+function render(){
+  topBar(); overview(); gauges(); activity(); families(); food(); discoveries(); feed(); status();
+  line($("popChart"), popHist.map(v => v[1]), "#38d6ff", (t, l) => `high ${t} · low ${l}`); $("popNow").textContent = frame.pop;
+  if (selected && frame.t !== personAt) loadPerson();
+}
+fetch("/terrain").then(r => r.json()).then(t => {
+  terrain = t; W = t.width; H = t.height; live = t.live;
+  (t.chronicle || []).forEach(x => news.push([x.year, x.text, x.kind, x.text]));
+  const es = new EventSource("/stream");
+  es.onmessage = e => {
+    const f = JSON.parse(e.data);
+    if (frame && f.t === frame.t){ frame.wps = f.wps; speedButtons(); topBar(); return; }
+    prev = frame; frame = f; interval = frameAt ? performance.now() - frameAt : 500; frameAt = performance.now();
+    (f.news || []).forEach(x => news.push([x.year, x.text, x.kind, x.text]));
+    popHist.push([f.t, f.pop]); if (popHist.length > 2000) popHist.shift();
+    speedButtons(); render();
+  };
+});
+window.addEventListener("resize", () => { if (frame) render(); });
+</script>
+</body>
+</html>

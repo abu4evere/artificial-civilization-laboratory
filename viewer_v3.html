@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Their world</title>
+<style>
+/* ACL: the living world, in two screens. The world: where everyone is and what they are doing. A person: their brain,
+   as the code really has it. Every number and light is read from the running world. The pixel-art page is at /story. */
+:root{--bg:#03060b;--panel:rgba(9,16,28,.9);--panel-2:#0b1424;--ink:#d6e8ff;--muted:#7f97b3;--line:#17263c;
+ --cyan:#38d6ff;--amber:#ffb547;--mag:#ff4fa3;--green:#5fe08a;--white:#fff}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 40%,#0a1729 0%,#03060b 70%);color:var(--ink);
+ font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}
+h2{font:500 11.5px ui-monospace,Consolas,monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+button{background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:6px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+button:hover{border-color:var(--cyan)}
+button.on{border-color:var(--cyan);color:var(--white);box-shadow:0 0 10px rgba(56,214,255,.35)}
+.view{display:grid;height:100vh;gap:12px;padding:12px 14px}
+/* header (both screens) */
+.head{display:flex;align-items:center;gap:16px;padding:10px 16px;flex-wrap:wrap}
+.head .t{font:600 17px ui-monospace,Consolas,monospace;letter-spacing:2px;color:var(--white)}
+.head .d{color:var(--muted);font-size:14px}
+.head .sp{margin-left:auto;display:flex;align-items:center;gap:6px}
+.head .sp span{color:var(--muted);font-size:12.5px}
+.led{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--green);box-shadow:0 0 8px var(--green)}
+/* world screen */
+#world{grid-template-rows:auto auto minmax(0,1fr)}
+.summary{padding:12px 18px;font-size:17px;color:var(--white)}
+.summary .hint{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:12px;min-height:0}
+.stage{position:relative;min-height:0;overflow:hidden}
+canvas#map{display:block;width:100%;height:100%;cursor:pointer;touch-action:none}
+.legend{position:absolute;left:12px;top:12px;max-width:min(360px,60%);background:rgba(6,12,22,.82);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--ink);pointer-events:none}
+.legend .r{display:flex;flex-wrap:wrap;gap:4px 14px}
+.legend .n{color:var(--muted);font-size:12px;margin-top:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.zoom{position:absolute;right:12px;top:12px;display:flex;gap:6px}
+.click{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(6,12,22,.85);border:1px solid var(--cyan);border-radius:999px;padding:6px 14px;font-size:13.5px;color:var(--white);pointer-events:none;box-shadow:0 0 14px rgba(56,214,255,.25)}
+.tip{position:absolute;pointer-events:none;background:rgba(4,10,20,.95);border:1px solid var(--cyan);border-radius:9px;padding:8px 11px;font-size:13px;display:none;max-width:300px;z-index:3}
+.tip b{color:var(--white)}
+.side{display:flex;flex-direction:column;gap:12px;min-height:0}
+.box{padding:14px 16px}
+.row{display:grid;grid-template-columns:150px 1fr 30px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.meter{height:8px;background:#0a1322;border-radius:4px;overflow:hidden}.meter i{display:block;height:100%;border-radius:4px}
+.v{text-align:right;color:var(--white);font:600 13px ui-monospace,Consolas,monospace}
+.health{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 14px}
+.health div{font-size:13.5px;color:var(--muted)}
+.health b{display:block;font:600 22px ui-monospace,Consolas,monospace;color:var(--white)}
+.feed{overflow-y:auto;min-height:0;flex:1}
+.feed p{margin:0 0 8px;font-size:14px}
+.feed .y{color:var(--muted);font:12px ui-monospace,Consolas,monospace;margin-right:8px}
+.feed p.first{border-left:3px solid var(--amber);padding-left:9px}
+/* person screen */
+#person{grid-template-rows:auto minmax(0,1fr)}
+.pmain{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:12px;min-height:0}
+.brainbox{position:relative;min-height:0;display:flex;flex-direction:column;padding:12px 14px}
+.brainbox .cols{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;color:var(--muted);font:11.5px ui-monospace,Consolas,monospace;letter-spacing:1.2px;text-transform:uppercase;margin-top:6px}
+canvas#brain{width:100%;flex:1;min-height:0;display:block}
+.btip{position:absolute;pointer-events:none;background:rgba(4,10,20,.95);border:1px solid var(--cyan);border-radius:9px;padding:7px 10px;font-size:13px;display:none;max-width:300px}
+.story{overflow-y:auto;padding:14px 16px}
+.story .n{font-size:24px;font-weight:650;color:var(--white)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tag{background:#0a1322;border:1px solid var(--line);border-radius:7px;padding:2px 8px;font-size:13px}
+.k{font:11.5px ui-monospace,Consolas,monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+.opt{display:grid;grid-template-columns:130px 1fr 40px;gap:8px;align-items:center;font-size:14px;margin:5px 0}
+.opt .st{height:10px;background:#0a1322;border-radius:5px;position:relative;overflow:hidden}
+.opt .st i{position:absolute;top:0;bottom:0}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:6px}
+.sw{display:inline-block;width:16px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.story ul{margin:0;padding-left:18px}.story li{font-size:14px;margin:3px 0}
+.p{font-size:14px;color:var(--muted);margin:6px 0}
+.p b{color:var(--white)}
+a{color:var(--cyan)}
+@media (max-width:1000px){
+  body{overflow:auto}.view{height:auto}
+  .main,.pmain{grid-template-columns:1fr}.stage{height:68vh}.brainbox{height:70vh}
+}
+</style>
+</head>
+<body>
+
+<!-- ======================== THE WORLD ======================== -->
+<div class="view" id="world">
+  <header class="panel head">
+    <span class="t">ACL · THEIR WORLD</span>
+    <span class="d" id="date"><span class="led"></span>connecting…</span>
+    <span class="sp" id="speed"></span>
+  </header>
+  <div class="panel summary" id="summary">…<span class="hint"></span></div>
+  <section class="main">
+    <div class="panel stage">
+      <canvas id="map" aria-label="Their world"></canvas>
+      <div class="legend">
+        <div class="r" id="legendKinds"></div>
+        <div class="n">Each dot is a person, coloured by what they are doing this week. A light pillar marks a group (its label says how many). Fires glow amber. Greener land holds more wild food.</div>
+      </div>
+      <div class="zoom"><button id="zin">+</button><button id="zout">−</button><button id="zall">Reset view</button></div>
+      <div class="click">Click any person to see inside their mind</div>
+      <div class="tip" id="tip"></div>
+    </div>
+    <div class="side">
+      <div class="panel box"><h2>What people are doing</h2><div id="doing"></div></div>
+      <div class="panel box"><h2>How the people are</h2><div class="health" id="health"></div></div>
+      <div class="panel box" style="flex:1;display:flex;flex-direction:column;min-height:0">
+        <h2>What has happened <a href="/chronicle" target="_blank" rel="noopener" style="float:right">all ↗</a></h2>
+        <div class="feed" id="feed"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================== A PERSON ======================== -->
+<div class="view" id="person" hidden>
+  <header class="panel head">
+    <button id="back">← Back to the world</button>
+    <span class="t" id="pTitle">—</span>
+    <span class="d" id="pDate"></span>
+    <span class="sp"><button id="delta" title="Colour the learned connections by how much they changed since you opened this person">Show what they learned while you watched</button></span>
+  </header>
+  <section class="pmain">
+    <div class="panel brainbox">
+      <h2>Inside their mind, this week</h2>
+      <canvas id="brain" width="2400" height="1300" aria-label="Brain scan"></canvas>
+      <div class="cols"><span>What they sense and feel</span><span>Situation neurons (32)</span><span>Action neurons (19)</span><span>What they chose</span></div>
+      <div class="btip" id="btip"></div>
+    </div>
+    <div class="panel story" id="story"></div>
+  </section>
+</div>
+
+<script>
+"use strict";
+// ---------- meanings --------------------------------------------------------------------------
+const KINDS = {
+  food:   {label: "getting food",     col: "#5fe08a", acts: ["forage", "hunt", "fish", "take", "fill"]},
+  work:   {label: "making, carrying", col: "#ffb547", acts: ["make", "gather", "put", "heat"]},
+  social: {label: "with others",      col: "#38d6ff", acts: ["talk", "give", "care", "court", "play"]},
+  move:   {label: "on the move",      col: "#e8f4ff", acts: ["explore", "join"]},
+  danger: {label: "fighting, fleeing", col: "#ff4fa3", acts: ["attack", "steal", "flee"]},
+  rest:   {label: "resting",          col: "#4f86c6", acts: ["rest", ""]},
+};
+const KIND_OF = {}; for (const [k, v] of Object.entries(KINDS)) for (const a of v.acts) KIND_OF[a] = k;
+const WORDS = {rest:"rest", forage:"gather plants", hunt:"hunt", fish:"fish", gather:"pick something up", put:"set something down",
+  take:"fetch stored food", make:"make something", play:"play", explore:"explore", give:"give food", care:"care for someone",
+  talk:"talk", court:"court someone", steal:"steal", attack:"attack", flee:"flee", join:"go to someone or somewhere", heat:"tend a fire", fill:"fetch water"};
+const STAGE = ["baby", "child", "teen", "adult", "elder"];
+const P = {id:0, name:1, x:2, y:3, fx:4, fy:5, sex:6, stage:7, doing:8, aim:9, line:10, carer:11, things:12, mood:13,
+  sick:14, starving:15, grief:16, pregnant:17, health:18, partner:19, age:20, thought:21, state:22};
+const SEASONS = ["spring", "summer", "autumn", "winter"];
+const FOOD = ["under ½ week of food, or ill", "½–2 weeks of food", "2–6 weeks of food", "6+ weeks of food"];
+const BODY = ["hunger", "thirst", "fatigue", "health", "mood", "fear", "anger", "grief", "loneliness"];
+const GENES = ["curiosity", "diligence", "sociability", "kindness", "temper", "anxiety", "care", "boldness"];
+const SENSE = ["food held", "company", "season"];
+// which drives and inborn traits enter each action's instinct (read from acl/mind.py; links, not weights)
+const WIRE = {rest:["fatigue","health"], forage:["hunger","diligence"], hunt:["hunger","boldness","fear"], gather:["curiosity"],
+  put:["diligence"], take:["hunger","kindness"], make:["diligence"], play:["curiosity"],
+  explore:["curiosity","hunger","loneliness","sociability","boldness","thirst"], give:["kindness"], care:["kindness","care"],
+  talk:["sociability","loneliness","care"], court:["sociability","hunger"], steal:["hunger","kindness","temper"],
+  attack:["anger","temper","boldness","kindness"], flee:["fear","anxiety","boldness"], join:["loneliness","sociability","thirst","hunger"],
+  heat:["health"], fill:["thirst"]};
+const act = d => (d || "").split(" ")[0];
+const kindOf = d => KIND_OF[act(d)] || "rest";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = id => document.getElementById(id);
+const ctxLabel = k => `${FOOD[Math.floor(k / 8)]} · ${(k % 8) >= 4 ? "with company" : "alone"} · ${SEASONS[k % 4]}`;
+function wrapD(d, n){ d = ((d % n) + n) % n; return d > n / 2 ? d - n : d; }
+function hexRgb(h){ const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function mixc(a, b, t){ const x = hexRgb(a), y = hexRgb(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(",")})`; }
+function fit(c){ const r = c.getBoundingClientRect(), d = devicePixelRatio || 1; const w = Math.max(10, Math.round(r.width * d)), h = Math.max(10, Math.round(r.height * d));
+  if (c.width !== w || c.height !== h){ c.width = w; c.height = h; } return [w, h, d]; }
+$("legendKinds").innerHTML = Object.values(KINDS).map(k => `<span><span class="dot" style="background:${k.col};box-shadow:0 0 6px ${k.col}"></span>${k.label}</span>`).join("");
+
+// ---------- state ------------------------------------------------------------------------------
+let terrain = null, W = 40, H = 40, live = false, frame = null, prev = null, frameAt = 0, interval = 500;
+let selected = null, personInfo = null, personAt = -1, firstQ = null, showDelta = false;
+const news = [];
+const view = {zoom: 1, panX: 0, panY: 0, tilt: 0.9};
+
+// ---------- the world as a tilted plane ---------------------------------------------------------
+const map = $("map"), g = map.getContext("2d");
+let MW = 0, MH = 0, DPR = 1, S = 1, CX = 0, CY = 0, groundKey = "";
+const DIST = 95;
+function setupMap(){ S = Math.min(MW / (W * 1.7), MH / (H * 1.12)) * view.zoom; CX = MW / 2 + view.panX; CY = MH * 0.52 + view.panY; }
+function proj(x, y, hgt = 0){
+  const u = x - W / 2, v = y - H / 2, z = DIST - v * Math.sin(view.tilt), k = DIST / z;
+  return [CX + u * S * k, CY + (v * Math.cos(view.tilt) - hgt) * S * k, k];
+}
+const ground = document.createElement("canvas"), gc = ground.getContext("2d");
+function paintGround(){
+  ground.width = MW; ground.height = MH; gc.clearRect(0, 0, MW, MH);
+  const R = W * 0.78;
+  const ring = (r, col, lw) => { gc.beginPath(); for (let i = 0; i <= 120; i++){ const a = i / 120 * Math.PI * 2, [sx, sy] = proj(W / 2 + r * Math.cos(a), H / 2 + r * Math.sin(a)); i ? gc.lineTo(sx, sy) : gc.moveTo(sx, sy); } gc.strokeStyle = col; gc.lineWidth = lw; gc.stroke(); };
+  ring(R, "rgba(56,214,255,.25)", 1.2 * DPR); ring(R + 3, "rgba(56,214,255,.08)", 1 * DPR);
+  for (let wk = 0; wk < 52; wk++){ const a = -Math.PI / 2 + wk / 52 * Math.PI * 2, big = wk % 13 === 0, r2 = R + (big ? 2.2 : 1);
+    const [x1, y1] = proj(W / 2 + R * Math.cos(a), H / 2 + R * Math.sin(a)), [x2, y2] = proj(W / 2 + r2 * Math.cos(a), H / 2 + r2 * Math.sin(a));
+    gc.strokeStyle = big ? "rgba(255,181,71,.7)" : "rgba(56,214,255,.3)"; gc.lineWidth = (big ? 2 : 1) * DPR; gc.beginPath(); gc.moveTo(x1, y1); gc.lineTo(x2, y2); gc.stroke(); }
+  SEASONS.forEach((s, i) => { const a = -Math.PI / 2 + (i * 13 + 6.5) / 52 * Math.PI * 2, [sx, sy] = proj(W / 2 + (R + 4) * Math.cos(a), H / 2 + (R + 4) * Math.sin(a));
+    gc.fillStyle = "rgba(214,232,255,.8)"; gc.font = `${12 * DPR}px ui-monospace,Consolas,monospace`; gc.textAlign = "center"; gc.textBaseline = "middle"; gc.fillText(s.toUpperCase(), sx, sy); });
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
+    const i = y * W + x, tr = terrain.tiles[i], fr = frame.tiles[i], a = proj(x, y), b = proj(x + 1, y), c = proj(x + 1, y + 1), d = proj(x, y + 1);
+    gc.beginPath(); gc.moveTo(a[0], a[1]); gc.lineTo(b[0], b[1]); gc.lineTo(c[0], c[1]); gc.lineTo(d[0], d[1]); gc.closePath();
+    gc.fillStyle = tr[5] ? "#06121f" : mixc("#0c1714", "#2f7d5a", Math.min(1, fr[0] / 9)); gc.fill();
+    if (!tr[5]){ gc.strokeStyle = "rgba(56,214,255,.05)"; gc.lineWidth = 1; gc.stroke(); }
+  }
+  const e = [proj(0, 0), proj(W, 0), proj(W, H), proj(0, H)];
+  gc.beginPath(); e.forEach((p, i) => i ? gc.lineTo(p[0], p[1]) : gc.moveTo(p[0], p[1])); gc.closePath();
+  gc.strokeStyle = "rgba(56,214,255,.35)"; gc.lineWidth = 1.5 * DPR; gc.shadowColor = "#38d6ff"; gc.shadowBlur = 12 * DPR; gc.stroke(); gc.shadowBlur = 0;
+}
+function personPos(r, t){
+  if (!prev) return [r[P.x], r[P.y]];
+  const dx = wrapD(r[P.x] - r[P.fx], W), dy = wrapD(r[P.y] - r[P.fy], H), e = t < 1 ? t * t * (3 - 2 * t) : 1;
+  return [((r[P.fx] + dx * e) % W + W) % W, ((r[P.fy] + dy * e) % H + H) % H];
+}
+function groupsOf(rows){
+  const n = rows.length, parent = rows.map((_, i) => i), find = i => { while (parent[i] !== i){ parent[i] = parent[parent[i]]; i = parent[i]; } return i; };
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++)
+    if (Math.max(Math.abs(wrapD(rows[i][P.x] - rows[j][P.x], W)), Math.abs(wrapD(rows[i][P.y] - rows[j][P.y], H))) <= 2) parent[find(i)] = find(j);
+  const gs = new Map(); rows.forEach((r, i) => { const k = find(i); if (!gs.has(k)) gs.set(k, []); gs.get(k).push(r); }); return [...gs.values()];
+}
+let picks = [];
+function drawMap(now){
+  requestAnimationFrame(drawMap);
+  if (!terrain || !frame || $("world").hidden) return;
+  const [w, h, d] = fit(map); const key = `${w}:${h}:${frame.t}:${view.zoom}:${view.panX}:${view.panY}`;
+  if (key !== groundKey){ MW = w; MH = h; DPR = d; setupMap(); paintGround(); groundKey = key; }
+  g.clearRect(0, 0, MW, MH); g.drawImage(ground, 0, 0);
+  const t = Math.min(1, (now - frameAt) / Math.max(200, interval * .8)), pulse = (Math.sin(now / 420) + 1) / 2;
+  { const R = W * 0.78, a = -Math.PI / 2 + frame.week / 52 * Math.PI * 2, [sx, sy] = proj(W / 2 + R * Math.cos(a), H / 2 + R * Math.sin(a));
+    g.fillStyle = "#fff"; g.shadowColor = "#38d6ff"; g.shadowBlur = 20 * DPR; g.beginPath(); g.arc(sx, sy, (4 + 2 * pulse) * DPR, 0, 7); g.fill(); g.shadowBlur = 0;
+    g.fillStyle = "rgba(255,255,255,.85)"; g.font = `${11 * DPR}px ui-monospace,Consolas,monospace`; g.textAlign = "center"; g.fillText("THIS WEEK", sx, sy - 12 * DPR); }
+  for (let i = 0; i < frame.tiles.length; i++) if (frame.tiles[i][4]){
+    const [sx, sy, k] = proj(i % W + .5, Math.floor(i / W) + .5); g.fillStyle = "#ffb547"; g.shadowColor = "#ffb547"; g.shadowBlur = 16 * DPR; g.beginPath(); g.arc(sx, sy, 3.5 * DPR * k, 0, 7); g.fill(); g.shadowBlur = 0; }
+  const pos = new Map(); frame.people.forEach(r => pos.set(r[P.id], personPos(r, t)));
+  g.lineWidth = 1.3 * DPR; g.strokeStyle = "rgba(214,232,255,.45)";
+  frame.people.forEach(r => { const q = r[P.partner]; if (!q || r[P.id] > q || !pos.has(q)) return; const a = pos.get(r[P.id]), b = pos.get(q);
+    if (Math.abs(a[0] - b[0]) > W / 2 || Math.abs(a[1] - b[1]) > H / 2) return;
+    const [x1, y1] = proj(a[0] + .5, a[1] + .5), [x2, y2] = proj(b[0] + .5, b[1] + .5); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); });
+  for (const grp of groupsOf(frame.people)){
+    if (grp.length < 2) continue;
+    const r0 = pos.get(grp[0][P.id]); let mx = 0, my = 0;
+    grp.forEach(r => { const p = pos.get(r[P.id]); mx += r0[0] + wrapD(p[0] - r0[0], W); my += r0[1] + wrapD(p[1] - r0[1], H); });
+    mx = ((mx / grp.length) % W + W) % W; my = ((my / grp.length) % H + H) % H;
+    const [bx, by, k] = proj(mx + .5, my + .5), [tx, ty] = proj(mx + .5, my + .5, 2 + 1.8 * Math.sqrt(grp.length));
+    const grad = g.createLinearGradient(bx, by, tx, ty); grad.addColorStop(0, "rgba(56,214,255,.5)"); grad.addColorStop(1, "rgba(56,214,255,0)");
+    g.strokeStyle = grad; g.lineWidth = (3 + grp.length * .3) * DPR * k; g.beginPath(); g.moveTo(bx, by); g.lineTo(tx, ty); g.stroke();
+    g.fillStyle = "rgba(214,232,255,.95)"; g.font = `${12 * DPR}px ui-monospace,Consolas,monospace`; g.textAlign = "center"; g.fillText(`${grp.length} people`, tx, ty - 6 * DPR);
+  }
+  picks = []; const seen = new Map();
+  for (const r of frame.people){
+    let [x, y] = pos.get(r[P.id]); const kk = Math.round(x) + "," + Math.round(y), n = (seen.get(kk) || 0) + 1; seen.set(kk, n);
+    if (n > 1){ x += Math.cos(n * 2.4) * .28; y += Math.sin(n * 2.4) * .28; }
+    const [sx, sy, k] = proj(x + .5, y + .5), grown = r[P.stage] >= 2, col = KINDS[kindOf(r[P.doing])].col, rad = (grown ? 4 : 2.4) * DPR * k * Math.max(1, view.zoom * .7);
+    g.fillStyle = col; g.shadowColor = col; g.shadowBlur = (grown ? 12 : 6) * DPR; g.globalAlpha = grown ? 1 : .8; g.beginPath(); g.arc(sx, sy, rad, 0, 7); g.fill(); g.shadowBlur = 0; g.globalAlpha = 1;
+    if (r[P.starving]){ g.strokeStyle = "#ff4fa3"; g.lineWidth = 1.5 * DPR; g.beginPath(); g.arc(sx, sy, rad + 3 * DPR, 0, 7); g.stroke(); }
+    picks.push([sx, sy, r]);
+  }
+}
+requestAnimationFrame(drawMap);
+const tip = $("tip");
+function pickAt(e){ const r = map.getBoundingClientRect(), x = (e.clientX - r.left) * DPR, y = (e.clientY - r.top) * DPR; let best = null, bd = 1e9;
+  for (const [sx, sy, row] of picks){ const d = Math.hypot(sx - x, sy - y); if (d < bd){ bd = d; best = row; } } return bd < 16 * DPR ? best : null; }
+let drag = null;
+map.addEventListener("pointerdown", e => { drag = {x: e.clientX, y: e.clientY, moved: false}; map.setPointerCapture(e.pointerId); });
+map.addEventListener("pointermove", e => {
+  if (drag){ const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+    if (drag.moved){ view.panX += dx * DPR; view.panY += dy * DPR; drag.x = e.clientX; drag.y = e.clientY; } return; }
+  const r = pickAt(e), box = map.getBoundingClientRect();
+  if (r){ tip.style.display = "block"; tip.style.left = Math.min(e.clientX - box.left + 14, box.width - 310) + "px"; tip.style.top = (e.clientY - box.top + 14) + "px";
+    tip.innerHTML = `<b>${esc(r[P.name])}</b> · ${r[P.sex] === "F" ? "woman" : "man"}, ${Math.floor(r[P.age])}<br>this week: ${esc(WORDS[act(r[P.doing])] || r[P.doing] || "rest")}${r[P.thought] ? `<br><span style="color:#7f97b3">thinking: ${esc(r[P.thought])}</span>` : ""}<br><span style="color:#38d6ff">click to see inside their mind</span>`; }
+  else tip.style.display = "none";
+});
+map.addEventListener("pointerup", e => { if (drag && !drag.moved){ const r = pickAt(e); if (r && r[P.stage] >= 2) openPerson(r[P.id]); } drag = null; });
+map.addEventListener("pointerleave", () => tip.style.display = "none");
+map.addEventListener("wheel", e => { e.preventDefault(); view.zoom = Math.max(.6, Math.min(4, view.zoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12))); }, {passive: false});
+$("zin").onclick = () => view.zoom = Math.min(4, view.zoom * 1.3);
+$("zout").onclick = () => view.zoom = Math.max(.6, view.zoom / 1.3);
+$("zall").onclick = () => { view.zoom = 1; view.panX = 0; view.panY = 0; };
+
+// ---------- world panels -----------------------------------------------------------------------------
+const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+function worldPanels(){
+  const rows = frame.people, adults = rows.filter(r => r[P.stage] >= 3), kids = rows.filter(r => r[P.stage] < 2).length;
+  const couples = rows.filter(r => r[P.partner] && r[P.id] < r[P.partner]).length, starving = rows.filter(r => r[P.starving]).length;
+  const singles = rows.filter(r => r[P.stage] === 3 && !r[P.partner] && r[P.age] < 45).length, groups = groupsOf(rows).length;
+  const sky = frame.sky || {}, wx = sky.flood ? "floods" : sky.storm ? "a storm" : sky.rain ? (frame.season === "winter" ? "snow" : "rain") : "dry weather";
+  const yr = frame.weather >= 1.1 ? "a good growing year" : frame.weather <= 0.9 ? "a poor growing year" : "an ordinary growing year";
+  $("date").innerHTML = `<span class="led"${frame.pop ? "" : ' style="background:#ff4fa3;box-shadow:0 0 8px #ff4fa3"'}></span>Year ${frame.year}, week ${frame.week + 1} · ${frame.season} · ${wx} · ${yr}${!live && frame.wps === 0 ? " · paused" : ""}`;
+  $("summary").innerHTML = frame.pop
+    ? `${plural(frame.pop, "person lives", "people live")} in ${plural(groups, "group", "groups")}: ${plural(adults.length, "adult", "adults")} and ${plural(kids, "child", "children")}, ${plural(couples, "couple", "couples")}. ${starving ? `<span style="color:#ff4fa3">${starving} starving.</span>` : "No one is starving."} ${frame.born_year ?? 0} born and ${frame.died_year ?? 0} died this year.`
+      + `<span class="hint">${singles ? `${plural(singles, "adult under 45 has", "adults under 45 have")} no partner. ` : ""}This is generation ${frame.gen + 1}; the founders were generation 1.</span>`
+    : `No one is left.<span class="hint">The land is still here; there is no one to live on it.</span>`;
+  const grown = rows.filter(r => r[P.stage] >= 2), cnt = {}; for (const k in KINDS) cnt[k] = 0; grown.forEach(r => cnt[kindOf(r[P.doing])]++);
+  const n = Math.max(1, grown.length);
+  $("doing").innerHTML = Object.entries(KINDS).map(([k, v]) => `<div class="row"><span><span class="dot" style="background:${v.col}"></span>${v.label}</span><div class="meter"><i style="width:${cnt[k] / n * 100}%;background:${v.col};box-shadow:0 0 8px ${v.col}"></i></div><span class="v">${cnt[k]}</span></div>`).join("");
+  const N = Math.max(1, rows.length);
+  $("health").innerHTML = [
+    [Math.round(rows.filter(r => !r[P.starving]).length / N * 100) + "%", "are fed (not starving)"],
+    [Math.round(rows.reduce((s, r) => s + r[P.health], 0) / N), "average health, out of 100"],
+    [(rows.reduce((s, r) => s + r[P.mood], 0) / N).toFixed(2), "average mood, from −1 to 1"],
+    [adults.length ? Math.round(adults.filter(r => r[P.partner]).length / adults.length * 100) + "%" : "–", "of adults have a partner"],
+  ].map(([v, l]) => `<div><b>${v}</b>${l}</div>`).join("");
+  $("feed").innerHTML = news.slice(-50).reverse().map(([y, text, kind]) => `<p class="${kind === "first" ? "first" : ""}"><span class="y">year ${y}</span>${esc(text)}</p>`).join("") || '<p class="p">Nothing yet.</p>';
+}
+function speedButtons(){
+  const el = $("speed"); if (live){ el.innerHTML = "<span>their world keeps its own time</span>"; return; }
+  if (!el.querySelector("button")){ el.innerHTML = "<span>weeks per second</span>";
+    [["Pause", 0], ["1", 1], ["4", 4], ["16", 16], ["52", 52]].forEach(([l, v]) => { const b = document.createElement("button"); b.textContent = l; b.dataset.v = v; b.onclick = () => fetch("/speed?wps=" + v); el.appendChild(b); }); }
+  el.querySelectorAll("button").forEach(b => b.classList.toggle("on", +b.dataset.v === frame.wps));
+}
+
+// ---------- a person: the brain scan ------------------------------------------------------------------
+function openPerson(id){ selected = id; personInfo = null; firstQ = null; personAt = -1; $("world").hidden = true; $("person").hidden = false; loadPerson(); }
+$("back").onclick = () => { selected = null; personInfo = null; $("person").hidden = true; $("world").hidden = false; groundKey = ""; };
+$("delta").onclick = e => { showDelta = !showDelta; e.target.classList.toggle("on", showDelta); };
+function loadPerson(){
+  if (!selected) return; const id = selected;
+  fetch("/person?id=" + encodeURIComponent(id)).then(r => r.json()).then(p => { if (id !== selected) return;
+    personInfo = p; personAt = frame ? frame.t : 0; if (p.brain && !firstQ) firstQ = p.brain.q.slice(); story(); });
+}
+const bc = $("brain"), bg = bc.getContext("2d"), BW = bc.width, BH = bc.height, hits = [];
+const X = [250, 880, 1560, 2010];
+const inputs = [...SENSE.map(n => ({n, kind: "sense"})), ...BODY.map(n => ({n, kind: "body"})), ...GENES.map(n => ({n, kind: "gene"}))];
+inputs.forEach((o, i) => { o.x = X[0]; o.y = 70 + i * (BH - 160) / (inputs.length - 1) + (o.kind === "body" ? 22 : o.kind === "gene" ? 44 : 0); });
+function curve(x1, y1, x2, y2, col, a, w){ bg.globalAlpha = a; bg.strokeStyle = col; bg.lineWidth = w; bg.beginPath(); bg.moveTo(x1, y1); const m = (x1 + x2) / 2; bg.bezierCurveTo(m, y1, m, y2, x2, y2); bg.stroke(); }
+function bez(x1, y1, x2, y2, t){ const m = (x1 + x2) / 2, u = 1 - t; return [u*u*u*x1 + 3*u*u*t*m + 3*u*t*t*m + t*t*t*x2, u*u*u*y1 + 3*u*u*t*y1 + 3*u*t*t*y2 + t*t*t*y2]; }
+function nodeAt(x, y, r, col, glow, a = 1){ bg.globalAlpha = a; bg.shadowColor = col; bg.shadowBlur = glow; bg.fillStyle = col; bg.beginPath(); bg.arc(x, y, r, 0, 7); bg.fill(); bg.shadowBlur = 0; }
+function label(s, x, y, col, size, align){ bg.globalAlpha = 1; bg.fillStyle = col; bg.font = `${size}px system-ui,Segoe UI,sans-serif`; bg.textAlign = align; bg.textBaseline = "middle"; bg.fillText(s, x, y); }
+function drawBrain(now){
+  requestAnimationFrame(drawBrain);
+  if ($("person").hidden) return;
+  bg.globalCompositeOperation = "source-over"; bg.clearRect(0, 0, BW, BH); hits.length = 0;
+  const b = personInfo && personInfo.brain; if (!b){ label(personInfo && !personInfo.alive ? "They have died." : "Reading their mind…", BW / 2, BH / 2, "#7f97b3", 34, "center"); return; }
+  const NA = b.actions.length, NC = b.n_contexts, ctxN = [...Array(NC)].map((_, k) => ({k, x: X[1] + (k % 2 ? 36 : -36), y: 50 + k * (BH - 100) / (NC - 1)}));
+  const actN = b.actions.map((a, i) => ({a, x: X[2], y: 80 + i * (BH - 160) / (NA - 1)}));
+  const vals = showDelta && firstQ ? b.q.map((v, i) => v - firstQ[i]) : b.q, vmax = Math.max(5, ...vals.map(Math.abs)), t = now / 1000;
+  const level = {...b.body, ...b.genes}, chosen = b.chosen, opts = b.weighed, oy = i => BH / 2 - (opts.length - 1) * 75 + i * 150;
+  bg.globalCompositeOperation = "lighter";
+  for (let k = 0; k < NC; k++) for (let j = 0; j < NA; j++){ const v = vals[k * NA + j]; if (!v) continue; const on = k === b.ctx;
+    curve(ctxN[k].x, ctxN[k].y, actN[j].x, actN[j].y, v > 0 ? "#38d6ff" : "#ff4fa3", (on ? .18 : .05) + (on ? .75 : .4) * Math.abs(v) / vmax, on ? 2 + 5 * Math.abs(v) / vmax : 1.2); }
+  inputs.forEach(o => { if (o.kind === "sense") return; const lv = Math.abs(level[o.n] || 0);
+    actN.forEach(n => { if ((WIRE[n.a] || []).includes(o.n)) curve(o.x, o.y, n.x, n.y, "#ffb547", .05 + .45 * lv * (n.a === chosen ? 1.6 : .7), 1 + 2.5 * lv); }); });
+  inputs.filter(o => o.kind === "sense").forEach(o => curve(o.x, o.y, ctxN[b.ctx].x, ctxN[b.ctx].y, "#ffffff", .55, 2.5));
+  opts.forEach(([a, sc, ch], i) => { const n = actN[b.actions.indexOf(a)]; if (n) curve(n.x, n.y, X[3], oy(i), ch ? "#ffffff" : "#38d6ff", ch ? .9 : .35, ch ? 5 : 2); });
+  const cn = ctxN[b.ctx], chN = actN[b.actions.indexOf(chosen)];
+  const pulse = (x1, y1, x2, y2, col, ph) => { const [px, py] = bez(x1, y1, x2, y2, (t * .45 + ph) % 1); nodeAt(px, py, 6, col, 24); };
+  inputs.filter(o => o.kind === "sense").forEach((o, i) => pulse(o.x, o.y, cn.x, cn.y, "#ffffff", i / 3));
+  if (chN){ pulse(cn.x, cn.y, chN.x, chN.y, "#38d6ff", 0); pulse(cn.x, cn.y, chN.x, chN.y, "#38d6ff", .5);
+    inputs.forEach((o, i) => { if ((WIRE[chosen] || []).includes(o.n)) pulse(o.x, o.y, chN.x, chN.y, "#ffb547", i / 7); });
+    const ci = opts.findIndex(o => o[2]); if (ci >= 0) pulse(chN.x, chN.y, X[3], oy(ci), "#ffffff", .25); }
+  bg.globalCompositeOperation = "source-over";
+  inputs.forEach(o => { const lv = o.kind === "sense" ? 1 : Math.abs(level[o.n] || 0), col = o.kind === "sense" ? "#ffffff" : "#ffb547";
+    nodeAt(o.x, o.y, 9 + 9 * lv, col, 18 * lv + 4, .35 + .65 * lv);
+    const val = o.kind === "sense" ? (o.n === "food held" ? FOOD[Math.floor(b.ctx / 8)].split(" of")[0] : o.n === "company" ? ((b.ctx % 8) >= 4 ? "yes" : "no") : SEASONS[b.ctx % 4]) : (level[o.n] ?? 0).toFixed(2);
+    label(o.n, o.x - 26, o.y, "#a9bdd6", 25, "right"); label(val, o.x + 26, o.y, "#ffffff", 23, "left");
+    hits.push({x: o.x, y: o.y, r: 26, tip: `${o.n}: ${val}${o.kind === "gene" ? " (inborn temperament)" : o.kind === "sense" ? " (one of three senses that pick the situation neuron)" : " (this week)"}`}); });
+  ctxN.forEach(n => { const on = n.k === b.ctx; nodeAt(n.x, n.y, on ? 16 : 7, on ? "#ffffff" : "#2f6f9a", on ? 40 : 6, on ? 1 : .8);
+    hits.push({x: n.x, y: n.y, r: 16, tip: `situation ${n.k + 1} of 32: ${ctxLabel(n.k)}${on ? " (lit this week)" : ""}`}); });
+  label(ctxLabel(b.ctx), cn.x + (cn.x > X[1] ? 30 : -30), cn.y, "#ffffff", 23, cn.x > X[1] ? "left" : "right");
+  actN.forEach((n, j) => { const v = vals[b.ctx * NA + j], isC = n.a === chosen, wd = opts.some(o => o[0] === n.a), col = isC ? "#ffffff" : wd ? "#38d6ff" : "#2f6f9a";
+    nodeAt(n.x, n.y, isC ? 18 : wd ? 12 : 8, col, isC ? 46 : wd ? 18 : 4); label(n.a, n.x + 28, n.y, isC ? "#ffffff" : "#a9bdd6", 25, "left");
+    hits.push({x: n.x, y: n.y, r: 20, tip: `${WORDS[n.a]}: learned habit in this situation ${(b.q[b.ctx * NA + j] / 100).toFixed(2)}${showDelta ? ` (changed ${(v >= 0 ? "+" : "") + (v / 100).toFixed(2)} while you watched)` : ""}`}); });
+  opts.forEach(([a, sc, ch], i) => { const y = oy(i);
+    bg.fillStyle = ch ? "rgba(255,255,255,.12)" : "rgba(56,214,255,.06)"; bg.strokeStyle = ch ? "#ffffff" : "#1d4a66"; bg.lineWidth = ch ? 3 : 1.5;
+    bg.beginPath(); bg.roundRect(X[3] - 10, y - 46, 370, 92, 14); bg.fill(); bg.stroke();
+    label(WORDS[a] || a, X[3] + 8, y - 14, ch ? "#ffffff" : "#bcd3ea", 25, "left"); label(`score ${sc.toFixed(2)}${ch ? "  ✓ chosen" : ""}`, X[3] + 8, y + 20, ch ? "#ffffff" : "#7f97b3", 21, "left"); });
+}
+requestAnimationFrame(drawBrain);
+const btip = $("btip");
+bc.addEventListener("mousemove", e => { const r = bc.getBoundingClientRect(), sx = BW / r.width, sy = BH / r.height, x = (e.clientX - r.left) * sx, y = (e.clientY - r.top) * sy;
+  const h = hits.find(o => Math.hypot(o.x - x, o.y - y) < o.r + 8), box = bc.parentElement.getBoundingClientRect();
+  if (h){ btip.style.display = "block"; btip.textContent = h.tip; btip.style.left = Math.min(e.clientX - box.left + 14, box.width - 310) + "px"; btip.style.top = (e.clientY - box.top + 14) + "px"; } else btip.style.display = "none"; });
+bc.addEventListener("mouseleave", () => btip.style.display = "none");
+function story(){
+  const p = personInfo; if (!p) return; const m = p.mind || {}, b = p.brain;
+  $("pTitle").textContent = p.name.toUpperCase();
+  $("pDate").textContent = frame ? `year ${frame.year}, week ${frame.week + 1} · ${frame.season}` : "";
+  const fam = [p.partner ? `partner <b>${esc(p.partner)}</b>` : "no partner", p.mother ? `mother ${esc(p.mother)}` : "", p.father ? `father ${esc(p.father)}` : "",
+    p.children && p.children.length ? `children ${p.children.map(esc).join(", ")}` : ""].filter(Boolean).join(" · ");
+  const mx = b ? Math.max(.01, ...b.weighed.map(o => Math.abs(o[1]))) : 1;
+  $("story").innerHTML = `<div class="n">${esc(p.name)}</div>
+    <div class="tags">${[`${p.sex === "F" ? "woman" : "man"}, ${Math.floor(p.age)}`, p.stage, `generation ${p.generation + 1}`, `health ${p.health}`].map(x => `<span class="tag">${x}</span>`).join("")}${p.alive ? "" : `<span class="tag" style="color:#ff4fa3">died: ${esc(p.death)}</span>`}</div>
+    <p class="p">${fam}</p>
+    ${b ? `<div class="k">Why they chose what they did</div>
+      ${b.weighed.map(([a, sc, ch, lr]) => { const inst = sc - lr, w = v => Math.max(0, v) / mx * 100;
+        return `<div class="opt"><span${ch ? ' style="color:#fff;font-weight:600"' : ""}>${esc(WORDS[a] || a)}${ch ? " ✓" : ""}</span><div class="st" title="instinct ${inst.toFixed(2)}, habit ${lr.toFixed(2)}"><i style="left:0;width:${w(inst)}%;background:#ffb547"></i><i style="left:${w(inst)}%;width:${w(lr)}%;background:#38d6ff"></i></div><span class="v">${sc.toFixed(2)}</span></div>`; }).join("")}
+      <div class="key"><span><span class="sw" style="background:#ffb547"></span>instinct (drives and temperament, written by nature)</span><span><span class="sw" style="background:#38d6ff"></span>habit (learned from their own life)</span></div>
+      <p class="p">They have learned <b>${b.learned} of 608</b> habits so far. The choice has some chance in it, so the top score does not always win.</p>` : ""}
+    ${(m.thoughts || []).length ? `<div class="k">On their mind</div><ul>${m.thoughts.slice(0, 5).map(o => `<li>${esc(o.text)}</li>`).join("")}</ul>` : ""}
+    ${(p.memories || []).length ? `<div class="k">They remember</div><ul>${p.memories.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    ${(p.makes || []).length ? `<div class="k">They know how to make</div><ul>${p.makes.map(x => `<li>${esc(x.what)}</li>`).join("")}</ul>` : ""}
+    ${(p.beliefs || []).length ? `<div class="k">They have come to believe</div><ul>${p.beliefs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    <div class="k">How to read the brain</div>
+    <p class="p">Three senses (white) light <b>one of 32 situation neurons</b>: how much food they hold, whether anyone is near, and the season. That neuron's lines to the <b>19 action neurons</b> are their habits for this situation: cyan where an action went well before, magenta where it went badly. Amber lines are instinct: which drives and inborn traits push towards which action. Hover any point for details.</p>
+    <p class="p">This is not a neural network. It is a body, a temperament, and a table of habits each person grew from their own life.</p>`;
+}
+
+// ---------- the stream --------------------------------------------------------------------------------
+fetch("/terrain").then(r => r.json()).then(t => {
+  terrain = t; W = t.width; H = t.height; live = t.live;
+  (t.chronicle || []).forEach(x => news.push([x.year, x.text, x.kind]));
+  const es = new EventSource("/stream");
+  es.onmessage = e => {
+    const f = JSON.parse(e.data);
+    if (frame && f.t === frame.t){ frame.wps = f.wps; speedButtons(); worldPanels(); return; }
+    prev = frame; frame = f; interval = frameAt ? performance.now() - frameAt : 500; frameAt = performance.now();
+    (f.news || []).forEach(x => news.push([x.year, x.text, x.kind]));
+    speedButtons(); worldPanels();
+    if (selected && f.t !== personAt) loadPerson();
+  };
+});
+</script>
+</body>
+</html>

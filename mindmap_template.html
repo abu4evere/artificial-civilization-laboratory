@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACL Mind Map</title>
+<style>
+:root{
+  --bg:#f6f4ee; --panel:#ffffff; --ink:#1f2328; --muted:#6b6f76; --line:#e2ded3;
+  --water:#9cc3d9; --land0:#efe8d6; --land1:#7fae6a;
+  --f:#c2577a; --m:#3f7cc4; --child:#9a9a9a; --accent:#d08a1e; --good:#3d9a5b; --bad:#c8463d;
+  --chip:#f1eee6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15181c; --panel:#1d2126; --ink:#e7e5df; --muted:#9aa0a8; --line:#2d3239;
+    --water:#24465c; --land0:#2a2d25; --land1:#4f7a3f;
+    --f:#e07a9c; --m:#6ea5e6; --child:#80858c; --accent:#e9a640; --good:#5cbf7b; --bad:#e86a60;
+    --chip:#262b31;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15181c; --panel:#1d2126; --ink:#e7e5df; --muted:#9aa0a8; --line:#2d3239;
+  --water:#24465c; --land0:#2a2d25; --land1:#4f7a3f;
+  --f:#e07a9c; --m:#6ea5e6; --child:#80858c; --accent:#e9a640; --good:#5cbf7b; --bad:#e86a60;
+  --chip:#262b31;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:16px 16px 8px;max-width:1280px;margin:0 auto}
+h1{font-size:20px;margin:0 0 2px;font-weight:650;letter-spacing:.2px}
+.sub{color:var(--muted);font-size:13px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:1280px;margin:0 auto;padding:6px 16px 10px}
+.bar input[type=range]{flex:1;min-width:160px;accent-color:var(--accent)}
+button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.wk{font-variant-numeric:tabular-nums;color:var(--muted);min-width:170px}
+main{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:14px;max-width:1280px;margin:0 auto;padding:0 16px 24px}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.card h2{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:0 0 8px;font-weight:600}
+canvas{width:100%;height:auto;display:block;border-radius:8px;cursor:pointer;touch-action:manipulation}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin-top:8px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.people{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;max-height:160px;overflow:auto}
+.pp{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:3px 9px;font-size:12px;cursor:pointer;white-space:nowrap}
+.pp.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.right{display:grid;gap:14px;min-width:0}
+.who{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.who .n{font-size:22px;font-weight:650}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{background:var(--chip);border-radius:6px;padding:2px 8px;font-size:12px}
+.tag.warn{color:var(--bad)}
+.doing{margin-top:6px;color:var(--muted)}
+.doing b{color:var(--ink)}
+#graph{width:100%;height:auto;display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 92px 38px;gap:8px;align-items:center;padding:3px 0;font-size:13px}
+.row .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meter{height:7px;background:var(--chip);border-radius:4px;overflow:hidden;position:relative}
+.meter i{position:absolute;top:0;bottom:0;left:0;border-radius:4px;background:var(--muted)}
+.meter.mid i{left:50%}
+.v{font-variant-numeric:tabular-nums;color:var(--muted);text-align:right;font-size:12px}
+.chosen .t{font-weight:650}
+.chosen .meter i{background:var(--accent)}
+.small{font-size:12.5px;color:var(--muted);margin:4px 0}
+.note{max-width:1280px;margin:0 auto;padding:0 16px 24px;color:var(--muted);font-size:12px}
+svg text{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+svg .lbl{fill:var(--muted);font-size:11px;letter-spacing:.6px;text-transform:uppercase}
+</style>
+</head>
+<body>
+<header>
+  <h1>Inside the minds of one ACL world</h1>
+  <div class="sub" id="sub"></div>
+</header>
+<div class="bar">
+  <button id="play" aria-label="Play or pause">Play</button>
+  <input id="week" type="range" min="0" max="51" value="0" aria-label="Week">
+  <span class="wk" id="wk"></span>
+</div>
+<main>
+  <section class="card">
+    <h2>The world this week</h2>
+    <canvas id="map" width="880" height="880" aria-label="World map"></canvas>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--f)"></span>woman</span>
+      <span><span class="dot" style="background:var(--m)"></span>man</span>
+      <span><span class="dot" style="background:var(--child)"></span>child</span>
+      <span>◌ dashed ring: single, seeking</span>
+      <span>— partners</span>
+      <span>□ selected: sight (4 tiles), remembered places, ★ home</span>
+    </div>
+    <div class="people" id="people"></div>
+  </section>
+  <section class="right">
+    <div class="card" id="whoCard"></div>
+    <div class="card">
+      <h2>Mind map</h2>
+      <svg id="graph" viewBox="0 0 640 430" role="img" aria-label="Mind map of the selected person"></svg>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>Choices weighed this week</h2><div id="choices"></div></div>
+      <div class="card"><h2>On their mind</h2><div id="thoughts"></div></div>
+      <div class="card"><h2>Feelings</h2><div id="feel"></div></div>
+      <div class="card"><h2>People they know (affection)</h2><div id="rel"></div></div>
+      <div class="card"><h2>Temperament (genes)</h2><div id="genes"></div></div>
+      <div class="card"><h2>Heard, and puzzled by</h2><div id="heard"></div></div>
+    </div>
+  </section>
+</main>
+<p class="note" id="note"></p>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const W = D.w, H = D.h, SEASONS = ['spring','summer','autumn','winter'];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const name = id => D.names[id] || 'someone';
+const genes = {};
+D.frames.forEach(f => f.people.forEach(p => { if (p.genes && !genes[p.id]) genes[p.id] = p.genes; }));
+let wi = 0, sel = null, timer = null;
+
+const last = D.frames[D.frames.length - 1].week;
+document.getElementById('week').max = D.frames.length - 1;
+document.getElementById('sub').textContent = (D.extinct
+  ? `Control world, seed ${D.seed}: its final years, ${D.year + 1} to ${Math.floor((last - 1) / 52) + 1}, until the last person died`
+  : `Control world, seed ${D.seed}, year ${D.year + 1}`) +
+  `, read ${D.stride > 1 ? 'every ' + D.stride + ' weeks' : 'week by week'} from ACL's own mind reader. Nothing here is scripted: every thought, choice and feeling is the code's.`;
+document.getElementById('note').textContent =
+  'Read-only extract from the control code (code_e13r) via acl/mindview.py. Scores are the utilities the person weighed this week; the chosen option is picked with some randomness, so it is not always the top score.';
+
+function lerp(a, b, t){ return a + (b - a) * t; }
+function hex(c){ c = c.replace('#',''); return [0,2,4].map(i => parseInt(c.slice(i,i+2),16)); }
+function mix(c1, c2, t){ const a = hex(c1), b = hex(c2); return `rgb(${a.map((v,i)=>Math.round(lerp(v,b[i],t))).join(',')})`; }
+function wrapD(a, b, n){ let d = (b - a) % n; if (d < 0) d += n; if (d > n/2) d -= n; return d; }
+
+const cv = document.getElementById('map'), ctx = cv.getContext('2d');
+function frame(){ return D.frames[wi]; }
+function person(id){ return frame().people.find(p => p.id === id); }
+
+function drawMap(){
+  const f = frame(), s = cv.width / W;
+  const water = css('--water'), l0 = css('--land0'), l1 = css('--land1');
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
+    ctx.fillStyle = D.terrain[y][x] ? water : mix(l0, l1, Math.min(1, f.food[y][x]));
+    ctx.fillRect(x*s, y*s, s+0.5, s+0.5);
+  }
+  const P = sel ? person(sel) : null;
+  if (P && P.places){
+    // sight: Chebyshev radius on the wrapping map
+    ctx.strokeStyle = css('--accent'); ctx.lineWidth = 2; ctx.setLineDash([6,4]);
+    ctx.strokeRect((P.x - D.perception)*s, (P.y - D.perception)*s, (2*D.perception+1)*s, (2*D.perception+1)*s);
+    ctx.setLineDash([]);
+    const vmax = Math.max(0.01, ...P.places.map(q => q[2]));
+    P.places.forEach(([x,y,v]) => {
+      ctx.globalAlpha = 0.25 + 0.6 * Math.max(0, v) / vmax;
+      ctx.strokeStyle = css('--accent'); ctx.lineWidth = 2.5;
+      ctx.strokeRect(x*s+2, y*s+2, s-4, s-4);
+    });
+    ctx.globalAlpha = 1;
+    if (P.home){ ctx.fillStyle = css('--accent'); ctx.font = `${Math.round(s*0.9)}px system-ui`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('★', (P.home[0]+.5)*s, (P.home[1]+.5)*s); }
+    // lines to known people, coloured by affection
+    (P.rel || []).forEach(([q, aff]) => {
+      const Q = person(q); if (!Q) return;
+      const dx = wrapD(P.x, Q.x, W), dy = wrapD(P.y, Q.y, H);
+      ctx.strokeStyle = aff >= 0 ? css('--good') : css('--bad');
+      ctx.globalAlpha = 0.2 + 0.6 * Math.min(1, Math.abs(aff)); ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo((P.x+.5)*s, (P.y+.5)*s); ctx.lineTo((P.x+dx+.5)*s, (P.y+dy+.5)*s); ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
+  }
+  // partners
+  ctx.strokeStyle = css('--ink'); ctx.lineWidth = 1.5; ctx.globalAlpha = .55;
+  f.people.forEach(p => { if (p.partner && p.id < p.partner){ const Q = person(p.partner); if (!Q) return;
+    const dx = wrapD(p.x, Q.x, W), dy = wrapD(p.y, Q.y, H);
+    ctx.beginPath(); ctx.moveTo((p.x+.5)*s,(p.y+.5)*s); ctx.lineTo((p.x+dx+.5)*s,(p.y+dy+.5)*s); ctx.stroke(); }});
+  ctx.globalAlpha = 1;
+  // people, spread a little when sharing a tile
+  const seen = {};
+  f.people.forEach(p => {
+    const k = p.x + ',' + p.y, n = seen[k] = (seen[k] || 0) + 1, a = n * 2.4;
+    const ox = n > 1 ? Math.cos(a) * s * .28 : 0, oy = n > 1 ? Math.sin(a) * s * .28 : 0;
+    const cx = (p.x + .5) * s + ox, cy = (p.y + .5) * s + oy;
+    const grown = p.stage === 'adult' || p.stage === 'elder' || p.stage === 'teen';
+    const r = grown ? s * .32 : s * .18;
+    ctx.fillStyle = grown ? (p.sex === 'F' ? css('--f') : css('--m')) : css('--child');
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill();
+    if (p.seeker){ ctx.strokeStyle = css('--ink'); ctx.setLineDash([3,3]); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, r + 4, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+    if (p.id === sel){ ctx.strokeStyle = css('--accent'); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, cy, r + 5, 0, 7); ctx.stroke(); }
+    p._cx = cx; p._cy = cy;
+  });
+}
+
+cv.addEventListener('click', e => {
+  const r = cv.getBoundingClientRect(), k = cv.width / r.width;
+  const x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k;
+  let best = null, bd = 1e9;
+  frame().people.forEach(p => { if (!p.places) return; const d = Math.hypot(p._cx - x, p._cy - y); if (d < bd){ bd = d; best = p; }});
+  if (best && bd < cv.width / W * 1.5){ sel = best.id; render(); }
+});
+
+function meter(v, max, opt = {}){
+  const mid = opt.mid, w = mid ? Math.min(50, Math.abs(v) / max * 50) : Math.max(0, Math.min(100, v / max * 100));
+  const col = opt.color || (mid ? (v >= 0 ? 'var(--good)' : 'var(--bad)') : '');
+  const style = mid ? (v >= 0 ? `left:50%;width:${w}%` : `left:${50 - w}%;width:${w}%`) : `width:${w}%`;
+  return `<div class="meter"><i style="${style};${col ? 'background:' + col : ''}"></i></div>`;
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function people(){
+  const el = document.getElementById('people');
+  el.innerHTML = frame().people.filter(p => p.places).map(p =>
+    `<span class="pp${p.id === sel ? ' sel' : ''}" data-id="${p.id}"><span class="dot" style="background:var(--${p.sex === 'F' ? 'f' : 'm'})"></span>${esc(name(p.id))}${p.seeker ? ' ◌' : ''}</span>`).join('');
+  el.querySelectorAll('.pp').forEach(b => b.onclick = () => { sel = b.dataset.id; render(); });
+}
+
+function who(P){
+  const partner = P.partner ? `partner: ${esc(name(P.partner))}` : (P.seeker ? 'single, seeking a partner' : 'no partner');
+  const tags = [`${P.sex === 'F' ? 'woman' : 'man'}, ${P.age}`, P.stage, partner, `health ${P.health}`,
+    `food held ${P.food}× a week's need`];
+  if (P.starving) tags.push('<span class="warn">starving</span>');
+  if (P.state) tags.push(P.state);
+  const chosen = (P.weighed.find(o => o[2]) || [P.doing || P.action])[0];
+  return `<div class="who"><span class="n">${esc(name(P.id))}</span><div class="tags">${tags.map(t => `<span class="tag">${t}</span>`).join('')}</div></div>
+    <div class="doing">This week they chose to <b>${esc(chosen)}</b>.</div>`;
+}
+
+function graph(P){
+  const svg = document.getElementById('graph'), cx = 320, cy = 220;
+  const nodes = [];
+  const add = (sector, items, a0, a1, rad) => items.forEach((it, i) => {
+    const t = items.length === 1 ? (a0 + a1) / 2 : a0 + (a1 - a0) * i / (items.length - 1);
+    nodes.push({...it, sector, x: cx + Math.cos(t) * rad, y: cy + Math.sin(t) * rad * .9});
+  });
+  const th = P.thoughts.map(([t, s]) => ({text: t, w: s, col: 'var(--accent)'}));
+  const ch = P.weighed.map(([t, s, c]) => ({text: t, w: Math.max(0.05, s), col: c ? 'var(--accent)' : 'var(--muted)', chosen: c}));
+  const rl = P.rel.slice(0, 6).map(([q, a, tr, fam]) => ({text: name(q), w: Math.max(.15, fam), col: a >= 0 ? 'var(--good)' : 'var(--bad)', aff: a}));
+  add('thought', th, -2.25, -1.0, 175);
+  add('choice', ch, 1.85, 3.0, 165);
+  add('person', rl, -0.55, 1.25, 165);
+  const fl = P.feel, mood = fl.mood;
+  let s = `<text class="lbl" x="${cx}" y="16" text-anchor="middle">on their mind</text>
+    <text class="lbl" x="8" y="${cy + 200}">choices weighed</text>
+    <text class="lbl" x="632" y="${cy + 200}" text-anchor="end">people</text>`;
+  nodes.forEach(n => {
+    s += `<line x1="${cx}" y1="${cy}" x2="${n.x}" y2="${n.y}" stroke="${n.col}" stroke-opacity="${.25 + .6 * Math.min(1, n.w)}" stroke-width="${1 + 5 * Math.min(1.2, n.w)}"/>`;
+  });
+  s += `<circle cx="${cx}" cy="${cy}" r="${38 + 10 * Math.max(0, mood)}" fill="var(--${P.sex === 'F' ? 'f' : 'm'})" fill-opacity=".9"/>
+    <text x="${cx}" y="${cy - 2}" text-anchor="middle" style="fill:#fff;font-weight:650">${esc(name(P.id))}</text>
+    <text x="${cx}" y="${cy + 14}" text-anchor="middle" style="fill:#fff;font-size:11px">mood ${mood.toFixed(2)}</text>`;
+  nodes.forEach(n => {
+    const r = 6 + 10 * Math.min(1.2, n.w), right = n.x >= cx;
+    s += `<circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${n.col}" ${n.chosen ? 'stroke="var(--ink)" stroke-width="2"' : ''}/>`;
+    const label = n.text.length > 24 ? n.text.slice(0, 23) + '…' : n.text;
+    const val = n.sector === 'person' ? `aff ${n.aff.toFixed(2)}` : n.w.toFixed(2);
+    s += `<text x="${n.x + (right ? r + 6 : -r - 6)}" y="${n.y + 4}" text-anchor="${right ? 'start' : 'end'}">${esc(label)}${n.chosen ? ' ✓' : ''} <tspan style="fill:var(--muted);font-size:11px">${val}</tspan></text>`;
+  });
+  svg.innerHTML = s;
+}
+
+function lists(P){
+  const mx = Math.max(.01, ...P.weighed.map(o => o[1]));
+  document.getElementById('choices').innerHTML = P.weighed.map(([t, sc, c]) =>
+    `<div class="row${c ? ' chosen' : ''}"><span class="t" title="${esc(t)}">${esc(t)}${c ? ' ✓' : ''}</span>${meter(sc, mx)}<span class="v">${sc.toFixed(2)}</span></div>`).join('')
+    || '<p class="small">Nothing weighed this week.</p>';
+  document.getElementById('thoughts').innerHTML = P.thoughts.map(([t, s]) =>
+    `<div class="row"><span class="t" title="${esc(t)}">${esc(t)}</span>${meter(s, 1, {color:'var(--accent)'})}<span class="v">${s.toFixed(2)}</span></div>`).join('')
+    || '<p class="small">Nothing holds their attention.</p>';
+  document.getElementById('feel').innerHTML = Object.entries(P.feel).map(([k, v]) =>
+    `<div class="row"><span class="t">${k}</span>${meter(v, 1, {color: k === 'mood' ? 'var(--good)' : 'var(--bad)'})}<span class="v">${v.toFixed(2)}</span></div>`).join('');
+  document.getElementById('rel').innerHTML = P.rel.map(([q, a, tr, fam, gr]) =>
+    `<div class="row"><span class="t" title="trust ${tr}, familiarity ${fam}${gr ? ', grudge ' + gr : ''}">${esc(name(q))}${q === P.partner ? ' (partner)' : ''}</span>${meter(a, 1, {mid:true})}<span class="v">${a.toFixed(2)}</span></div>`).join('')
+    || '<p class="small">No one yet.</p>';
+  const g = genes[P.id] || {};
+  document.getElementById('genes').innerHTML = Object.entries(g).map(([k, v]) =>
+    `<div class="row"><span class="t">${k}</span>${meter(v, 1)}<span class="v">${v.toFixed(2)}</span></div>`).join('');
+  const hp = [...P.heard.map(h => `<p class="small">heard: ${esc(h)}</p>`), ...P.puzzles.map(h => `<p class="small">puzzled: ${esc(h)}</p>`)];
+  document.getElementById('heard').innerHTML = hp.join('') || '<p class="small">Nothing heard, nothing puzzling.</p>';
+}
+
+function render(){
+  const f = frame();
+  if (!sel || !person(sel) || !person(sel).places){
+    const cands = f.people.filter(p => p.places);
+    sel = (cands.find(p => p.seeker) || cands[0] || {}).id || null;
+  }
+  document.getElementById('week').value = wi;
+  document.getElementById('wk').textContent = `year ${Math.floor((f.week - 1) / 52) + 1}, week ${(f.week - 1) % 52 + 1} · ${SEASONS[f.season] || ''} · ${f.people.length ? f.people.length + ' alive' : 'no one alive'}`;
+  drawMap(); people();
+  const P = person(sel);
+  if (P){ document.getElementById('whoCard').innerHTML = who(P); graph(P); lists(P); }
+  else {
+    document.getElementById('whoCard').innerHTML = '<div class="who"><span class="n">No one is left.</span></div><div class="doing">The world goes on: plants grow back, rain falls. There is no one to see it.</div>';
+    document.getElementById('graph').innerHTML = '';
+    ['choices','thoughts','feel','rel','genes','heard'].forEach(id => document.getElementById(id).innerHTML = '');
+  }
+}
+
+document.getElementById('week').oninput = e => { wi = +e.target.value; render(); };
+document.getElementById('play').onclick = () => {
+  const b = document.getElementById('play');
+  if (timer){ clearInterval(timer); timer = null; b.textContent = 'Play'; return; }
+  b.textContent = 'Pause';
+  timer = setInterval(() => { wi = (wi + 1) % D.frames.length; render(); }, 700);
+};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+render();
+</script>
+</body>
+</html>
