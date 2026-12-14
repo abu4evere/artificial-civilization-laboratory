@@ -1,0 +1,10 @@
+seed 11, 5 years: teach_what_lacks 0 = code_v3: yes
+seed 501, 5 years: teach_what_lacks 0 = code_v3: yes
+seed 501, 20 years: teach_what_lacks 0 = code_v3: yes
+seed 601, 20 years: teach_what_lacks 0 = code_v3: yes
+arm t, seed 501, 20 years: the setting changes the world (it acts): yes
+arm c, seed 501, 20 years: identical with and without observers and logging: yes
+arm t, seed 501, 20 years: identical with and without observers and logging: yes
+arm t, seed 501: saved at year 10 (teachers' memories held) and reloaded, continues exactly to year 15: yes
+code_lt1 fingerprint: d9f52fffe923b2d14aebdd360f8b5eaa80cabcebb11541450b58c0dfe2f41b7c
+All: PASS

@@ -1,0 +1,7 @@
+seed 11, 5 years: code_lu1 = code_v3, without and with logging and observers: yes
+seed 501, 5 years: code_lu1 = code_v3, without and with logging and observers: yes
+seed 501, 20 years: code_lu1 = code_v3, without and with logging and observers: yes
+seed 601, 20 years: code_lu1 = code_v3, without and with logging and observers: yes
+seed 501: saved at year 10 and reloaded, continues exactly to year 15 (lessons logged): yes
+code_lu1 fingerprint: 54b446dfbbc027d63631eae586b01ce0192b22fa457bb6e324aab6daca8c6bc8
+All: PASS

@@ -1,0 +1,70 @@
+# KL1 — Does know-how outlive its holders? Results
+
+Frozen as `KL1-frozen`. run_kl1.py, analyse_kl1.py (written before data).
+
+## Validity
+
+- Zero checks (All: PASS, same `code_v11` fingerprint): **yes**
+- All worlds present (1 of 1): **yes**
+- One fingerprint, `code_v11`'s: **yes**
+- The observer's record of who knows what, and of losses and revivals, matches the world (mismatches 0): **yes**
+
+**Valid.**
+
+## Primary (frozen)
+
+| quantity | value [95%] | count |
+|---|---|---|
+| **D**: share of world-level losses by death | **0.7222 [0.7222, 0.7222]** | 26 of 36 |
+| **R_markable**: share of markable revivals through marks | **n/a** | 0 of 0 |
+
+Readings: loss, death is the main road if D >= 0.5, otherwise forgetting is; marks revive lost know-how if R_markable >= 0.1, marks do not (yet) if below, too few to judge under 30 markable revivals.
+
+**Reading (loss): death is the main road of loss.**
+
+**Reading (marks): too few to judge.**
+
+## Secondary (described, not decisive)
+
+### World-level losses by cause
+
+| kinds | death | forgetting | mixed |
+|---|---|---|---|
+| markable (strike) | 0 | 0 | 0 |
+| other | 26 (0.722) | 10 (0.278) | 0 (0.000) |
+
+### Revivals by path (re-invention is not preservation)
+
+| kinds | made | heated | read | taught with an error | copied with an error |
+|---|---|---|---|---|---|
+| markable (strike) | 0 | 0 | 0 | 0 | 0 |
+| other | 4 | 0 | 0 | 0 | 0 |
+
+### Gains of know-how by path (all kinds)
+
+| path | gains | share |
+|---|---|---|
+| made | 340 | 0.551 |
+| heated | 5 | 0.008 |
+| taught | 211 | 0.342 |
+| copied | 0 | 0.000 |
+| read | 61 | 0.099 |
+| taught_variant | 0 | 0.000 |
+| copied_variant | 0 | 0.000 |
+
+### Losses from minds by cause
+
+| cause | losses | share |
+|---|---|---|
+| evicted | 246 | 0.398 |
+| forgotten | 0 | 0.000 |
+| death | 372 | 0.602 |
+
+### At a knower's death; lifetimes; knowers
+
+- A dead knower's kinds that survive in someone living: 0.930 (346 of 372).
+- Weeks a kind stayed known before a counted loss: median 1902, mean 2037 (n 36).
+- Yearly census: kinds alive per world-year 394.6; knowers per kind 7.88; share of kinds with a single knower 0.627.
+- `read` events per world-year: 35.60.
+
+
