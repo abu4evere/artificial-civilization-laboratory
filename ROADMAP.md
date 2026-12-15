@@ -556,6 +556,17 @@ goal splits in two: **Cradle** tests whether a mind can *learn* a language and c
 agent raised among English-speaking AI people); **ACL** tests whether a world can *invent* one from nothing. The
 individual mind needs the first; the world needs the second, once, over generations.
 
+## Bob's missing parts: where each is built (the creator agreed, 15 December 2026: "ok i like this")
+1. **Learning without forgetting**: fully in Mind Lab (V2-25, running).
+2. **Learning from others** (copying, whom to trust): fully in Mind Lab, with other Bobs added to the map (a
+   Cradle-style study with today's Bob; drafted after V2-25).
+3. **Signals and language**: started in Mind Lab (two Bobs sharing a warning, e.g. food or winter), grown into language
+   in ACL (many speakers, generations of children).
+4. **Choosing his own goals**: prepared in Mind Lab (curiosity, choosing between drives); truly tested in Crafter,
+   Craftax and ACL, worlds open enough to offer many goals.
+After each new part, the earlier tests (winter, meanings, detours) are rerun on the combined Bob (the Bob Profile), so
+the parts stay one brain.
+
 ## Rules that never change
 
 These hold at every stage, whatever the results:
