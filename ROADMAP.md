@@ -564,6 +564,9 @@ individual mind needs the first; the world needs the second, once, over generati
    in ACL (many speakers, generations of children).
 4. **Choosing his own goals**: prepared in Mind Lab (curiosity, choosing between drives); truly tested in Crafter,
    Craftax and ACL, worlds open enough to offer many goals.
+5. **A brain that learns the shape of its world** (the creator, 15 Dec 2026: "yes we should test that"): the same
+   brain, learning which places connect, in 1D, 2D, 3D and irregular worlds (draft `D:/mindlab/brain_v2/SHAPE/`;
+   after V2-27 and V2-28).
 After each new part, the earlier tests (winter, meanings, detours) are rerun on the combined Bob (the Bob Profile), so
 the parts stay one brain.
 
