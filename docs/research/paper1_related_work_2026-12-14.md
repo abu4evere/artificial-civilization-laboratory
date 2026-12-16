@@ -78,3 +78,11 @@ unread.
    to unseen domains. Bob's MoveVIN descends from it.
 6. Still to search before writing: "fat reserves" models in behavioural ecology (optimal body mass under seasonal or
    unpredictable food), and any RL work on caching or hoarding agents.
+
+## Brain size and organisation (added 16 Dec 2026, for the creator's "connected, not just big" claim)
+- **Herculano-Houzel, Avelino-de-Souza, Neves, Porfírio, Messeder, Mattos Feijó, Maldonado & Manger (2014), "The
+  elephant brain in numbers", Frontiers in Neuroanatomy 8:46, doi 10.3389/fnana.2014.00046.** Read: abstract (Frontiers
+  page). African elephant brain: 257 billion neurons, about 3 x the human brain; 97.5% (251 billion) in the cerebellum;
+  cerebral cortex 5.6 billion, about a third of the human cortex (16.3 billion). The authors relate human cognitive
+  abilities to the number of cortical neurons, not whole-brain size.
+  - For us: supports "organisation and placement, not total size"; it does not say fewer neurons are better.
