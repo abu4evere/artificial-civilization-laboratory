@@ -86,3 +86,19 @@ unread.
   cerebral cortex 5.6 billion, about a third of the human cortex (16.3 billion). The authors relate human cognitive
   abilities to the number of cortical neurons, not whole-brain size.
   - For us: supports "organisation and placement, not total size"; it does not say fewer neurons are better.
+
+## Read 16 Dec 2026 (the "TO READ" sources for paper 1)
+- **Fedus, Gelada, Bengio, Bellemare & Larochelle (2019), arXiv 1902.06865.** Read: abstract, introduction and Section 6
+  (the PDF). Values learned at n_gamma discounts from a shared network approximate hyperbolic discounting with ordinary
+  TD/Q-learning; independently, learning several horizons is an auxiliary task that often improves C51 and Rainbow on
+  Atari.
+- **Masset, Tano, Kim, Malik, Pouget & Uchida (2025), Nature 642(8068):682-690, doi 10.1038/s41586-025-08929-9.**
+  Read: full text on PMC (PMC13254605) through a summarising fetch. Dopamine neurons in mice carry prediction errors
+  with diverse discount factors, stable per neuron across tasks; agents learning value at several discounts in
+  parallel can separate reward size from timing, infer timing early and adapt their horizon. Re-read the results
+  directly before submission.
+- **Brodin (2007), "Theoretical models of adaptive energy management in small wintering birds", Phil Trans R Soc B
+  362(1486):1857-1871, doi 10.1098/rstb.2006.1812.** Read: full text on PMC (PMC2442386) through a summarising fetch.
+  Optimal winter reserves are intermediate (starvation risk falls, predation and mass costs rise with fat); reserves
+  rise when food is less predictable. Replaces McNamara & Houston (1990) in paper 1: that paper's abstract is
+  withheld by the publisher, so it was not read and is not cited.
