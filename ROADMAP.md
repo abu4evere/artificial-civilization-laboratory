@@ -586,6 +586,16 @@ body state (the smart aversion).
 - **When:** after the delay wall (V2-30 line) is settled; one emotion per study, starting from those Bob already has
   the parts for.
 
+## Signals: automatic first, chosen later (the creator, 17 December 2026)
+People make two kinds of signals: automatic ones (a pain scream, crying, laughing, a gasp of fear), honest because they
+are not chosen (the louder the scream, the worse the pain), present from birth; and chosen ones (calls, pointing,
+words), learned over years and able to lie. Automatic signals come first in evolution and in every child, and they
+remove the puzzle of why anyone would help by signalling. Order for Bob:
+1. **V2-31: an automatic pain cry** (a reflex; loudness = how bad the harm) heard by another Bob, who learns from it
+   which food is dangerous without being harmed himself (draft `D:/mindlab/brain_v2/V231/`, after V2-30c).
+2. **Chosen calls:** Bob decides to call; honesty and helping become real questions (family, give and take).
+3. **Words and language:** in ACL, many speakers and generations (the long-term goal above).
+
 ## Rules that never change
 
 These hold at every stage, whatever the results:
