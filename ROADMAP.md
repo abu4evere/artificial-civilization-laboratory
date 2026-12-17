@@ -586,6 +586,16 @@ body state (the smart aversion).
 - **When:** after the delay wall (V2-30 line) is settled; one emotion per study, starting from those Bob already has
   the parts for.
 
+## First-person eyes: a future body step (the creator, 17 December 2026)
+Bob's "eyes" today are a 3 x 3 patch seen from above: he directly knows the cells around him, even behind a wall, more
+like touch or smell of the ground than sight. A being living in a 2D world would see one dimension less than its
+world, as we do: a **1D strip** (a line of coloured pieces), with things behind others hidden and distance judged by
+dimming or by how things shift as it moves (as in Abbott's *Flatland*, 1884). The step: give Bob a first-person eye (a
+strip of rays from his position and heading, with occlusion and fading with distance), so that he must **build** his
+map from many views instead of being handed it. A zero check keeps today's Bob; the earlier tests (winter, meanings,
+detours, SHAPE) are rerun with the new eye. Matters most for ACL, whose people should see their world from inside.
+When: after the delay wall and the first two-Bob study (V2-31); a body change, so the creator's yes first.
+
 ## Signals: automatic first, chosen later (the creator, 17 December 2026)
 People make two kinds of signals: automatic ones (a pain scream, crying, laughing, a gasp of fear), honest because they
 are not chosen (the louder the scream, the worse the pain), present from birth; and chosen ones (calls, pointing,

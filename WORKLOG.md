@@ -1487,3 +1487,4 @@ creator's explicit OK. Cloud runs: .github/workflows/cloud-run.yml; fetch with t
 2026-12-17 18:40 Roadmap: added 'Emotions: a research line' (the creator's yes): emotion-like states seen so far, which can come from Bob alone next, which need others/ACL; each tested as behaviour with a frozen plan, never claimed as felt; after the delay wall.
 2026-12-17 19:00 V2-31 drafted (the creator: 'a smaller version of ACL where 2 agents can get in contact'): learning food fear from watching a scripted other Bob get sick; waits for V2-30c, then the advisers.
 2026-12-17 19:20 V2-31 draft v2: automatic pain cry (the creator: screams and crying are automatic and honest). Roadmap: 'Signals: automatic first, chosen later' (pain cry -> chosen calls -> language).
+2026-12-17 19:35 Roadmap: 'First-person eyes' as a future body step (the creator's yes): a 1D strip of rays with occlusion and distance fading instead of the 3x3 top-down patch; after the delay wall and V2-31.
