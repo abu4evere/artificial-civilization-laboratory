@@ -570,6 +570,22 @@ individual mind needs the first; the world needs the second, once, over generati
 After each new part, the earlier tests (winter, meanings, detours) are rerun on the combined Bob (the Bob Profile), so
 the parts stay one brain.
 
+## Emotions: a research line (the creator agreed, 17 December 2026: "yes")
+The pattern so far: an emotion-like state appears when Bob has body needs, a prediction of what is coming, a memory of
+what caused what, and one signal that biases many choices at once. Already seen: worry-like (the felt hunger forecast,
+V2-17), disgust-like (taste aversion, V2-30), malaise (V2-29's felt sickness, **emerged unplanned**), over-general fear
+(V2-30's "don't bite", **emerged**), pain / fear of a place (V2-27), interest (curiosity), and all of them depending on
+body state (the smart aversion).
+- **From Bob alone, next:** surprise (prediction errors he already makes), relief (an expected harm that does not
+  come), hope (a felt forecast of *good*), boredom (curiosity with nothing new), frustration (needs goals of his own,
+  part 4 above), mood (a slow, lasting good or bad state that carries over between situations).
+- **Social, needing the missing parts 2-4 and the ACL world:** trust / distrust, loneliness / attachment, pride /
+  shame, empathy, fairness / jealousy.
+- **The rule for every one:** each is tested as emotion-*like* behaviour with a frozen plan and measurable criteria
+  (valence, how far it spreads, how long it lasts, how it depends on the body); never claimed as felt.
+- **When:** after the delay wall (V2-30 line) is settled; one emotion per study, starting from those Bob already has
+  the parts for.
+
 ## Rules that never change
 
 These hold at every stage, whatever the results:
