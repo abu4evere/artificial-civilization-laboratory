@@ -585,6 +585,11 @@ body state (the smart aversion).
   fades with safe experience). The same rule can attach to new places (before the first trap), new objects and
   strangers (other Bobs: the root of trust, with V2-31). Bob already has the opposite pull, curiosity toward the
   unknown; a Bob with both must balance them by state (hungry: bold; fed: careful): the beginning of temperament.
+- **A general event memory, grown one kind at a time** (the creator, 17 Dec 2026): Bob's "what made me sick" memory
+  (HAZ) is general in how it works ("this kind of event, then harm after this gap, more than chance?") but today tracks
+  only bites. New kinds of event (ground, other Bobs, sounds) are added one at a time, each with the same rule, the
+  same fading caution of the new, and the same safeguards against superstition (beat the base rate; the SURE line).
+  Before wariness of strangers: **telling individual Bobs apart** (V2-26's eyes show "a Bob", not which one).
 - **The rule for every one:** each is tested as emotion-*like* behaviour with a frozen plan and measurable criteria
   (valence, how far it spreads, how long it lasts, how it depends on the body); never claimed as felt.
 - **When:** after the delay wall (V2-30 line) is settled; one emotion per study, starting from those Bob already has
