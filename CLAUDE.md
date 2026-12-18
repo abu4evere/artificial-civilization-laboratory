@@ -95,7 +95,8 @@ build what the makers never planned). The creator chose this order (the assistan
   in their exact words, to `drafts/book_rewrite/part2/notes_for_book_<date>.md` (local only, gitignored; never commit or
   upload). Never write feelings for them; leave [YOUR WORDS: …] where only they can speak.
 - **GPT:** the creator's main ChatGPT chat is https://chatgpt.com/c/6adb8da9-5984-83ea-bff3-f4d9da68e4b3 (open it with
-  the Claude in Chrome extension). You may ask GPT freely about ACL. Save its answers as `gpt_review_*.md`, labelled
+  the Claude in Chrome extension; **it reached ChatGPT's maximum length on 18 Dec 2026**, so councils now use a new
+  chat with a self-contained question). You may ask GPT freely about ACL. Save its answers as `gpt_review_*.md`, labelled
   "GPT's opinion, not sign-off". Give the creator both views; only the creator decides.
   **Ask Gemini too (the creator, 27 October 2026):** every question put to GPT also goes, the same text, to Gemini
   (https://gemini.google.com, in the same Chrome). Compare the two answers (where they agree, where they differ) and
