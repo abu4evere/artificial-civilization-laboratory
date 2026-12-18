@@ -570,6 +570,24 @@ individual mind needs the first; the world needs the second, once, over generati
 After each new part, the earlier tests (winter, meanings, detours) are rerun on the combined Bob (the Bob Profile), so
 the parts stay one brain.
 
+## What to borrow from the Thousand Brains Project (the creator agreed, 17 December 2026: "yes")
+TBP (Numenta's former research arm, now a non-profit; its system *Monty*) copies the cortex: many alike units that each
+learn their own map of an object by moving a sensor over it, then vote. Their reply to the creator (17 Dec 2026):
+collaboration only through their open-source community. **To check in their papers before any of this is cited or
+built** (the summary is from general knowledge).
+- **Take, for learning without forgetting (part 1 above):** each thing learned kept in its own small store, so new
+  learning cannot overwrite old; the big brain reads from the stores. Bob's HAZ memory already works this way; widen it.
+  Compare with EWC and CLEAR (`D:/mindlab/PRIOR_WORK.md`, section 3).
+- **Take, as support:** one learning rule for every kind of thing (already our choice for wariness and the general
+  event memory).
+- **Take, with first-person eyes:** knowing where he is by adding up his own moves, as Monty tracks a sensor's place on
+  an object, since a first-person Bob is no longer handed his position.
+- **Take, as a direction:** fast learning from few examples in small counting memories, beside the slow brain.
+- **Not now:** voting between many models (no problem of Bob's needs it yet; maybe with several senses); copying
+  cortical columns as a design (Bob's edge is meaning from the body: TBP learns *what things are*, Bob *what they mean
+  for him*).
+- **Community:** the creator reads the forum now; posts an intro with the arXiv link after the paper is out.
+
 ## Emotions: a research line (the creator agreed, 17 December 2026: "yes")
 The pattern so far: an emotion-like state appears when Bob has body needs, a prediction of what is coming, a memory of
 what caused what, and one signal that biases many choices at once. Already seen: worry-like (the felt hunger forecast,
