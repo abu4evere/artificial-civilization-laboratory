@@ -626,6 +626,15 @@ map from many views instead of being handed it. A zero check keeps today's Bob; 
 detours, SHAPE) are rerun with the new eye. Matters most for ACL, whose people should see their world from inside.
 When: after the delay wall and the first two-Bob study (V2-31); a body change, so the creator's yes first.
 
+## A body that stores food (the creator, 18 December 2026)
+"Animals eat more when food is there and store fat for later; if Bob eats less, maybe it is his body, not his brain."
+Today Bob's energy tops out at 200 (comfort 150, a meal +30) and his drive rewards only getting back toward 150, so he
+has almost no reason or room to eat ahead. A body step for later: a **fat store** that fills when energy is above
+comfort and is drawn on when it falls, with its own small cost (weight, slower moves), so that eating more when food is
+plentiful pays off in famine or winter. Then "appetite" becomes a real choice (feast now, last longer later), and the
+winter studies of Paper 1 (filling up before winter) can be revisited. Until then, hunger is judged by the body
+(starvation, time below the hunger line), not by meal counts. A body change: the creator's yes first.
+
 ## Signals: automatic first, chosen later (the creator, 17 December 2026)
 People make two kinds of signals: automatic ones (a pain scream, crying, laughing, a gasp of fear), honest because they
 are not chosen (the louder the scream, the worse the pain), present from birth; and chosen ones (calls, pointing,
