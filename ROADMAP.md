@@ -581,6 +581,10 @@ body state (the smart aversion).
   part 4 above), mood (a slow, lasting good or bad state that carries over between situations).
 - **Social, needing the missing parts 2-4 and the ACL world:** trust / distrust, loneliness / attachment, pride /
   shame, empathy, fairness / jealousy.
+- **Wariness of the new, beyond food** (the creator, 17 Dec 2026): V2-30d tests caution with new food (suspicion that
+  fades with safe experience). The same rule can attach to new places (before the first trap), new objects and
+  strangers (other Bobs: the root of trust, with V2-31). Bob already has the opposite pull, curiosity toward the
+  unknown; a Bob with both must balance them by state (hungry: bold; fed: careful): the beginning of temperament.
 - **The rule for every one:** each is tested as emotion-*like* behaviour with a frozen plan and measurable criteria
   (valence, how far it spreads, how long it lasts, how it depends on the body); never claimed as felt.
 - **When:** after the delay wall (V2-30 line) is settled; one emotion per study, starting from those Bob already has
