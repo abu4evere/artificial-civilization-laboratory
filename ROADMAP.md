@@ -603,6 +603,9 @@ body state (the smart aversion).
   fades with safe experience). The same rule can attach to new places (before the first trap), new objects and
   strangers (other Bobs: the root of trust, with V2-31). Bob already has the opposite pull, curiosity toward the
   unknown; a Bob with both must balance them by state (hungry: bold; fed: careful): the beginning of temperament.
+  **V2-30d result (17 Dec 2026): YES** (survival back to normal, poison -76/-81%). Known issue: the learned caution
+  drifts down (an avoided poison stops counting); fix noted in `V230d/findings.md`, to apply when the rule moves to
+  places or other Bobs.
 - **A general event memory, grown one kind at a time** (the creator, 17 Dec 2026): Bob's "what made me sick" memory
   (HAZ) is general in how it works ("this kind of event, then harm after this gap, more than chance?") but today tracks
   only bites. New kinds of event (ground, other Bobs, sounds) are added one at a time, each with the same rule, the
