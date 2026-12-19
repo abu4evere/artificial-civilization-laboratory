@@ -1550,3 +1550,4 @@ creator's explicit OK. Cloud runs: .github/workflows/cloud-run.yml; fetch with t
 - 2026-12-19 10:35 EST: V2-34 built (fast/life.cpp, adult.cpp: colour memory m_col, no wall exception under cmem, replay on rest, reflex and parent switches, nursery factor, shuffle, swap-check noise; cchild clean=; adultcore set_clean/set_pshuf; v234.py, check_v234.py (9 checks), analyse_v234.py, amendments A1-A2). Checks running on this PC.
 - 2026-12-19 10:41 EST: V2-34 checks 9/9 on both PCs; pilot (CLEAN, 400k steps, reports only) survival 0.65 on 20 lands; 144 jobs started: seeds 9-16 on this PC (2 at once, Idle), seeds 1-8 on the Uzbekistan PC (4 at once, Idle; E:/mindlab233).
 - 2026-12-19 11:38 EST: heartbeat. V2-34: this PC 2/72, Uzbekistan 5/72 (childhoods ~20 min there now, ~46 min here). No failures.
+- 2026-12-19 12:38 EST: heartbeat. V2-34: this PC 4/72, Uzbekistan 8/72. No failures.
