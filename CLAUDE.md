@@ -131,9 +131,9 @@ build what the makers never planned). The creator chose this order (the assistan
   - Actions is only for code tests (`tests.yml`, run when `acl/`, `tests/` or `code_*` change), short checks
     (`diagnose.yml`) and the website (`pages.yml`).
   - Studies run on the creator's PC and on cloud machines the creator made:
-    - a Google Cloud VM, `ssh -i ~/.ssh/mindlab_cloud mindlab-cloud@35.221.60.73` ($300 trial credit; stop it when
-      idle);
-    - Oracle, when capacity allows.
+    - **the Google and Oracle VMs were deleted on 18-19 Dec 2026** (backups in `D:\mindlab_archive\google_2026-12-19`,
+      `oracle_2026-12-19`); now the Azure VM (`ssh -i ~/.ssh/mindlab_cloud mindlab@20.104.109.0`, student credit), the
+      Uzbekistan PC, and OSPool after the consultation of 6 Jan 2027.
     Details: `docs/HANDOFF_2026-11-20.md` and the memory note `reference-cloud-runs`.
   - Different machines do not train bit-identically (Windows vs Linux): record each run's machine.
 - **Local runs must not slow the creator's PC** (1 November 2026: the PC lagged under four of the assistant's
