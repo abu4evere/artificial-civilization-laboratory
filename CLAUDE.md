@@ -132,7 +132,7 @@ build what the makers never planned). The creator chose this order (the assistan
     (`diagnose.yml`) and the website (`pages.yml`).
   - Studies run on the creator's PC and on cloud machines the creator made:
     - **the Google and Oracle VMs were deleted on 18-19 Dec 2026** (backups in `D:\mindlab_archive\google_2026-12-19`,
-      `oracle_2026-12-19`); now the Azure VM (`ssh -i ~/.ssh/mindlab_cloud mindlab@20.104.109.0`, student credit), the
+      `oracle_2026-12-19`); now the Azure VM (`ssh -i ~/.ssh/mindlab_cloud mindlab@20.104.109.0`, student credit; the assistant stops it in the Azure portal when idle and starts it before runs), the
       Uzbekistan PC, and OSPool after the consultation of 6 Jan 2027.
     Details: `docs/HANDOFF_2026-11-20.md` and the memory note `reference-cloud-runs`.
   - Different machines do not train bit-identically (Windows vs Linux): record each run's machine.
