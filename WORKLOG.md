@@ -1541,3 +1541,4 @@ creator's explicit OK. Cloud runs: .github/workflows/cloud-run.yml; fetch with t
 - 2026-12-19 05:21 EST: heartbeat. V2-33: this PC 8/16, Uzbekistan 6/48 (seeds 1-2 grown; the game there has stopped, so jobs run faster). No failures.
 - 2026-12-19 06:21 EST: heartbeat. V2-33: this PC 11/16, Uzbekistan 17/48. No failures.
 - 2026-12-19 07:21 EST: heartbeat. V2-33: this PC 13/16, Uzbekistan 27/48. No failures.
+- 2026-12-19 08:22 EST: heartbeat. V2-33: this PC 16/16 done (07:41); Uzbekistan 38/48. Before any analysis: amendment A3 (the primary's lower bound = the plan's 2.5th percentile; the script had the 5th); blind recompute instructions written.
