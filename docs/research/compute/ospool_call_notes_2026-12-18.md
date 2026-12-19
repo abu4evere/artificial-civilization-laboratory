@@ -1,6 +1,6 @@
 # OSPool consultation: notes for the creator (18 Dec 2026)
 
-Ticket #86147. Book at osgfacilitation.setmore.com ("Researcher Consultation for OSG Access Point"), or join their
+Ticket #86147. **Booked: Wed 6 Jan 2027, 1:00-1:45 PM (New York), booking J3NAAUPT.** Booked at osgfacilitation.setmore.com ("Researcher Consultation for OSG Access Point"), or join their
 Office Hours. The creator books and talks; these are talking points. Numbers from our own runs (Azure, 18 Dec).
 
 ## Say who you are and what you need (30 seconds)
