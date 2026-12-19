@@ -1553,3 +1553,4 @@ creator's explicit OK. Cloud runs: .github/workflows/cloud-run.yml; fetch with t
 - 2026-12-19 12:38 EST: heartbeat. V2-34: this PC 4/72, Uzbekistan 8/72. No failures.
 - 2026-12-19 13:38 EST: heartbeat. V2-34: this PC 6/72, Uzbekistan 15/72. No failures.
 - 2026-12-19 14:20 EST: the creator signed in to Azure; VM mindlab-azure started (14:2x). V2-34 A3: seeds 11-16 (54 jobs) on Azure after 9/9 checks there (go.sh running); this PC keeps seeds 9-10 (1 at a time, Idle; BOTH 10 and NOPARENT 10 finishing as their own processes); V2-24b's two PC jobs lowered to BelowNormal. Remember to stop Azure when its jobs end.
+- 2026-12-19 15:39 EST: heartbeat. V2-34: Azure 6/54 (9/9 checks; ~28 min per childhood), Uzbekistan 37/72, this PC seed 9 done + CLEAN/BOTH/NOPARENT/NOREFLEX 10 (orphans finished). No failures.
