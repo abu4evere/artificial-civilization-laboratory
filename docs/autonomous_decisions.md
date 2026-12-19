@@ -137,3 +137,14 @@ Every such decision is listed here with:
 - Council: GPT 97%, Gemini 95%, DeepSeek 86%, all for the amendment; commitments: report all pilot and scan results, no further change to B, FREE failing is a finding. Grok not asked (free limit).
 - Estimate of success (valid, answers its question, keeps the rules): about 70%.
 - Signed: the assistant, under the creator's sleep-mode autonomy.
+
+## 2026-12-19 02:56 EST: V2-33 on the Uzbekistan PC; V2-34 waits for V2-33 before freezing
+- **V2-33 seeds 1-12 moved from Azure to the Uzbekistan PC** (amendment A2): Azure's sign-in needs the creator's phone.
+  Built there, 6/6 checks there before any job, Idle priority, machine recorded per file. Estimate of success 85%
+  (the same code and checks; only the machine changes).
+- **V2-34 draft v4, freeze deferred until V2-33's result.** Council round 2: ChatGPT would freeze now and run later;
+  Gemini and DeepSeek say wait for V2-33 (the eye may need a patch; the gate is easier to calibrate); Grok out of its
+  free tier. Waiting costs about a day and keeps the "no code before freeze" rule. Estimate that v4 is valid and
+  answers its question once frozen: 70%.
+- Signed: the assistant, under the creator's sleep-mode autonomy ("when it comes to decide you can go ahead with our
+  plan freeze it run it without me", 19 Dec 2026).
