@@ -155,3 +155,6 @@ Every such decision is listed here with:
   V2-33 (not moved toward EYE). The swap check made concrete (kind memory overwritten with noise: CLEAN unchanged bit for
   bit; plus a listed code review). Estimate 70%.
 - Signed: the assistant, under the creator's sleep-mode autonomy.
+
+## 2026-12-20 12:43 EST: portable brain curiosity v1.1 (decided at the creator's word)
+The creator: "i do not know really so you decide". Chosen: raw-space paired action vs blind heads; Oudeyer-style 20-visit progress with a best-block relearning guard and 2 se; size = 10 x share of surprise explained (no running statistic); try each untried action once per situation; first check REAL vs SHAM. Council: all four agreed on the target, pairing and trying once; split 2-2 on scale (chose the fixed, structural side). Estimate of success: ~60%. Record: mindlab design/portable_brain/design.md section 14.
