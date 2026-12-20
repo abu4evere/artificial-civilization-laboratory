@@ -1,11 +1,27 @@
 # Read this first (any assistant, any account)
 
-**Latest handoff (18 December 2026): `docs/HANDOFF_2026-12-18.md`** (15-18 Dec rebuilt from the WORKLOG: V2-28 to V2-30e, SHAPE-1, Paper 1 drafted; V2-24b moved off the clouds to the PCs; V2-30f frozen and built, not yet run). Before it: `docs/HANDOFF_2026-12-15.md`, `docs/HANDOFF_2026-12-13.md`, `docs/HANDOFF_2026-12-12_night.md` (the full working notes), `docs/HANDOFF_2026-12-12.md`, `docs/HANDOFF_2026-12-10.md`, `docs/HANDOFF_2026-12-08.md`, `docs/HANDOFF_2026-12-06.md`, `docs/HANDOFF_2026-12-01.md`, `docs/HANDOFF_2026-11-25.md`, `docs/HANDOFF_2026-11-20.md`. Read it right after this file** (older: `docs/HANDOFF_2026-11-15.md`, `docs/HANDOFF_2026-11-13.md`, `docs/HANDOFF_2026-11-08.md`, `docs/HANDOFF_2026-11-02.md`, `docs/HANDOFF_2026-10-30.md`). The previous assistant's memory notes are in `research/local/assistant_memory_2026-11-13/` (local). **The creator runs ACL (here), Cradle (`D:\cradle`) and Mind Lab (`D:\mindlab`)**; since 12 November the brain is built in Mind Lab and ACL is the final exam.
+**Latest handoff (19 December 2026): `docs/HANDOFF_2026-12-19.md`** (the meaning-audit mistakes and their rules; V2-33 1D eye adopted; V2-34 clean foundation done, CLEAN is the base Bob; the portable brain designed; Paper 1 to be rewritten from clean runs within ~2 weeks). Before it: `docs/HANDOFF_2026-12-18.md`, `docs/HANDOFF_2026-12-15.md`, `docs/HANDOFF_2026-12-13.md`, `docs/HANDOFF_2026-12-12_night.md` (the full working notes), `docs/HANDOFF_2026-12-12.md`, `docs/HANDOFF_2026-12-10.md`, `docs/HANDOFF_2026-12-08.md`, `docs/HANDOFF_2026-12-06.md`, `docs/HANDOFF_2026-12-01.md`, `docs/HANDOFF_2026-11-25.md`, `docs/HANDOFF_2026-11-20.md`. Read it right after this file** (older: `docs/HANDOFF_2026-11-15.md`, `docs/HANDOFF_2026-11-13.md`, `docs/HANDOFF_2026-11-08.md`, `docs/HANDOFF_2026-11-02.md`, `docs/HANDOFF_2026-10-30.md`). The previous assistant's memory notes are in `research/local/assistant_memory_2026-11-13/` (local). **The creator runs ACL (here), Cradle (`D:\cradle`) and Mind Lab (`D:\mindlab`)**; since 12 November the brain is built in Mind Lab and ACL is the final exam.
 
 The creator works with more than one assistant account. This file is the shared mind: read it, then the tail of
 `WORKLOG.md`, and the creator's inbox `notes/for_claude.md` (local, written in Obsidian; act on new items and move them
 to Done with the date), before doing anything. **After every real step, append one dated line to `WORKLOG.md`**, so whoever comes
 next can pick up exactly where you stopped.
+
+## Lessons we learned the hard way: NEVER REPEAT (the creator, 19 Dec 2026: "I don't want another account to do the same mistake again")
+The full list, with where each mistake was and the rule it taught, is section 1 of `docs/HANDOFF_2026-12-19.md`. In short:
+- **Never write a meaning into Bob.** Before adding anything, ask: "Does Bob learn this himself, or are we telling him?"
+  Telling him is forbidden. Past mistakes: a cry hard-wired to mean "sick"; a scripted parent he copied; reflexes that
+  walked him to cells the world knew were food or shelter; a memory of what cells ARE instead of what he SAW; walls
+  skipped in curiosity; replay keyed to the true shelter cell; a god's-eye 3x3 view; a "season" sense (a written
+  calendar); a Crafter translator that named things; another Bob's bites handed over through walls.
+- **Every skill must be portable** (the creator: "all skills ... should survive in different worlds and different
+  bodies"): nothing in the brain tied to one world's grid, moves or colour codes.
+- **Built in = body feelings + learning progress only.** "Death belongs to the body, not the brain." Never tell Bob his
+  body or world changed; others reach him only through his own senses ("no arrow from Bob to Bob, only body to body").
+- **Check the analysis script against the frozen text's exact words before running it**, and read the engine before
+  freezing a sentence about it.
+- Times only from `date`; the Uzbekistan PC is someone's PC (games, killed processes): check it, run at Idle, re-run
+  lost jobs; Azure's sign-in needs the creator's phone code and Azure must be stopped when idle.
 
 ## What ACL is
 An agent-based world of hunter-gatherers where **nature is programmed and culture is written by nobody**. The creator
