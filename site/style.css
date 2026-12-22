@@ -323,3 +323,44 @@ body.reading { background: var(--parchment); }
 .sheet .badge { display: inline-block; margin: 0; padding: 3px 10px; font-family: var(--font-inscription); font-size: 11px;
   letter-spacing: 0.18em; text-transform: uppercase; color: #fff; background: var(--sage); border-radius: 2px; }
 @media (max-width: 640px) { .callout { padding: 14px 14px 6px; } }
+
+/* --------------------------------------------------------------------------
+   Notes from the lab (the blog, 22 Dec 2026): the reading sheet, with simple hand-drawn pictures
+   -------------------------------------------------------------------------- */
+.notes .sheet p, .notes .sheet li { font-size: 19px; line-height: 1.65; }
+.notes .kicker a { color: var(--bronze); text-decoration: none; }
+.notes .kicker a:hover { color: var(--charcoal); }
+.fig { margin: 34px 0 30px; }
+.fig .sk { display: block; width: 100%; height: auto; }
+.fig.photo img { display: block; width: 100%; height: auto; border: 1px solid var(--bronze-soft); border-radius: 2px; }
+.fig figcaption { margin-top: 10px; text-align: center; font-family: var(--font-display); font-style: italic;
+  font-size: 17px; color: var(--warm-gray); }
+.signoff { margin-top: 30px; font-family: var(--font-display); font-style: italic; font-size: 22px; color: var(--brown); }
+.postnav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 36px; padding-top: 18px;
+  border-top: 1px solid var(--bronze-soft); }
+.postnav a { display: block; text-decoration: none; color: var(--charcoal); font-family: var(--font-display);
+  font-size: 19px; line-height: 1.3; transition: color 0.2s var(--ease); }
+.postnav a:hover { color: var(--bronze); }
+.postnav a span { display: block; margin-bottom: 4px; font-family: var(--font-inscription); font-size: 11px;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--bronze); }
+.postnav .next { text-align: right; }
+.notes-head { text-align: center; }
+.notes-head .sk { display: block; width: min(330px, 80%); height: auto; margin: 0 auto 6px; }
+.notes-head .lede { max-width: 560px; margin-left: auto; margin-right: auto; }
+.notes .start { font-size: 17px; color: var(--warm-gray); }
+.notes-list { list-style: none; padding: 0; margin: 36px 0 0; }
+.notes-list li { margin: 0; padding: 22px 0; border-top: 1px solid var(--bronze-soft); }
+.notes-list a { display: block; text-decoration: none; }
+.notes-list .t { display: block; font-family: var(--font-display); font-weight: 500; font-size: 27px; line-height: 1.2;
+  color: var(--charcoal); transition: color 0.2s var(--ease); }
+.notes-list a:hover .t { color: var(--bronze); }
+.notes-list .s { display: block; margin-top: 6px; font-size: 18px; line-height: 1.55; color: var(--brown); }
+.notes-list time { display: block; margin-top: 8px; font-family: var(--font-inscription); font-size: 11px;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--warm-gray); }
+@media (max-width: 640px) {
+  .notes .sheet p, .notes .sheet li { font-size: 18px; }
+  .fig { margin-left: -12px; margin-right: -12px; }
+  .postnav { grid-template-columns: 1fr; }
+  .postnav .next { text-align: left; }
+  .notes-list .t { font-size: 24px; }
+}

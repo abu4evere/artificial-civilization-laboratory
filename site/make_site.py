@@ -72,7 +72,7 @@ HTML = f"""<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=39">
+<link rel="stylesheet" href="style.css?v=40">
 <script type="application/ld+json">{json.dumps(LD)}</script>
 </head>
 <body>
@@ -89,6 +89,7 @@ built to test whether civilization and intelligence can emerge from nature alone
 <button class="act primary" type="button" id="play-film">Watch the film</button>
 <a class="act" href="{GITHUB}">Code and records</a>
 <a class="act" href="bob.html">Bob's brain</a>
+<a class="act" href="notes/">Notes from the lab</a>
 <a class="act" href="{AMAZON}">The book</a>
 </nav>
 </section>
@@ -144,11 +145,11 @@ def article(path, title, description, body, ld):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=39">
+<link rel="stylesheet" href="style.css?v=40">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body class="reading">
-<nav class="crumbs"><a href="./">ACL</a> <span>/</span> <a href="bob.html">Bob's brain</a> <span>/</span> <a href="about.html">About</a></nav>
+<nav class="crumbs"><a href="./">ACL</a> <span>/</span> <a href="notes/">Notes</a> <span>/</span> <a href="bob.html">Bob's brain</a> <span>/</span> <a href="about.html">About</a></nav>
 <article class="sheet">
 {body}
 </article>
@@ -171,60 +172,59 @@ minds were. So in November 2026 I froze the world and started building a mind fr
 </header>
 
 <h2>What Bob is</h2>
-<p>Bob is a very small neural network: a few hundred numbers, nothing like a large AI model, and <strong>no language
-model inside</strong>. He has a body that gets hungry and tired, eyes that see a little of the land around him, and a
-memory of the map he has seen. Nobody tells him what anything is. Even the colours change on every new land, so he has
-to learn again what is food and what is a wall. His knowledge lives in his numbers, and those numbers come from
-learning, never from being typed in.</p>
-<p>He is built in a workshop called <strong>Mind Lab</strong>, one ability at a time, each in a small fast world. Then
-he faces an outside exam he was never trained for (the Crafter game world), and in the end ACL itself.</p>
+<p>Bob is a very small neural network, about ten thousand numbers, nothing like a large AI model, and <strong>no language
+model inside</strong>. Nobody tells him what anything means. Only two things are built in: his body's feelings (like
+hunger), and a pull toward things he is still getting better at, a kind of curiosity based on Pierre-Yves Oudeyer's
+idea of learning progress. Everything else he has to learn by living.</p>
+<p>His brain is <strong>portable</strong>: one shared core of 6,777 numbers that can move from body to body, with a
+small extra part for each new body. So far he has lived as a button presser, as a snake, and as a snake in 3D. The goal
+is a brain that keeps learning in any world, with any body, and then goes back to ACL.</p>
 
 <aside class="callout new">
 <p class="badge">New &middot; December 2026</p>
-<h2>Bob prepared for tomorrow</h2>
-<p>Winters come with a warning, and to survive one Bob must eat while he is not yet hungry. It took three tries. Plain
-learning only made him eat a little more all the time, the same habit ACL's people had; a first memory learned the
-wrong lesson. Then he got a slow memory of his own hunger, which he feels and which hurts, and he learned to fill up
-when warned. He survived both winters in <span class="num">44 lives of 100</span>, where an untrained Bob survives
-<span class="num">5</span>. And he does it <em>for the warning</em>: after a warning with no winter he still fills up;
-before a winter with no warning he does not. It is the first time something he learned reached past the next few dozen
-steps.</p>
+<h2>A fresh start, without hidden help</h2>
+<p>On 18 December I found that my code had been quietly helping the first Bob: a parent whose moves I had written,
+reflexes that knew where food was, a map seen from above, the meaning of a cry written straight into his memory. It
+made him look smarter than he was. So I started the portable brain from scratch, with every built-in part on one short
+written list. The story is in <a href="notes/secret-help.html">When I was secretly helping my AI</a>.</p>
 </aside>
 
 <h2>What he can do now</h2>
 <ul class="can">
-<li><strong>Plan around walls.</strong> He learned where he can and cannot go by bumping into things, and now finds
-food behind a wall <span class="num">every time</span> (100%, up from 28% for the brain before).</li>
-<li><strong>Learn what things mean on a new land.</strong> He survives <span class="num">99%</span> of lands he has
-never seen.</li>
-<li><strong>Keep learning as an adult.</strong> Moved to a harder, hungrier world, his survival rose from
-<span class="num">25% to 70%</span> without losing his old skills.</li>
-<li><strong>Beat the forager I wrote by hand.</strong> In that hungry world my hand-written forager dies every time.
-Bob reaches about two-thirds of what a forager that sees everything can do.</li>
-<li><strong>Prepare for a warned winter.</strong> New this month; see above.</li>
+<li><strong>Explore a world where nothing is labelled.</strong> In Button World the buttons' jobs change every life.
+With his curiosity on, he tried all five buttons in <span class="num">96%</span> of lives, against 85% with it
+switched off.</li>
+<li><strong>Learn Snake from nothing.</strong> After I closed a loophole where dying looked cheaper than being hungry,
+he went from <span class="num">0.85 to 7.83</span> apples per life (<a href="notes/death-loophole.html">the
+story</a>).</li>
+<li><strong>Survive more often.</strong> The same fix raised his survival in Button World from 74% to
+<span class="num">80%</span> of lives, in a frozen test of 160 runs.</li>
+<li><strong>Start faster in a new body.</strong> A brain that lived in another world first did better in 3D Snake than
+a fresh one: <span class="num">+7 points</span> on the hardest boards (<a href="notes/practice-transfer.html">the
+test</a>).</li>
 </ul>
 
 <h2>What he cannot do yet</h2>
 <ul class="cannot">
-<li><strong>Choose goals of his own.</strong> He pursues the goals his body gives him, by new routes when the old ones
-are blocked, but he does not form new goals.</li>
-<li><strong>Prepare with no warning.</strong> He reads a warning; he has not yet shown a sense of time of his own.</li>
-<li><strong>Learn a new world without losing the old one.</strong> In the outside exam, learning the new world wiped
-out his home skills unless part of his brain was protected.</li>
+<li><strong>Carry real skill from one world to another.</strong> Practice in flat Snake did not measurably help in 3D
+Snake. What carried over was a general warm start, not Snake skill.</li>
+<li><strong>Let go of what he already knows.</strong> His curiosity did not fade fast enough on buttons he had already
+learned. A fix (version 1.2) is being tested now.</li>
+<li><strong>Plan ahead or choose goals of his own.</strong> The new brain has not been tested on these yet.</li>
 </ul>
 
-<h2>Ideas from other researchers, tested</h2>
-<p>Some steps test published ideas directly. Following Michael Levin's proposal to test whether goals are an agent's
-own by disturbing it in new ways, Bob recovered from a silently broken move far more often than chance (31% against
-1%), mostly by persisting. Following Pierre-Yves Oudeyer's learning-progress curiosity, Bob learned his world faster
-but survived worse, because the signal paid him for repeating what he already knew; a corrected version helped, but
-not enough to beat his simpler curiosity.</p>
+<h2>Older results, being run again</h2>
+<p>The first Bob (November to mid-December) planned around walls, survived lands he had never seen, and prepared for a
+warned winter (he survived it in 44 lives of 100, against 5 for an untrained Bob). That Bob had the hidden help
+described above, so <strong>these results do not count until they are run again with a clean Bob</strong>. The records
+stay public, with the audit beside them.</p>
 
 <h2>How it is kept honest</h2>
 <ul class="honest">
 <li>Every study's plan and predictions are frozen before any data exists.</li>
 <li>Each plan is criticised by several AI models acting as a review panel before it is approved.</li>
 <li>Every key result is recomputed independently, without seeing the original analysis.</li>
+<li>Everything built into Bob is on one written list, and the code is checked against it.</li>
 <li>Failures stay in the record. Most studies answer "no", and corrections are added openly, never rewritten.</li>
 </ul>
 <p>Across ACL, Mind Lab and Cradle (a sister project: can a learning child grow up among AI people?) there are now more
@@ -232,12 +232,13 @@ than 250 pre-registered studies.</p>
 
 <aside class="callout next">
 <h2>Next</h2>
-<p>Whether the hunger memory holds in harsher and different worlds; whether Bob can prepare with no warning at all (a
-sense of time); and a body that must turn to fit through narrow gaps, to see whether he can learn his own size.</p>
+<p>Bob without eyes: a snake with only smell, heat and a feeling of how his own body is bent, like a worm (running
+now). Then eyes and smell together. Then, one day, a real robot body.</p>
 </aside>
 
-<p class="links"><a href="{MINDLAB}">Mind Lab code and every study record</a> · <a href="{GITHUB}">ACL code and
-records</a> · <a href="{CRADLE}">Cradle</a> · <a href="{AMAZON}">The book about ACL's first part</a></p>
+<p class="links"><a href="notes/">Notes from the lab</a> · <a href="{MINDLAB}">Mind Lab code and every study record</a>
+· <a href="{GITHUB}">ACL code and records</a> · <a href="{CRADLE}">Cradle</a> · <a href="{AMAZON}">The book about ACL's
+first part</a></p>
 """, [{"@context": "https://schema.org", "@type": "Article", "headline": "Bob: building a mind one part at a time",
        "description": BOB_DESC, "url": BASE + "bob.html", "dateModified": TODAY,
        "author": {"@type": "Person", "name": AUTHOR, "alternateName": AUTHOR_ALT, "url": BASE + "about.html"},
@@ -302,9 +303,13 @@ def redirect(path):
 for _p in OLD_PAGES:
     redirect(_p)
 
+# The blog (22 Dec 2026): notes/, built by make_notes.py
+from make_notes import build as build_notes  # noqa: E402
+NOTES = build_notes(BASE, AUTHOR, AUTHOR_ALT, GITHUB, MINDLAB, TODAY)
+
 (HERE / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in ("", "bob.html", "about.html"))
+    + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in ("", "bob.html", "about.html", *NOTES))
     + "</urlset>\n", encoding="utf-8")
 (HERE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
 (HERE / ".nojekyll").write_text("", encoding="utf-8")
@@ -318,6 +323,7 @@ for _p in OLD_PAGES:
     f"- [Code and every experiment record]({GITHUB}) (public; all rights reserved)",
     f"- [The book: The World That Nobody Wrote, Part One]({AMAZON})",
     f"- [Bob's brain]({BASE}bob.html): Mind Lab, a small neural brain that learns only from its own life",
+    f"- [Notes from the lab]({BASE}notes/): short posts about building Bob, in plain words",
     f"- [About the researcher]({BASE}about.html): {AUTHOR} (also written {', '.join(AUTHOR_ALT)})",
     f"- [Mind Lab code and records]({MINDLAB})",
 ]) + "\n", encoding="utf-8")

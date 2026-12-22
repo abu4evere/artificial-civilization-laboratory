@@ -101,7 +101,7 @@ design/brain_v11/brain_data_v11.json
 
 # Obsidian (the creator's note-taking app; its settings stay on this PC)
 .obsidian/
-notes/
+/notes/
 
 # Personal drafts and videos stay local (the creator, 14 Dec 2026)
 drafts/video/
