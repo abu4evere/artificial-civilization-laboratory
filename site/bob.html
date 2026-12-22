@@ -52,14 +52,11 @@ written list. The story is in <a href="notes/secret-help.html">When I was secret
 
 <h2>What he can do now</h2>
 <ul class="can">
-<li><strong>Explore a world where nothing is labelled.</strong> In Button World the buttons' jobs change every life.
-With his curiosity on, he tried all five buttons in <span class="num">96%</span> of lives, against 85% with it
-switched off.</li>
-<li><strong>Learn Snake from nothing.</strong> After I closed a loophole where dying looked cheaper than being hungry,
-he went from <span class="num">0.85 to 7.83</span> apples per life (<a href="notes/death-loophole.html">the
-story</a>).</li>
-<li><strong>Survive more often.</strong> The same fix raised his survival in Button World from 74% to
-<span class="num">80%</span> of lives, in a frozen test of 160 runs.</li>
+<li><strong>Learn Snake from nothing.</strong> Random moves get about 0.3 apples per life. Bob got 0.85 at first, and
+<span class="num">7.83</span> after I fixed a bug that made crashing look better than staying alive (<a
+href="notes/death-loophole.html">the story</a>).</li>
+<li><strong>Learn 3D Snake.</strong> The brains I tested there reach an apple in <span class="num">42% to 55%</span> of
+their lives. Random moves do in 3% to 4%.</li>
 <li><strong>Start faster in a new body.</strong> A brain that lived in another world first did better in 3D Snake than
 a fresh one: <span class="num">+7 points</span> on the hardest boards (<a href="notes/practice-transfer.html">the
 test</a>).</li>
@@ -67,6 +64,10 @@ test</a>).</li>
 
 <h2>What he cannot do yet</h2>
 <ul class="cannot">
+<li><strong>Beat random button presses.</strong> In Button World, where the buttons' jobs change every life, random
+presses survive every life. Bob survives about 80% (74% before the bug fix). I found this on December 22 and do not know
+why yet (<a href="https://github.com/abu4evere/mindlab-brain/blob/master/portable/studies/random_floor/findings.md">the record</a>). His curiosity does help him explore there: he tries all
+five buttons in 96% of lives, against 85% without it. But random presses try them all too.</li>
 <li><strong>Carry real skill from one world to another.</strong> Practice in flat Snake did not measurably help in 3D
 Snake. What carried over was a general warm start, not Snake skill.</li>
 <li><strong>Tell situations apart by himself.</strong> His curiosity still lumps "lamp on" and "lamp off" together. A
@@ -77,14 +78,16 @@ fix (version 1.2) was tested in December and did not work yet.</li>
 <h2>Older results, being run again</h2>
 <p>The first Bob (November to mid-December) planned around walls, survived lands he had never seen, and prepared for a
 warned winter (he survived it in 44 lives of 100, against 5 for an untrained Bob). That Bob had the hidden help
-described above, so <strong>these results do not count until they are run again with a clean Bob</strong>. The records
-stay public, with the audit beside them.</p>
+described above, so <strong>these results do not count until they are run again with a clean Bob</strong>. One clean
+rerun is done: with that help removed, he still survived 77% of lives on new lands, and none when his learned meanings
+were scrambled. The records stay public, with the audit beside them.</p>
 
 <h2>How it is kept honest</h2>
 <ul class="honest">
-<li>Every study's plan and predictions are frozen before any data exists.</li>
-<li>Each plan is criticised by several AI models acting as a review panel before it is approved.</li>
-<li>Every key result is recomputed independently, without seeing the original analysis.</li>
+<li>The main studies' plans and predictions are frozen before any data exists.</li>
+<li>Those plans are criticised by several AI models acting as a review panel first.</li>
+<li>Their key results are recomputed independently, without seeing the original analysis.</li>
+<li>Small early tests skip some of these steps, and their records say so.</li>
 <li>Everything built into Bob is on one written list, and the code is checked against it.</li>
 <li>Failures stay in the record. Most studies answer "no", and corrections are added openly, never rewritten.</li>
 </ul>

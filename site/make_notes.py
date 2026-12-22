@@ -203,7 +203,7 @@ def fig_rule() -> str:
 
 
 def fig_loop() -> str:
-    sk = Sketch(720, 470, 23, "Every study goes around the same loop: write the plan, AI reviewers attack it, freeze "
+    sk = Sketch(720, 470, 23, "The main studies go around the same loop: write the plan, AI reviewers attack it, freeze "
                               "it, run it, check the numbers again blind, write what happened, even when the answer is "
                               "no. Then the next study.")
     cells = {1: (120, 80), 2: (360, 80), 3: (600, 80), 4: (600, 330), 5: (360, 330), 6: (120, 330)}
@@ -267,8 +267,8 @@ def fig_two_voices() -> str:
 
 
 def fig_looking_past() -> str:
-    sk = Sketch(720, 400, 67, "Before the fix, the scorer looked past the crash to the next life, which starts with a "
-                              "full stomach. After the fix, death is the end.")
+    sk = Sketch(720, 400, 67, "Before the fix, the scorer kept adding a guess about what comes after the crash, as if "
+                              "life went on. After the fix, death is the end.")
     for row, (y, title, fixed) in enumerate([(120, "Before the fix", False), (310, "After the fix", True)]):
         sk.text(30, y - 72, title, size=29, anchor="start", color=LINE["rust"] if not fixed else LINE["sage"])
         sk.line(40, y, 380, y, width=3)
@@ -278,10 +278,10 @@ def fig_looking_past() -> str:
         sk.line(428, y - 18, 392, y + 18, color=LINE["rust"], width=4)
         sk.text(410, y + 40, "crash", size=24, color=LINE["rust"])
         if not fixed:
-            sk.line(470, y, 690, y, width=3, dash="2 0")
-            sk.text(580, y + 34, "life 2 starts full", size=24, color=LINE["gray"])
+            sk.line(470, y, 690, y, width=3, dash="4 12", color=LINE["gray"])
+            sk.text(580, y + 34, "a guess, not real life", size=24, color=LINE["gray"])
             sk.arrow(300, y - 14, 600, y - 14, bend=-70, color=LINE["rust"], dash="8 7")
-            sk.text(450, y - 76, "\u201cafter this, I\u2019m full!\u201d", size=25, color=LINE["rust"])
+            sk.text(450, y - 76, "\u201cand after that...?\u201d", size=25, color=LINE["rust"])
         else:
             sk.line(450, y - 46, 450, y + 46, color=LINE["sage"], width=6)
             sk.arrow(300, y - 14, 436, y - 14, bend=-40, color=LINE["sage"])
@@ -291,11 +291,14 @@ def fig_looking_past() -> str:
 
 def fig_apples_fix() -> str:
     # source: Mind Lab portable/studies/candidate_b_validation/findings_val_candidate_b.md (16 seeds 200..215)
-    sk = Sketch(600, 420, 79, "Apples per life in Snake, lives 51 to 80: 0.85 before the fix, 7.83 after.")
+    sk = Sketch(600, 420, 79, "Apples per life in Snake, lives 51 to 80: random moves about 0.3, Bob 0.85 before the fix, "
+                             "7.83 after.")
     sk.text(300, 30, "Apples per life (lives 51 to 80)", size=28)
-    bars(sk, 90, 80, 420, 250, [("before the fix", 0.85, LINE["rust"], WASH["rust"]),
+    # random moves on the same boards: Mind Lab portable/studies/random_floor/findings.md
+    bars(sk, 60, 80, 480, 250, [("random moves", 0.33, LINE["bronze"], WASH["sand"]),
+                                ("before the fix", 0.85, LINE["rust"], WASH["rust"]),
                                 ("after the fix", 7.83, LINE["sage"], WASH["sage"])], 8.6, lambda v: f"{v:.2f}",
-         bar_w=110)
+         bar_w=100, size=23)
     return sk.svg()
 
 
@@ -515,10 +518,10 @@ find out by living. When I break this rule by accident, I stop and fix it. (I wr
 
 <h2>How I test him</h2>
 {fig(fig_loop())}
-<p>Every study goes around the same loop. I write the plan, and what counts as a yes, before there is any data. Three
-AI models (ChatGPT, Gemini and DeepSeek) attack the plan, I fix it, and then it is frozen. After the runs, the key
-numbers are worked out a second time by code that never saw the first answer. Most answers are \u201cno\u201d. They stay
-in the record.</p>
+<p>My main studies go around the same loop. I write the plan, and what counts as a yes, before there is any data. AI
+models (such as ChatGPT, Gemini and DeepSeek) attack the plan, I fix it, and then it is frozen. After the runs, the key
+numbers are worked out a second time by code that never saw the first answer. Small early tests skip some of these
+steps, and their records say so. Most answers are \u201cno\u201d. They stay in the record.</p>
 
 <h2>Where it\u2019s going</h2>
 {fig(fig_path())}
@@ -539,8 +542,11 @@ Then he goes back to ACL, and one day, I hope, into a real robot.</p>
 him what an apple is.</p>
 {photo("../img/notes/snake2d.jpg", "Bob as a green snake on a grass board with two red apples", "Bob in Snake, after "
        "the fix (the viewer I use to watch him).", 480, 480)}
-<p>For his first 40 lives he got better. Then something strange happened. From life 51 to life 150, every single life
-ended the same way: a few steps in, he drove straight into a wall. One hundred lives out of one hundred.</p>
+<p>In my first long run he started fine: 1.4 apples per life over the first 25 lives. Then he got worse. From life 51
+to life 150, every single life ended the same way: six to eight steps in, he drove straight into a wall. One hundred
+lives out of one hundred.</p>
+<p>That was one run. When I later ran 16 fresh ones without the fix, most were not that extreme: about 1 in 10 of the
+later lives ended in a quick crash, and about half ended in hunger. But nearly all of them stayed bad at the game.</p>
 
 <h2>Two parts of Bob disagreed</h2>
 {fig(fig_two_voices())}
@@ -548,23 +554,34 @@ ended the same way: a few steps in, he drove straight into a wall. One hundred l
 The predictor was right: it knew the crash would wreck his body. But the scorer liked the wall better than turning,
 and the scorer won.</p>
 
-<h2>Where the scorer was looking</h2>
+<h2>What the scorer got wrong</h2>
 {fig(fig_looking_past())}
-<p>When Bob dies, a new life starts, and a new life starts with a full stomach. The scorer was looking past the crash
-to that fresh start. To it, a wall was a quick way to stop being hungry. Nobody told Bob to do this. He found a gap in
-how I built his learning. AI researchers have a name for this kind of thing: specification gaming.</p>
+<p>I had never told the scorer that death is the end. After a crash it still added a guess about what comes next, as
+if life went on. Those guesses drifted far away from anything real: minus 120 and minus 137, when an honest score there
+can only be between about minus 10 and plus 10. In that mess, crashing now could look a little better than staying alive
+and getting hungrier. He did not want to die. It was a gap in how I built his learning.</p>
 <p>There was a second problem. The scorer learned mostly from memories of crashes. Crashes were about 1 in 100 of his
 steps, but about half of what the scorer studied, because Bob replays surprising moments more often.</p>
 
 <h2>The fix</h2>
 <p>Two small changes. For the scorer, death is now the end: it does not look past it. And the scorer now learns from
 an even mix of memories, not mostly crashes. The other parts still replay surprising moments more.</p>
-{fig(fig_apples_fix(), "16 new test runs that were not used to find the fix.")}
-<p>Apples per life went from 0.85 to 7.83. Then I checked that the fix does not hurt him somewhere else: in a
-different world, with 160 new test runs, he survived more often with the fix (79.9% of lives against 74.4%). So the
-fix is now part of every Bob.</p>
-<p>I like this story. A learner that finds holes in its own rules is doing what learners do. My job is to close the
-holes without telling him what to do.</p>
+{fig(fig_apples_fix(), "16 new test runs that were not used to find the fix, and random moves on the same boards.")}
+<p>Apples per life went from 0.85 to 7.83. Random moves get about 0.3. (I did not freeze a plan for this test, but the
+numbers were checked blind.)</p>
+<p>Then I checked that the fix does not hurt him somewhere else, this time with a frozen plan: in Button World, with 160
+new test runs, he survived more often with the fix (79.9% of lives against 74.4%). So the fix is now part of every
+Bob.</p>
+<p>But that world has a problem of its own. On December 22 I checked how random button presses do there, and
+<strong>they survive every life</strong>. So Bob is still worse than random in Button World, and I do not know why yet.
+The numbers are in <a href="{mindlab}/blob/master/portable/studies/random_floor/findings.md">the record</a>.</p>
+<p>I like this story anyway. My job is to close the holes in how he learns, without telling him what to do.</p>
+<aside class="callout next">
+<h2>Corrected on December 22, 2026</h2>
+<p>The first version of this post said Bob crashed because a new life starts with a full stomach. The code shows that is
+wrong: he never learned from that moment. It also said he got better for 40 lives (he got worse after about 25), and it
+did not say that the hundred crashes were one run, or that random moves beat him in Button World.</p>
+</aside>
 """},
         {"slug": "practice-transfer", "date": "2026-12-22",
          "title": "Does practice in one world help in another?",

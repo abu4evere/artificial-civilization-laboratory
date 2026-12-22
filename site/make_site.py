@@ -5,7 +5,7 @@
 The creator's personal site in the manner of danielmiessler.com (22 Dec 2026: "turn that website into more like this
 portfolio website"): a home page that says hello in the creator's own voice with link buttons down the side, a
 projects page, ACL's own project page (the research-style page of earlier that day), Bob's brain, the notes and
-About. A menu bar and a footer on every page. Every number is from a final, blind-recomputed study record. Old pages
+About. A menu bar and a footer on every page. Every number names its record, and says when a plan was not frozen. Old pages
 are kept as tiny redirects so links already shared do not break. It holds no book text.
 """
 import json
@@ -217,8 +217,8 @@ an ordinary life among AI people.</p>
 <a class="finding" href="notes/death-loophole.html">
 <p class="tag good">Finding</p><p class="big">9&times;</p>
 <h3>More apples after closing a loophole</h3>
-<p>Bob had learned that dying looked cheaper than being hungry. After the fix: 7.83 apples per life in Snake, up from
-0.85.</p><span class="go">Read the note &rarr;</span></a>
+<p>A bug made crashing look better than staying alive. After the fix: 7.83 apples per life in Snake, up from 0.85.
+Random moves get about 0.3.</p><span class="go">Read the note &rarr;</span></a>
 <a class="finding slate" href="notes/practice-transfer.html">
 <p class="tag">Finding</p><p class="big">+7 pts</p>
 <h3>A warm start, not a skill</h3>
@@ -227,7 +227,8 @@ help.</p><span class="go">Read the note &rarr;</span></a>
 <a class="finding" href="bob.html">
 <p class="tag good">Finding</p><p class="big">96%</p>
 <h3>Curiosity helps him explore</h3>
-<p>With his curiosity on, Bob tried all five buttons in 96% of lives, against 85% with it switched off.</p>
+<p>With his curiosity on, Bob tried all five buttons in 96% of lives, against 85% with it switched off. Random presses
+try them all too, so it is not a skill yet.</p>
 <span class="go">Bob's brain &rarr;</span></a>
 <a class="finding warn" href="notes/secret-help.html">
 <p class="tag warn">Correction</p><p class="big">Rebuilt</p>
@@ -235,8 +236,8 @@ help.</p><span class="go">Read the note &rarr;</span></a>
 <p>My code had been quietly helping the first Bob. I wrote down every mistake and started the brain from
 scratch.</p><span class="go">Read the note &rarr;</span></a>
 </div>
-<p class="small-note">Every number here comes from a study whose plan was frozen before the data, and whose key result
-was recomputed blind.</p>
+<p class="small-note">Bob's results here were recomputed blind. The 3D Snake and curiosity plans were frozen before the
+data; the apple test's plan was not. The random-moves numbers are a simple check added on December 22.</p>
 </div></section>
 
 <section class="band" id="notes"><div class="wrap">
@@ -252,12 +253,13 @@ was recomputed blind.</p>
 <h2>Plans frozen first. Every &ldquo;no&rdquo; kept.</h2>
 <ol class="steps">
 <li><b>Write the plan first.</b> What counts as a yes is written down before any data exists.</li>
-<li><b>Let critics attack it.</b> A panel of AI models (ChatGPT, Gemini and DeepSeek) reviews every plan. Then it is
+<li><b>Let critics attack it.</b> A panel of AI models (such as ChatGPT, Gemini and DeepSeek) reviews the plan. Then it is
 frozen.</li>
 <li><b>Check the numbers twice.</b> Key results are recomputed by code that never saw the first answer.</li>
 <li><b>Keep every failure.</b> Most answers are no. They stay in the public record; corrections are added, never
 rewritten.</li>
 </ol>
+<p class="small-note">This is how the main studies are done. Small early tests skip some steps, and their records say so.</p>
 </div>
 <figure class="fig method-fig">{fig_loop()}</figure>
 </div></section>
@@ -326,8 +328,8 @@ The minds were too simple.</p>
 <p>Now I'm building <a href="bob.html">Bob</a>, a small brain that learns only from his own life. There is no language
 model inside him, and nobody tells him what anything means. He has lived as a button presser, a snake, and a snake in
 3D, and right now he is learning to live with no eyes at all.</p>
-<p>I write down what happens, including what fails, in my <a href="notes/">notes from the lab</a>. Every study is
-planned and frozen before there is any data, attacked by a panel of AI reviewers, and checked twice. Most answers are
+<p>I write down what happens, including what fails, in my <a href="notes/">notes from the lab</a>. My main studies
+are planned and frozen before there is any data, attacked by a panel of AI reviewers, and checked twice. Most answers are
 \u201cno\u201d, and they stay in the record.</p>
 <p>I use AI tools as assistants for coding, checking and review. The questions, the decisions and the direction are
 mine.</p>
@@ -496,14 +498,11 @@ written list. The story is in <a href="notes/secret-help.html">When I was secret
 
 <h2>What he can do now</h2>
 <ul class="can">
-<li><strong>Explore a world where nothing is labelled.</strong> In Button World the buttons' jobs change every life.
-With his curiosity on, he tried all five buttons in <span class="num">96%</span> of lives, against 85% with it
-switched off.</li>
-<li><strong>Learn Snake from nothing.</strong> After I closed a loophole where dying looked cheaper than being hungry,
-he went from <span class="num">0.85 to 7.83</span> apples per life (<a href="notes/death-loophole.html">the
-story</a>).</li>
-<li><strong>Survive more often.</strong> The same fix raised his survival in Button World from 74% to
-<span class="num">80%</span> of lives, in a frozen test of 160 runs.</li>
+<li><strong>Learn Snake from nothing.</strong> Random moves get about 0.3 apples per life. Bob got 0.85 at first, and
+<span class="num">7.83</span> after I fixed a bug that made crashing look better than staying alive (<a
+href="notes/death-loophole.html">the story</a>).</li>
+<li><strong>Learn 3D Snake.</strong> The brains I tested there reach an apple in <span class="num">42% to 55%</span> of
+their lives. Random moves do in 3% to 4%.</li>
 <li><strong>Start faster in a new body.</strong> A brain that lived in another world first did better in 3D Snake than
 a fresh one: <span class="num">+7 points</span> on the hardest boards (<a href="notes/practice-transfer.html">the
 test</a>).</li>
@@ -511,6 +510,10 @@ test</a>).</li>
 
 <h2>What he cannot do yet</h2>
 <ul class="cannot">
+<li><strong>Beat random button presses.</strong> In Button World, where the buttons' jobs change every life, random
+presses survive every life. Bob survives about 80% (74% before the bug fix). I found this on December 22 and do not know
+why yet (<a href="{MINDLAB}/blob/master/portable/studies/random_floor/findings.md">the record</a>). His curiosity does help him explore there: he tries all
+five buttons in 96% of lives, against 85% without it. But random presses try them all too.</li>
 <li><strong>Carry real skill from one world to another.</strong> Practice in flat Snake did not measurably help in 3D
 Snake. What carried over was a general warm start, not Snake skill.</li>
 <li><strong>Tell situations apart by himself.</strong> His curiosity still lumps "lamp on" and "lamp off" together. A
@@ -521,14 +524,16 @@ fix (version 1.2) was tested in December and did not work yet.</li>
 <h2>Older results, being run again</h2>
 <p>The first Bob (November to mid-December) planned around walls, survived lands he had never seen, and prepared for a
 warned winter (he survived it in 44 lives of 100, against 5 for an untrained Bob). That Bob had the hidden help
-described above, so <strong>these results do not count until they are run again with a clean Bob</strong>. The records
-stay public, with the audit beside them.</p>
+described above, so <strong>these results do not count until they are run again with a clean Bob</strong>. One clean
+rerun is done: with that help removed, he still survived 77% of lives on new lands, and none when his learned meanings
+were scrambled. The records stay public, with the audit beside them.</p>
 
 <h2>How it is kept honest</h2>
 <ul class="honest">
-<li>Every study's plan and predictions are frozen before any data exists.</li>
-<li>Each plan is criticised by several AI models acting as a review panel before it is approved.</li>
-<li>Every key result is recomputed independently, without seeing the original analysis.</li>
+<li>The main studies' plans and predictions are frozen before any data exists.</li>
+<li>Those plans are criticised by several AI models acting as a review panel first.</li>
+<li>Their key results are recomputed independently, without seeing the original analysis.</li>
+<li>Small early tests skip some of these steps, and their records say so.</li>
 <li>Everything built into Bob is on one written list, and the code is checked against it.</li>
 <li>Failures stay in the record. Most studies answer "no", and corrections are added openly, never rewritten.</li>
 </ul>
@@ -573,7 +578,7 @@ people?</li>
 </ul>
 
 <h2>How I work</h2>
-<p>Every study is planned and frozen before any data, criticised by a panel of AI models, and recomputed
+<p>My main studies are planned and frozen before any data, criticised by a panel of AI models, and recomputed
 independently. I use AI tools as assistants for coding, checking and review. The questions, decisions and direction are
 mine. Failures stay in the record.</p>
 

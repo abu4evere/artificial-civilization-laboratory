@@ -41,20 +41,22 @@ Website: **[abu4evere.github.io/artificial-civilization-laboratory](https://abu4
 ## Since November 2026: building the mind
 
 The worlds kept showing the same thing: the world was not the problem, the minds were. So ACL's world is frozen, and
-a mind is being built from scratch in a workshop called **Mind Lab**, one ability at a time. I call him **Bob**: a
-tiny neural network (a few hundred numbers, no language model) that learns only from his own life.
+a mind is being built from scratch in a workshop called **Mind Lab**. I call him **Bob**: a small neural network (about
+ten thousand numbers, no language model) that learns only from his own life. Only his body's feelings and curiosity are
+built in, and one shared core moves from body to body.
 
-- He learned to plan around walls by bumping into them (finds food behind a wall every time, up from 28%), and what
-  things mean on lands he has never seen (survives 99% of them).
-- As an adult he keeps learning: in a hungrier world his survival rose from 25% to 70% with no loss of old skills.
-- Preparing for tomorrow took three tries. Given a warned winter, plain learning only made him eat a little more
-  always (the same habit ACL's people had). In December 2026, with a slow memory of his own hunger that he feels,
-  and that hurts, he learned to fill up when warned and survived both winters in 44 lives of 100 (untrained: 5).
-  Tested untrained in new worlds (longer winters, three winters, scarcer food), the skill held; with a much shorter
-  warning it did not, because the memory needs time to build.
-- Then we read his mind from the inside. His winter preparation really comes from that felt memory of hunger. The
-  closest thing he has to a goal of his own is a quiet pull to the edge of what he knows, too weak to call a goal yet;
-  the next study asks whether it can grow.
+- **Snake:** 7.83 apples per life. Before a bug fix he got 0.85; random moves get about 0.3.
+- **3D Snake:** the brains tested reach an apple in 42-55% of lives; random moves in 3-4%. Practice in flat Snake did not
+  clearly help, but having lived in another world did, by 7 points on the harder boards.
+- **Button World: random presses still beat him.** They survive every life; Bob about 80%. The cause is not known yet
+  ([record](https://github.com/abu4evere/mindlab-brain/blob/master/portable/studies/random_floor/findings.md)).
+
+**The first Bob (November to mid-December 2026) had hidden help.** An
+[audit on 18 December](https://github.com/abu4evere/mindlab-brain/blob/master/AUDIT_meanings_2026-12-18.md), and a
+follow-up the next day, found that my code had been giving him knowledge he had not earned: a scripted parent, reflexes that knew where food was, a view
+from above, a calendar before winter. So his results (detours around walls, 99% survival on new lands, preparing for
+winter) **do not count until they are run again with a clean Bob**. One clean rerun is done: without that help he
+survives 77% of lives on new lands, and none when his learned meanings are scrambled.
 
 Plain-words summary: **[Bob's brain](https://abu4evere.github.io/artificial-civilization-laboratory/bob.html)**. Code and
 every study record: **[mindlab-brain](https://github.com/abu4evere/mindlab-brain)**.
