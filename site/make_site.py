@@ -338,8 +338,8 @@ mine.</p>
 <ul class="now">
 <li><strong>Bob without eyes.</strong> A snake with only smell, heat and a feeling of how his own body is bent, like a
 worm. Running on my computer right now.</li>
-<li><strong>A better curiosity.</strong> Version 1.2 should stop paying Bob for things he has already learned. Being
-tested now.</li>
+<li><strong>A better curiosity.</strong> Version 1.2 tried to let Bob tell \u201clamp on\u201d from \u201clamp
+off\u201d by himself. Tested on December 22: it did not work yet, so I am looking at why.</li>
 <li><strong>Next.</strong> Eyes and smell together. Later, a real robot body.</li>
 </ul>
 <p class="updated">Updated {nice(TODAY)}</p>
@@ -513,8 +513,8 @@ test</a>).</li>
 <ul class="cannot">
 <li><strong>Carry real skill from one world to another.</strong> Practice in flat Snake did not measurably help in 3D
 Snake. What carried over was a general warm start, not Snake skill.</li>
-<li><strong>Let go of what he already knows.</strong> His curiosity did not fade fast enough on buttons he had already
-learned. A fix (version 1.2) is being tested now.</li>
+<li><strong>Tell situations apart by himself.</strong> His curiosity still lumps "lamp on" and "lamp off" together. A
+fix (version 1.2) was tested in December and did not work yet.</li>
 <li><strong>Plan ahead or choose goals of his own.</strong> The new brain has not been tested on these yet.</li>
 </ul>
 
