@@ -686,8 +686,7 @@ def nice(d: str) -> str:
     return f"{NICE_MONTHS[int(m) - 1]} {int(dd)}, {y}"
 
 
-def page(path: str, title: str, desc: str, body: str, ld, base: str, author: str, github: str, mindlab: str,
-         today: str) -> None:
+def page(path: str, title: str, desc: str, body: str, ld, base: str, header, footer) -> None:
     (HERE / path).write_text(f"""<!doctype html>
 <html lang="en">
 <head>
@@ -707,23 +706,24 @@ def page(path: str, title: str, desc: str, body: str, ld, base: str, author: str
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=EB+Garamond:wght@400;500&family=Patrick+Hand&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=40">
+<link rel="stylesheet" href="../style.css?v=41">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body class="reading notes">
-<nav class="crumbs"><a href="../">ACL</a> <span>/</span> <a href="./">Notes</a> <span>/</span> <a href="../bob.html">Bob's brain</a> <span>/</span> <a href="../about.html">About</a></nav>
+{header("../", "notes")}
 <article class="sheet">
 {body}
 </article>
-<footer class="sheet-foot">Written by <a href="../about.html">{author}</a> · pictures drawn for this site ·
-<a href="{github}">ACL code and records</a> · <a href="{mindlab}">Mind Lab code and records</a></footer>
+{footer("../")}
 </body>
 </html>
 """, encoding="utf-8")
 
 
-def build(base: str, author: str, author_alt: list[str], github: str, mindlab: str, today: str) -> list[str]:
-    """Write notes/index.html and one page per post; return their paths (for the sitemap)."""
+def build(base: str, author: str, author_alt: list[str], github: str, mindlab: str, today: str, header,
+          footer) -> list[str]:
+    """Write notes/index.html and one page per post; return their paths (for the sitemap). `header(prefix, active)` and
+    `footer(prefix)` are the site's menu bar and footer (make_site.py)."""
     OUT.mkdir(exist_ok=True)
     P = posts(github, mindlab)
     person = {"@type": "Person", "name": author, "alternateName": author_alt, "url": base + "about.html"}
@@ -750,7 +750,7 @@ def build(base: str, author: str, author_alt: list[str], github: str, mindlab: s
               "description": p["summary"], "url": base + path, "datePublished": p["date"], "dateModified": today,
               "author": person, "image": base + "img/share.png",
               "isPartOf": {"@type": "Blog", "name": "Notes from the lab", "url": base + "notes/"}}
-        page(path, f"{p['title']} | Notes from the lab", p["summary"], body, ld, base, author, github, mindlab, today)
+        page(path, f"{p['title']} | Notes from the lab", p["summary"], body, ld, base, header, footer)
 
     items = "".join(f"""<li><a href="{p['slug']}.html"><span class="t">{p['title']}</span>
 <span class="s">{p['summary']}</span></a><time datetime="{p['date']}">{nice(p['date'])}</time></li>
@@ -768,6 +768,5 @@ didn\u2019t, and what I learned, in plain words.</p>
     ld = {"@context": "https://schema.org", "@type": "Blog", "name": "Notes from the lab", "url": base + "notes/",
           "author": person, "description": "Short notes about building Bob, in plain words."}
     page("notes/index.html", "Notes from the lab | ACL", "Short notes about building Bob, a small brain that learns "
-         "only from its own life: what worked, what didn't, in plain words.", body, ld, base, author, github, mindlab,
-         today)
+         "only from its own life: what worked, what didn't, in plain words.", body, ld, base, header, footer)
     return paths

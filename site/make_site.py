@@ -1,10 +1,12 @@
-"""Build the project's public website (GitHub Pages).
+"""Build the public website (GitHub Pages): the creator's personal site, with ACL as one of its projects.
 
-    python site/make_site.py [repo-name]     -> site/index.html, redirects for old pages, sitemap.xml, robots.txt
+    python site/make_site.py [repo-name]     -> site/*.html, notes/, redirects for old pages, sitemap.xml, robots.txt
 
-One screen (the creator, 25 October 2026): the mission, the film behind a button, the code and the book. No scrolling,
-not much text. The old pages are kept only as tiny redirects to the home page, so links already shared (Amazon,
-posts) do not break. It holds no book text.
+The creator's personal site in the manner of danielmiessler.com (22 Dec 2026: "turn that website into more like this
+portfolio website"): a home page that says hello in the creator's own voice with link buttons down the side, a
+projects page, ACL's own project page (the research-style page of earlier that day), Bob's brain, the notes and
+About. A menu bar and a footer on every page. Every number is from a final, blind-recomputed study record. Old pages
+are kept as tiny redirects so links already shared do not break. It holds no book text.
 """
 import json
 import sys
@@ -34,7 +36,7 @@ DESCRIPTION = ("The Artificial Civilization Laboratory (ACL) is an artificial ci
                "and records, preregistered experiments, and a book.")
 
 LD = [{"@context": "https://schema.org", "@type": "ResearchProject", "name": "Artificial Civilization Laboratory",
-       "alternateName": ["ACL", "Artificial Civilization Lab"], "url": BASE, "description": DESCRIPTION,
+       "alternateName": ["ACL", "Artificial Civilization Lab"], "url": BASE + "acl.html", "description": DESCRIPTION,
        "founder": {"@type": "Person", "name": AUTHOR, "alternateName": AUTHOR_ALT, "url": BASE + "about.html"},
        "sameAs": [GITHUB, MINDLAB]},
       {"@context": "https://schema.org", "@type": "Book", "name": "The World That Nobody Wrote, Part One",
@@ -48,19 +50,57 @@ LD = [{"@context": "https://schema.org", "@type": "ResearchProject", "name": "Ar
 BACKGROUND = "img/background.jpg"
 PHOTO_CREDIT = "Background image: AI-generated"
 
-HTML = f"""<!doctype html>
+from make_notes import (LINE, WASH, Sketch, _person, build as build_notes, fig_loop, nice,  # noqa: E402
+                        posts as note_posts)
+
+NAV = [("Home", "", "home"), ("Notes", "notes/", "notes"), ("Projects", "projects.html", "projects"),
+       ("About", "about.html", "about")]
+GITHUB_ME = "https://github.com/abu4evere"
+
+
+def site_header(prefix="", active=""):
+    """The menu bar on every page; `prefix` is the way back to the site's root ("" or "../")."""
+    links = []
+    for label, href, key in NAV:
+        url = (prefix + href) or "./"
+        cur = ' aria-current="page"' if key == active else ""
+        links.append(f'<a href="{url}"{cur}>{label}</a>')
+    links.append(f'<a href="{GITHUB_ME}">GitHub &#8599;</a>')
+    return (f'<header class="site-head"><div class="wrap"><a class="brand" href="{prefix or "./"}">'
+            f'<span class="brand-mark">{AUTHOR}</span></a>'
+            f'<nav class="site-nav" aria-label="Site">{"".join(links)}</nav></div></header>')
+
+
+def site_footer(prefix=""):
+    home = prefix or "./"
+    return f"""<footer class="site-foot"><div class="wrap">
+<div class="f-brand"><p class="brand-mark">{AUTHOR}</p><p>Student and independent researcher in New York, building the
+Artificial Civilization Laboratory and Bob.</p><p class="f-motto">Nature is programmed. History is written by nobody.</p></div>
+<div><h4>Explore</h4><ul><li><a href="{home}">Home</a></li><li><a href="{prefix}projects.html">Projects</a></li>
+<li><a href="{prefix}notes/">Notes from the lab</a></li><li><a href="{prefix}about.html">About</a></li></ul></div>
+<div><h4>Projects</h4><ul><li><a href="{prefix}acl.html">ACL</a></li><li><a href="{prefix}bob.html">Bob's brain</a></li>
+<li><a href="{CRADLE}">Cradle</a></li><li><a href="{AMAZON}">The book</a></li></ul></div>
+<div><h4>Code</h4><ul><li><a href="{GITHUB_ME}">GitHub</a></li><li><a href="{GITHUB}">ACL records</a></li>
+<li><a href="{MINDLAB}">Mind Lab records</a></li></ul></div>
+<p class="f-small">&copy; 2026 {AUTHOR} &middot; updated {TODAY}</p>
+</div></footer>"""
+
+
+def shell(path, title, desc, body, ld, body_class, og_type="website", extra_head=""):
+    """A full page (home, projects, ACL) with the shared head."""
+    canon = BASE + ("" if path == "index.html" else path)
+    (HERE / path).write_text(f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="google-site-verification" content="A2cUnqQfhJHbxhupCtxqF2Zxo8TpFhgormO1F3wDHWM">
-<title>{TITLE}</title>
-<meta name="description" content="{DESCRIPTION}">
-<link rel="canonical" href="{BASE}">
-<meta property="og:title" content="{TITLE}">
-<meta property="og:description" content="{DESCRIPTION}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="{BASE}">
+{extra_head}<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{canon}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:type" content="{og_type}">
+<meta property="og:url" content="{canon}">
 <meta property="og:image" content="{BASE}img/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -68,38 +108,174 @@ HTML = f"""<!doctype html>
 <link rel="icon" href="img/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="img/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/favicon-180.png">
-<meta name="theme-color" content="#f4ecdf">
+<meta name="theme-color" content="#faf6ee">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=40">
-<script type="application/ld+json">{json.dumps(LD)}</script>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=42">
+<script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
-<body>
-<main class="page" style="--photo: url('{BACKGROUND}')">
-<section class="plate">
-<header class="title">
-<h1 class="mark">ACL</h1>
-<p class="name"><span>Artificial Civilization Laboratory</span></p>
-</header>
-<p class="what">An artificial civilization simulation: a world of early people where only nature is programmed,
-built to test whether civilization and intelligence can emerge from nature alone.</p>
+<body class="{body_class}">
+{body}
+</body>
+</html>
+""", encoding="utf-8")
+
+
+ICON = {  # small line icons for the side buttons (16 x 16, drawn here)
+    "projects": '<path d="M1.8 4.2h4.3l1.5 1.6h6.6v7.4H1.8z"/>',
+    "notes": '<path d="M3 13.2l.9-3.1 7.2-7.2 2.2 2.2-7.2 7.2zM9.8 4.2l2.2 2.2"/>',
+    "bob": '<circle cx="8" cy="8" r="6.2"/><circle cx="6" cy="7" r=".7" fill="currentColor"/>'
+           '<circle cx="10" cy="7" r=".7" fill="currentColor"/><path d="M5.8 9.8c1.2 1.1 3.2 1.1 4.4 0"/>',
+    "film": '<rect x="1.8" y="3" width="12.4" height="10" rx="1.2"/><path d="M6.6 5.9v4.2l3.6-2.1z" fill="currentColor"/>',
+    "book": '<path d="M8 4.2C6.8 3.3 4.8 3 2 3.2v9.4c2.8-.2 4.8.1 6 1 1.2-.9 3.2-1.2 6-1V3.2c-2.8-.2-4.8.1-6 1zM8 4.2v9.4"/>',
+    "about": '<circle cx="8" cy="5.4" r="2.6"/><path d="M2.8 14c.4-2.9 2.6-4.6 5.2-4.6s4.8 1.7 5.2 4.6"/>',
+    "github": '<path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17'
+              '.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53'
+              '.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31'
+              '-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04'
+              ' 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54'
+              ' 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>',
+}
+
+
+def side_button(href, label, icon):
+    return (f'<a href="{href}"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" '
+            f'stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">{ICON[icon]}</svg>'
+            f'<span>{label}</span></a>')
+
+
+NOTES_NEWEST = list(reversed(note_posts(GITHUB, MINDLAB)))
+NOTE_ROWS = "".join(f"""<li><a href="notes/{n['slug']}.html"><time datetime="{n['date']}">{nice(n['date'])}</time>
+<span><span class="t">{n['title']}</span><span class="s">{n['summary']}</span></span></a></li>
+""" for n in NOTES_NEWEST[:3])
+
+ACL_BODY = f"""{site_header("", "projects")}
+<main>
+<section class="hero" style="--photo: url('{BACKGROUND}')">
+<div class="wrap hero-in">
+<div class="hero-copy">
+<p class="eyebrow">Independent research &middot; since September 2026</p>
+<h1>Can civilization and intelligence grow from nature alone?</h1>
+<p class="lead">The Artificial Civilization Laboratory is a world of early people where only nature is programmed:
+bodies, senses and physics. No list of inventions, no rewards for inventing, no language models. Everything else has
+to be learned.</p>
 <p class="motto">Nature is programmed. History is written by nobody.</p>
-<nav class="actions" aria-label="ACL">
-<button class="act primary" type="button" id="play-film">Watch the film</button>
-<a class="act" href="{GITHUB}">Code and records</a>
-<a class="act" href="bob.html">Bob's brain</a>
-<a class="act" href="notes/">Notes from the lab</a>
-<a class="act" href="{AMAZON}">The book</a>
-</nav>
+<div class="hero-actions">
+<button class="btn primary" type="button" id="play-film">Watch the film</button>
+<a class="btn" href="notes/">Read the notes</a>
+<a class="btn" href="{GITHUB}">Code and records</a>
+</div>
+</div>
+</div>
+<p class="hero-credit">{PHOTO_CREDIT}</p>
 </section>
-<footer class="foot">
-<ul class="marks">
-<li>Agent-based simulation</li><li>Preregistered experiments</li><li>Open code and records</li>
-</ul>
-<p class="credit">An independent research project by <a href="about.html">{AUTHOR}</a> <span class="photo-credit"><span class="sep">· </span>Background image: AI-generated</span></p>
-</footer>
+
+<section class="stats" aria-label="In numbers"><div class="wrap">
+<div class="stat"><b>250+</b><span>pre-registered studies</span></div>
+<div class="stat"><b>3</b><span>bodies for one brain, so far</span></div>
+<div class="stat"><b>0</b><span>language models inside Bob</span></div>
+<div class="stat"><b>1</b><span>book</span></div>
+</div></section>
+
+<section class="band" id="research"><div class="wrap">
+<p class="eyebrow">Research</p>
+<h2>Two halves of one question</h2>
+<p class="sec-lede">First I built a world. It showed me that the minds were the problem. Now I am building a mind.</p>
+<div class="cards two">
+<article class="card">
+<img src="img/scene_fire.jpg" alt="Early people around a fire by the sea in ACL" width="1280" height="720" loading="lazy">
+<div class="card-body">
+<p class="tag">The world &middot; ACL</p>
+<h3>A world where only nature is programmed</h3>
+<p>Early people get hungry, tired and cold, find partners, raise children and grow old. They survived for centuries,
+but about nine in ten useful inventions died with the person who made them. Nobody built on anybody else's work. The
+world is now frozen while the minds are rebuilt.</p>
+<p class="more"><a href="{GITHUB}">Code and records &rarr;</a><a href="{AMAZON}">The book &rarr;</a></p>
+</div>
+</article>
+<article class="card">
+<img src="img/notes/snake3d.jpg" alt="Bob as a green snake on three stacked boards" width="600" height="445" loading="lazy">
+<div class="card-body">
+<p class="tag">The mind &middot; Mind Lab</p>
+<h3>Bob, a brain that learns only from its own life</h3>
+<p>A small neural network, about ten thousand numbers, with no language model inside. Only his body's feelings and
+curiosity are built in. One shared core moves from body to body: so far a button presser, a snake, and a snake in
+3D.</p>
+<p class="more"><a href="bob.html">Bob's brain &rarr;</a><a href="{MINDLAB}">Mind Lab records &rarr;</a></p>
+</div>
+</article>
+</div>
+<p class="aside-line">Sister project: <a href="{CRADLE}">Cradle</a>, which asks whether a learning child can keep up with
+an ordinary life among AI people.</p>
+</div></section>
+
+<section class="band alt" id="findings"><div class="wrap">
+<p class="eyebrow">Latest findings</p>
+<h2>What the tests showed this month</h2>
+<div class="cards four">
+<a class="finding" href="notes/death-loophole.html">
+<p class="tag good">Finding</p><p class="big">9&times;</p>
+<h3>More apples after closing a loophole</h3>
+<p>Bob had learned that dying looked cheaper than being hungry. After the fix: 7.83 apples per life in Snake, up from
+0.85.</p><span class="go">Read the note &rarr;</span></a>
+<a class="finding slate" href="notes/practice-transfer.html">
+<p class="tag">Finding</p><p class="big">+7 pts</p>
+<h3>A warm start, not a skill</h3>
+<p>A brain that lived in another world first did better in 3D Snake. Practice in flat Snake did not measurably
+help.</p><span class="go">Read the note &rarr;</span></a>
+<a class="finding" href="bob.html">
+<p class="tag good">Finding</p><p class="big">96%</p>
+<h3>Curiosity helps him explore</h3>
+<p>With his curiosity on, Bob tried all five buttons in 96% of lives, against 85% with it switched off.</p>
+<span class="go">Bob's brain &rarr;</span></a>
+<a class="finding warn" href="notes/secret-help.html">
+<p class="tag warn">Correction</p><p class="big">Rebuilt</p>
+<h3>Hidden help found and removed</h3>
+<p>My code had been quietly helping the first Bob. I wrote down every mistake and started the brain from
+scratch.</p><span class="go">Read the note &rarr;</span></a>
+</div>
+<p class="small-note">Every number here comes from a study whose plan was frozen before the data, and whose key result
+was recomputed blind.</p>
+</div></section>
+
+<section class="band" id="notes"><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Notes from the lab</p><h2>Plain-words notes</h2></div>
+<a class="btn" href="notes/">All notes</a></div>
+<ul class="note-rows">
+{NOTE_ROWS}</ul>
+</div></section>
+
+<section class="band alt" id="method"><div class="wrap split">
+<div>
+<p class="eyebrow">How the research works</p>
+<h2>Plans frozen first. Every &ldquo;no&rdquo; kept.</h2>
+<ol class="steps">
+<li><b>Write the plan first.</b> What counts as a yes is written down before any data exists.</li>
+<li><b>Let critics attack it.</b> A panel of AI models (ChatGPT, Gemini and DeepSeek) reviews every plan. Then it is
+frozen.</li>
+<li><b>Check the numbers twice.</b> Key results are recomputed by code that never saw the first answer.</li>
+<li><b>Keep every failure.</b> Most answers are no. They stay in the public record; corrections are added, never
+rewritten.</li>
+</ol>
+</div>
+<figure class="fig method-fig">{fig_loop()}</figure>
+</div></section>
+
+<section class="band" id="book"><div class="wrap split book">
+<img src="img/book_cover.jpg" alt="Cover of The World That Nobody Wrote, Part One" width="600" height="900" loading="lazy">
+<div>
+<p class="eyebrow">The book</p>
+<h2>The World That Nobody Wrote, Part One</h2>
+<p class="sub">How I Tried to Build a Civilization Instead of Simulating One</p>
+<p>The story of ACL's first stage, in my own words: building a world with no answers written in, and what happened to
+the people who lived in it.</p>
+<a class="btn primary" href="{AMAZON}">Get it on Amazon</a>
+</div>
+</div></section>
+
 </main>
+{site_footer("")}
 <dialog class="film" id="film" aria-label="The ACL film">
 <button class="film-close" type="button" id="close-film" aria-label="Close">&times;</button>
 <video controls preload="none" playsinline poster="img/scene_fire.jpg" width="1280" height="720">
@@ -113,19 +289,149 @@ built to test whether civilization and intelligence can emerge from nature alone
   document.getElementById("close-film").addEventListener("click", close);
   box.addEventListener("click", function (e) {{ if (e.target === box) close(); }});
   box.addEventListener("cancel", function () {{ video.pause(); }});
+  if (location.hash === "#film") box.showModal();
 }})();
 </script>
-</body>
-</html>
 """
-(HERE / "index.html").write_text(HTML, encoding="utf-8")
+shell("acl.html", TITLE, DESCRIPTION, ACL_BODY, LD, "home acl")
 
+# The personal home page (22 Dec 2026), in the creator's own voice, after danielmiessler.com
+HOME_TITLE = f"{AUTHOR} | Independent researcher, New York"
+HOME_DESC = (f"{AUTHOR} is a student and independent researcher in New York who builds the Artificial Civilization "
+             "Laboratory (ACL), a world where only nature is programmed, and Bob, a small brain that learns only from "
+             "its own life.")
+HOME_LD = [{"@context": "https://schema.org", "@type": "WebSite", "name": AUTHOR, "url": BASE},
+           {"@context": "https://schema.org", "@type": "Person", "name": AUTHOR, "alternateName": AUTHOR_ALT,
+            "url": BASE, "description": HOME_DESC,
+            "affiliation": {"@type": "CollegeOrUniversity", "name": "Borough of Manhattan Community College (CUNY)"},
+            "knowsAbout": ["artificial intelligence", "artificial life", "agent-based simulation", "neural networks"],
+            "sameAs": [GITHUB_ME, GITHUB, MINDLAB, AMAZON]}]
+SIDE = "".join([side_button("projects.html", "Projects", "projects"), side_button("notes/", "Notes", "notes"),
+                side_button("bob.html", "Bob's brain", "bob"), side_button("acl.html#film", "The ACL film", "film"),
+                side_button(AMAZON, "The book", "book"), side_button(GITHUB_ME, "GitHub", "github"),
+                side_button("about.html", "About me", "about")])
+HOME_BODY = f"""{site_header("", "home")}
+<main class="me">
+<div class="me-grid">
+<div class="me-main">
+<div class="intro">
+<p class="hi">Hi,</p>
+<p>My name is <a href="about.html">{AUTHOR}</a>. I'm a student at Borough of Manhattan Community College (CUNY) in
+New York, and an independent researcher. I've been working on this since September 2026.</p>
+<p>I want to find out one thing: can a mind that thinks for itself, and a culture that builds on itself, grow from
+nothing but simple laws of nature, with no answers written in?</p>
+<p>So first I built <a href="acl.html">a world of early people</a> where only nature is programmed. They survived for
+centuries, but about nine in ten of their useful inventions died with the person who made them. The world was fine.
+The minds were too simple.</p>
+<p>Now I'm building <a href="bob.html">Bob</a>, a small brain that learns only from his own life. There is no language
+model inside him, and nobody tells him what anything means. He has lived as a button presser, a snake, and a snake in
+3D, and right now he is learning to live with no eyes at all.</p>
+<p>I write down what happens, including what fails, in my <a href="notes/">notes from the lab</a>. Every study is
+planned and frozen before there is any data, attacked by a panel of AI reviewers, and checked twice. Most answers are
+\u201cno\u201d, and they stay in the record.</p>
+<p>I use AI tools as assistants for coding, checking and review. The questions, the decisions and the direction are
+mine.</p>
+</div>
+
+<section class="me-sec">
+<h2>What I'm working on now</h2>
+<ul class="now">
+<li><strong>Bob without eyes.</strong> A snake with only smell, heat and a feeling of how his own body is bent, like a
+worm. Running on my computer right now.</li>
+<li><strong>A better curiosity.</strong> Version 1.2 should stop paying Bob for things he has already learned. Being
+tested now.</li>
+<li><strong>Next.</strong> Eyes and smell together. Later, a real robot body.</li>
+</ul>
+<p class="updated">Updated {nice(TODAY)}</p>
+</section>
+
+<section class="me-sec">
+<div class="sec-head"><h2>Latest notes</h2><a class="text-link" href="notes/">All notes &rarr;</a></div>
+<ul class="note-rows">
+{NOTE_ROWS}</ul>
+</section>
+</div>
+<aside class="side" aria-label="Links">{SIDE}</aside>
+</div>
+</main>
+{site_footer("")}"""
+shell("index.html", HOME_TITLE, HOME_DESC, HOME_BODY, HOME_LD, "me-page",
+      extra_head='<meta name="google-site-verification" content="A2cUnqQfhJHbxhupCtxqF2Zxo8TpFhgormO1F3wDHWM">\n')
+
+
+def cradle_sketch():
+    sk = Sketch(640, 360, 211, "A small child standing among three grown-ups, drawn by hand.")
+    sk.wash_poly([(0, 0), (640, 0), (640, 360), (0, 360)], WASH["sage"])
+    sk.line(40, 300, 600, 300, color=LINE["sage"], width=2.4)
+    for x, sc in ((170, 2.2), (300, 2.3), (480, 2.2)):
+        _person(sk, x, 236, sc)
+    _person(sk, 390, 262, 1.25)
+    sk.text(390, 120, "?", size=44, color=LINE["bronze"])
+    return sk.svg()
+
+
+PROJECT_CARDS = f"""<article class="card">
+<a class="card-img" href="acl.html"><img src="img/scene_fire.jpg" alt="Early people around a fire by the sea in ACL" width="1280" height="720" loading="lazy"></a>
+<div class="card-body">
+<p class="tag">The world &middot; since September 2026</p>
+<h3><a href="acl.html">Artificial Civilization Laboratory (ACL)</a></h3>
+<p>A world of early people where only nature is programmed: bodies, senses and physics. They survived for centuries,
+but most of their inventions died with them. The world is frozen while the minds are rebuilt.</p>
+<p class="more"><a href="acl.html">Project page &rarr;</a><a href="acl.html#film">The film &rarr;</a><a href="{GITHUB}">Code and records &rarr;</a></p>
+</div>
+</article>
+<article class="card">
+<a class="card-img" href="bob.html"><img src="img/notes/snake3d.jpg" alt="Bob as a green snake on three stacked boards" width="600" height="445" loading="lazy"></a>
+<div class="card-body">
+<p class="tag">The mind &middot; Mind Lab, since November 2026</p>
+<h3><a href="bob.html">Bob's brain</a></h3>
+<p>A small neural network that learns only from his own life, with no language model inside. One shared core moves
+from body to body: a button presser, a snake, a snake in 3D, and now a snake with no eyes.</p>
+<p class="more"><a href="bob.html">Project page &rarr;</a><a href="notes/">Notes &rarr;</a><a href="{MINDLAB}">Code and records &rarr;</a></p>
+</div>
+</article>
+<article class="card">
+<a class="card-img sketch" href="{CRADLE}">{cradle_sketch()}</a>
+<div class="card-body">
+<p class="tag">A sister project</p>
+<h3><a href="{CRADLE}">Cradle</a></h3>
+<p>Can a learning child keep up with an ordinary life among AI people?</p>
+<p class="more"><a href="{CRADLE}">Code and records &rarr;</a></p>
+</div>
+</article>
+<article class="card">
+<a class="card-img cover" href="{AMAZON}"><img src="img/book_cover.jpg" alt="Cover of The World That Nobody Wrote, Part One" width="600" height="900" loading="lazy"></a>
+<div class="card-body">
+<p class="tag">The book</p>
+<h3><a href="{AMAZON}">The World That Nobody Wrote, Part One</a></h3>
+<p>How I tried to build a civilization instead of simulating one: the story of ACL's first stage, in my own words.</p>
+<p class="more"><a href="{AMAZON}">Get it on Amazon &rarr;</a></p>
+</div>
+</article>"""
+PROJECTS_BODY = f"""{site_header("", "projects")}
+<main class="projects">
+<div class="wrap">
+<header class="page-head">
+<p class="eyebrow">Projects</p>
+<h1>What I'm building</h1>
+<p class="sec-lede">One question, a few projects. The code and the record of every study are open.</p>
+</header>
+<div class="cards two">
+{PROJECT_CARDS}
+</div>
+</div>
+</main>
+{site_footer("")}"""
+shell("projects.html", f"Projects | {AUTHOR}", "The projects of " + AUTHOR + ": the Artificial Civilization "
+      "Laboratory (ACL), Bob's brain (Mind Lab), Cradle and the book The World That Nobody Wrote.",
+      PROJECTS_BODY, [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Projects", "url": BASE +
+                       "projects.html", "author": {"@type": "Person", "name": AUTHOR, "url": BASE}}], "me-page")
 
 # --------------------------------------------------------------------------------------------------------------------
 # Two reading pages (11 Dec 2026, the creator: "we should add our new things there"): Bob's brain, and the researcher.
 # The home page stays one screen; these are plain articles on the same parchment. Every number is from a final,
 # blind-recomputed study record (Mind Lab: brain_v2/*/findings.md; ACL: experiments/INDEX.md).
-def article(path, title, description, body, ld):
+def article(path, title, description, body, ld, active=""):
     (HERE / path).write_text(f"""<!doctype html>
 <html lang="en">
 <head>
@@ -145,16 +451,15 @@ def article(path, title, description, body, ld):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="style.css?v=41">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body class="reading">
-<nav class="crumbs"><a href="./">ACL</a> <span>/</span> <a href="notes/">Notes</a> <span>/</span> <a href="bob.html">Bob's brain</a> <span>/</span> <a href="about.html">About</a></nav>
+{site_header("", active)}
 <article class="sheet">
 {body}
 </article>
-<footer class="sheet-foot">An independent research project by <a href="about.html">{AUTHOR}</a> ·
-<a href="{GITHUB}">ACL code and records</a> · <a href="{MINDLAB}">Mind Lab code and records</a> · updated {TODAY}</footer>
+{site_footer("")}
 </body>
 </html>
 """, encoding="utf-8")
@@ -239,7 +544,7 @@ now). Then eyes and smell together. Then, one day, a real robot body.</p>
 <p class="links"><a href="notes/">Notes from the lab</a> · <a href="{MINDLAB}">Mind Lab code and every study record</a>
 · <a href="{GITHUB}">ACL code and records</a> · <a href="{CRADLE}">Cradle</a> · <a href="{AMAZON}">The book about ACL's
 first part</a></p>
-""", [{"@context": "https://schema.org", "@type": "Article", "headline": "Bob: building a mind one part at a time",
+""", active="projects", ld=[{"@context": "https://schema.org", "@type": "Article", "headline": "Bob: building a mind one part at a time",
        "description": BOB_DESC, "url": BASE + "bob.html", "dateModified": TODAY,
        "author": {"@type": "Person", "name": AUTHOR, "alternateName": AUTHOR_ALT, "url": BASE + "about.html"},
        "about": ["artificial intelligence", "neural networks", "cognitive architecture", "artificial life"]}])
@@ -258,7 +563,7 @@ nothing but simple laws of nature, with no answers written in.</p>
 
 <h2>Projects</h2>
 <ul>
-<li><strong><a href="./">Artificial Civilization Laboratory (ACL)</a></strong>: a world of early people where only
+<li><strong><a href="acl.html">Artificial Civilization Laboratory (ACL)</a></strong>: a world of early people where only
 nature is programmed. About 190 pre-registered studies so far.</li>
 <li><strong><a href="bob.html">Mind Lab</a></strong>: building Bob, a small neural brain that learns only from its own
 life, one ability at a time.</li>
@@ -274,7 +579,7 @@ mine. Failures stay in the record.</p>
 
 <p class="links"><a href="https://github.com/abu4evere">GitHub</a> · <a href="{GITHUB}">ACL records</a> ·
 <a href="{MINDLAB}">Mind Lab records</a> · <a href="{AMAZON}">The book on Amazon</a></p>
-""", [{"@context": "https://schema.org", "@type": "ProfilePage", "url": BASE + "about.html", "dateModified": TODAY,
+""", active="about", ld=[{"@context": "https://schema.org", "@type": "ProfilePage", "url": BASE + "about.html", "dateModified": TODAY,
        "mainEntity": {"@type": "Person", "name": AUTHOR, "alternateName": AUTHOR_ALT, "url": BASE + "about.html",
                       "description": ABOUT_DESC,
                       "affiliation": {"@type": "CollegeOrUniversity",
@@ -285,15 +590,15 @@ mine. Failures stay in the record.</p>
 
 
 def redirect(path):
-    """A link already shared to an old page lands on the home page."""
-    target = "../" * path.count("/") + "index.html"
+    """A link already shared to an old ACL page lands on ACL's project page."""
+    target = "../" * path.count("/") + "acl.html"
     out = HERE / path
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <title>{TITLE}</title>
 <meta name="robots" content="noindex">
-<link rel="canonical" href="{BASE}">
+<link rel="canonical" href="{BASE}acl.html">
 <meta http-equiv="refresh" content="0; url={target}">
 <script>location.replace("{target}");</script>
 </head><body><p><a href="{target}">{TITLE}</a></p></body></html>
@@ -304,27 +609,28 @@ for _p in OLD_PAGES:
     redirect(_p)
 
 # The blog (22 Dec 2026): notes/, built by make_notes.py
-from make_notes import build as build_notes  # noqa: E402
-NOTES = build_notes(BASE, AUTHOR, AUTHOR_ALT, GITHUB, MINDLAB, TODAY)
+NOTES = build_notes(BASE, AUTHOR, AUTHOR_ALT, GITHUB, MINDLAB, TODAY, site_header, site_footer)
 
 (HERE / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in ("", "bob.html", "about.html", *NOTES))
+    + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in ("", "acl.html", "projects.html", "bob.html", "about.html", *NOTES))
     + "</urlset>\n", encoding="utf-8")
 (HERE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
 (HERE / ".nojekyll").write_text("", encoding="utf-8")
 (HERE / "llms.txt").write_text("\n".join([
-    f"# {NAME}",
+    f"# {AUTHOR}",
     "",
-    f"> {DESCRIPTION} Built by {AUTHOR}. An agent-based world of hunter-gatherers: no list of inventions, no reward "
-    "for inventing, no language models.",
+    f"> {HOME_DESC} Also written {', '.join(AUTHOR_ALT)}.",
     "",
-    f"- [ACL]({BASE}): the mission and the film",
-    f"- [Code and every experiment record]({GITHUB}) (public; all rights reserved)",
-    f"- [The book: The World That Nobody Wrote, Part One]({AMAZON})",
+    f"- [Home]({BASE}): who I am and what I am working on now",
+    f"- [Projects]({BASE}projects.html)",
+    f"- [ACL: {NAME}]({BASE}acl.html): {DESCRIPTION} An agent-based world of hunter-gatherers: no list of inventions, "
+    "no reward for inventing, no language models.",
     f"- [Bob's brain]({BASE}bob.html): Mind Lab, a small neural brain that learns only from its own life",
     f"- [Notes from the lab]({BASE}notes/): short posts about building Bob, in plain words",
-    f"- [About the researcher]({BASE}about.html): {AUTHOR} (also written {', '.join(AUTHOR_ALT)})",
+    f"- [About]({BASE}about.html)",
+    f"- [ACL code and every experiment record]({GITHUB}) (public; all rights reserved)",
     f"- [Mind Lab code and records]({MINDLAB})",
+    f"- [The book: The World That Nobody Wrote, Part One]({AMAZON})",
 ]) + "\n", encoding="utf-8")
-print("built the one-page site for", BASE)
+print("built the site for", BASE)
