@@ -645,6 +645,21 @@ remove the puzzle of why anyone would help by signalling. Order for Bob:
 2. **Chosen calls:** Bob decides to call; honesty and helping become real questions (family, give and take).
 3. **Words and language:** in ACL, many speakers and generations (the long-term goal above).
 
+## An idea engine inside Bob (the creator agreed, 22 December 2026: "yes add it to the roadmap")
+From the creator's reading of Daniel Miessler's path to superintelligence (collect ideas and problems, combine them,
+test them, keep what works, repeat): the same loop, small, inside Bob. Bob already has a tiny version (planning a few
+steps in his world model, curiosity choosing what to try, value keeping what paid off). Missing, in order:
+1. **Skill building blocks** (step 1): reusable skills Bob forms from his own experience ("turn around", "go up a
+   layer", "go toward the light"). Test: does a Bob that forms them learn a new world faster than one that does not?
+2. **Combining them** into sequences never tried before, by the planner.
+3. **Testing in imagination first** (the world model), then in the world; curiosity picks which combinations to try.
+4. **Keeping what works** as new building blocks: the cumulative mind ACL is for.
+5. **Goals of his own:** targets Bob sets and practises (Bob's missing part 4).
+The rule holds: only the machinery is built in (forming, combining, testing, keeping skills); which ideas are good is
+never written in. Prior work to read first: options (Sutton, Precup & Singh 1999), intrinsically motivated goal
+exploration (Oudeyer's group), agents that plan in imagination (Dreamer). **When:** after the current line (curiosity
+v1.2, smell, eyes + smell, the robot body); step 1 first, as its own frozen study.
+
 ## Rules that never change
 
 These hold at every stage, whatever the results:
