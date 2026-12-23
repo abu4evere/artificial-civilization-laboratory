@@ -372,8 +372,10 @@ body.me-page { background: var(--ivory); }
 .sayings li { padding: 24px 0 22px; border-bottom: 1px solid var(--bronze-soft); }
 .sayings li:last-child { border-bottom: 0; }
 .sayings blockquote { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 31px; line-height: 1.28;
-  color: var(--charcoal); text-wrap: pretty; }
+  color: var(--brown); text-wrap: pretty; }
 .sayings .why { margin: 12px 0 0; font-size: 20px; line-height: 1.55; color: var(--brown); text-wrap: pretty; }
+.sayings blockquote strong { font-weight: 700; color: #17120f; }
+.sayings .why strong { font-weight: 600; color: var(--charcoal); }
 .sayings .why a { color: var(--brown); text-decoration-color: var(--bronze); text-underline-offset: 4px; }
 .sayings time { display: block; margin-top: 12px; font-family: var(--font-inscription); font-size: 11px; letter-spacing: 0.16em;
   text-transform: uppercase; color: var(--warm-gray); }
