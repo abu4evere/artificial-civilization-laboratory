@@ -496,6 +496,55 @@ def fig_smell_bars() -> str:
     return sk.svg()
 
 
+def fig_two_choices() -> str:
+    sk = Sketch(720, 390, 211, "Bob stands one step from a brick wall. He can go straight into it or turn away. The "
+                               "question is which one looks worse to him.")
+    sk.box(20, 60, 560, 300, fill=WASH["sage"], color=LINE["sage"])
+    sk.box(580, 60, 110, 300, fill="#d9b48f", color=LINE["rust"])
+    for k, yy in enumerate(range(100, 360, 40)):
+        sk.line(580, yy, 690, yy, color=LINE["rust"], width=1.6)
+    for k, yy in enumerate(range(60, 360, 40)):
+        off = 36 if k % 2 else 74
+        sk.line(580 + off, yy, 580 + off, min(yy + 40, 360), color=LINE["rust"], width=1.6)
+    # his body behind him: a short snake
+    sk.curve([(200, 262), (255, 256), (310, 264), (370, 260)], color=LINE["sage"], width=24, rough=0.3, double=False)
+    sk.bob(412, 260, r=42, mood="flat", look=7)
+    sk.arrow(464, 260, 566, 260, color=LINE["rust"], width=3.4)
+    sk.arrow(412, 210, 412, 112, color=LINE["slate"], width=3.4)
+    sk.text(510, 300, "straight on", size=26, color=LINE["rust"])
+    sk.text(392, 140, "turn away", size=26, color=LINE["slate"], anchor="end")
+    sk.text(360, 28, "Which one looks worse to him?", size=30)
+    return sk.svg()
+
+
+def fig_wall_meaning() -> str:
+    # source: Mind Lab (branch smell-snake) portable/studies/look_inside/findings.md, control.py (the wall part: the gap at
+    # the wall minus the same gap with the wall far; 16 seeds per line, means)
+    eyes = [(0, 0.17), (1, -0.28), (2, 1.89), (3, 3.12), (5, 3.79), (7, 5.70), (10, 6.04), (15, 7.64), (20, 7.74),
+            (30, 7.60), (40, 8.18)]
+    dark = [(0, -0.15), (1, 0.35), (2, 1.85), (3, 2.22), (5, 2.50), (7, 2.75), (10, 3.09), (15, 2.84), (20, 3.12),
+            (30, 3.30), (40, 3.97), (50, 4.23), (60, 3.77)]
+    sk = Sketch(720, 470, 223, "How bad the wall itself looks, by lives lived. With eyes: about 0 at birth, 3.1 after 3 "
+                               "lives, 8.2 after 40. Without eyes: about 0 at birth, 2.2 after 3 lives, 3.8 after 60.")
+    x = lambda n: 70 + n * 9.6
+    y = lambda v: 372 - v * 31
+    sk.text(24, 28, "How bad the wall itself looks to him", size=28, anchor="start")
+    for v in (0, 5, 10):
+        sk.line(70, y(v), 660, y(v), color=INK if v == 0 else "#cbbfae", width=2.4 if v == 0 else 1.2, double=v == 0)
+        sk.text(54, y(v), str(v), size=23, anchor="end", color=LINE["gray"])
+    for n in (0, 10, 20, 30, 40, 50, 60):
+        sk.text(x(n), 406, "birth" if n == 0 else str(n), size=23, color=LINE["gray"])
+    sk.text(365, 446, "lives lived", size=25)
+    for pts, col in ((dark, LINE["rust"]), (eyes, LINE["slate"])):
+        for (a, b), (c, d) in zip(pts, pts[1:]):
+            sk.line(x(a), y(b), x(c), y(d), color=col, width=3.2, rough=0.3, double=False)
+        for a, b in pts:
+            sk.out.append(f'<circle cx="{x(a):.1f}" cy="{y(b):.1f}" r="5" fill="{col}" stroke="#f9f2e8" stroke-width="2"/>')
+    sk.text(x(40) + 14, y(8.18), "with eyes: 8.2", size=26, anchor="start")
+    sk.text(x(60) + 8, y(3.77) + 34, "without eyes: 3.8", size=26, anchor="end")
+    return sk.svg()
+
+
 def fig_two_ways() -> str:
     sk = Sketch(720, 350, 167, "Two ways to learn. Chatbots learn from what people wrote. Bob learns only from his own "
                                "life.")
@@ -789,6 +838,65 @@ say it was his nose.</p>
 ago, notice whether it got stronger, and connect that to the turn you just made. Maybe Bob needs more practice. Maybe
 this brain can\u2019t do it yet. This test can\u2019t tell those two apart.</p>
 <p>Next I want to give him his eyes back and keep the nose, to see if he can use two senses together.</p>
+"""},
+        {"slug": "walls-are-bad", "date": "2026-12-22",
+         "title": "Nobody told Bob that walls are bad",
+         "summary": "I never gave Bob pain. I looked inside his brain anyway, to see what a wall means to him. After a "
+                    "few crashes, it looked bad.",
+         # source: Mind Lab (branch smell-snake) portable/studies/look_inside/findings.md, recompute_blind_out.txt
+         "body": f"""
+<p>Pain is a strong and fast teacher. So I keep asking myself: does Bob need it?</p>
+<p>In his Snake worlds he has one feeling, and that is hunger. When he hits a wall, his life ends with his hunger at the
+maximum. That part I built. But nothing in him says \u201cwall\u201d or \u201cdanger\u201d. If a wall means something to
+him, he had to find it out himself.</p>
+
+<h2>Looking inside</h2>
+{fig(fig_two_choices(), "The same made-up wall, shown to every Bob.")}
+<p>I took 32 Bobs, 16 with eyes and 16 without. Between their lives I stopped the game and showed each one the same
+made-up wall. Then I read one thing from his brain: how much worse does going straight look than turning away?</p>
+<p>I asked it twice: once with the wall right in front of him, and once with the wall far away. If he just doesn\u2019t
+like going straight, both answers come out the same. The difference between them is about the wall. He learned nothing
+from my test. I only looked.</p>
+
+<h2>He learned it, and fast</h2>
+{fig(fig_wall_meaning(), "Zero means the wall changes nothing for him. The average of 16 Bobs for each line.")}
+<p>At birth the wall meant nothing to them. Going only by what looked good or bad, they went straight about as often with a
+wall in front of them as without one.</p>
+<p>Then they started living. <strong>By the time the wall first clearly looked bad, a typical Bob with eyes had crashed
+into one only twice.</strong> At the last look, none of the 32 would have walked into the wall. With the wall far away,
+they still went straight 41% of the time with eyes, and 25% without.</p>
+<p>Without eyes it took longer, and it was shaky. In 10 of those 16 Bobs the wall looked only a little bad again at some
+later look.</p>
+<p>Even standing next to a wall had started to look a little bad, before anything happened. That was strongest right beside
+the wall and faded further away.</p>
+
+<h2>What heat came to mean</h2>
+<p>The Bobs without eyes are the interesting part. All they get near a wall is one number that goes up. I call it heat, but to
+Bob it is just a number. Nobody explained it. Now, when it goes up, things look worse to him. It got its meaning from his
+own life.</p>
+<p>They also came to dislike going straight a little even when the wall was still far ahead. The Bobs with eyes did not
+clearly do that.</p>
+
+<h2>Knowing is not the same as doing</h2>
+<p>With eyes, he seems to use what he learned. His wall crashes fell from 6.6 to 1.9 in every 1,000 steps. Without eyes they only
+fell from 7.8 to 5.9. Heat tells him a wall is close. It never tells him which side it is on.</p>
+
+<h2>Same wall, different Bobs</h2>
+<p>Two people can have the same injury and feel very different pain. Something a little like that shows up here. The
+wall looked bad to all 32, but not equally bad. With eyes, it looked twice as bad to some Bobs as to others. Without eyes,
+the gap was even bigger. You might expect the ones who crashed more to mind it more, but I could not see that. I don\u2019t know yet what makes the difference.</p>
+
+<h2>So does he need pain?</h2>
+<p>Not for walls. Hunger and a few crashes were enough. That does not settle it for every danger. A wall is an easy one,
+because the bad thing happens right away. A slow poison would be harder.</p>
+<p>And I have to be careful with words. \u201cLooks bad\u201d means a lower number in his brain. It does not show that he
+feels anything.</p>
+<p>Next I want to know if he still remembers the danger after a long good time, and if it goes with him into a new
+body.</p>
+<p>This was a quick look inside, not a frozen study. I wrote down how I would read it before I ran it, and a second program,
+written without seeing my answers, got the same numbers. It also caught a hole: my first version never asked about the wall
+being far away. So I ran all 32 Bobs again with that question added, and corrected the numbers. (<a
+href="{mindlab}/blob/smell-snake/portable/studies/look_inside/findings.md">The full record</a>.)</p>
 """},
     ]
 

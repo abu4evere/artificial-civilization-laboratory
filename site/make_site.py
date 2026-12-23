@@ -344,8 +344,9 @@ href="notes/death-loophole.html">the story</a>). So his curiosity should wake up
 working.</li>
 <li><strong>A better curiosity.</strong> Version 1.2 did not work, and I found the main reason: what Bob knows is spread
 over his whole brain, and that version could only look at one number at a time.</li>
-<li><strong>Next.</strong> Can he learn danger by himself and remember it, without me giving him pain? Then eyes and
-smell together. Later, a real robot body.</li>
+<li><strong>Next.</strong> He learned by himself that walls are bad, without me giving him pain (<a
+href="notes/walls-are-bad.html">how I looked</a>). Does he remember it after a long good time, and in a new body? Then
+eyes and smell together. Later, a real robot body.</li>
 </ul>
 <p class="updated">Updated {nice(TODAY)}</p>
 </section>
@@ -548,8 +549,8 @@ than 250 pre-registered studies.</p>
 
 <aside class="callout next">
 <h2>Next</h2>
-<p>A curiosity that wakes up when old knowledge stops working. Then: can he learn danger by himself, and remember it,
-without me giving him pain? Then eyes and smell together. Then, one day, a real robot body.</p>
+<p>A curiosity that wakes up when old knowledge stops working. Then: he learned by himself that walls are
+bad (<a href="notes/walls-are-bad.html">how I looked</a>), but does he remember danger, and take it into a new body? Then eyes and smell together. Then, one day, a real robot body.</p>
 </aside>
 
 <p class="links"><a href="notes/">Notes from the lab</a> · <a href="{MINDLAB}">Mind Lab code and every study record</a>
