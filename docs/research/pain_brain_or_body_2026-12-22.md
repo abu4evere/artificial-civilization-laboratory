@@ -77,6 +77,6 @@ comes. The hurting itself is in the brain. The first two layers are inborn in an
 
 **If B is tested:** arms = today's Bob; B; a sham whose bad memory learns from shuffled moments; random moves. Worlds with
 different bodies (Snake, no eyes, Button World), the same settings in all. It must not make him timid: apples, meals and
-exploration must hold, since too much fear is the known failure (9, 12) and the first Bob's felt sickness did exactly that
-(V2-29). Known risk: hunger always creeps up, so B must learn from worsening beyond the usual creep, by a rule that is the
+exploration must hold, since too much fear is the known failure (9, 12), and the first Bob's blame for poison spread into a
+general "don't bite" that cost him about a quarter of all his food (V2-30). Known risk: hunger always creeps up, so B must learn from worsening beyond the usual creep, by a rule that is the
 same in every body.
