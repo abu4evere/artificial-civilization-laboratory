@@ -645,6 +645,18 @@ remove the puzzle of why anyone would help by signalling. Order for Bob:
 2. **Chosen calls:** Bob decides to call; honesty and helping become real questions (family, give and take).
 3. **Words and language:** in ACL, many speakers and generations (the long-term goal above).
 
+## The current line for the portable brain (the creator, 22 December 2026: "yes that order is ok")
+1. **Curiosity that wakes up.** When Bob's own predictions in a situation suddenly become much worse than they were,
+   relearning there pays again. Why: he loses to random presses in Button World because he does not test beliefs that
+   stopped working (`D:/mindlab/portable/studies/button_random/findings.md`). Reads only his own errors. Risk: being paid
+   for forgetting. Every test has a random-moves arm, and Button World with and without new jobs each life.
+2. **A bad memory in the brain, no pain sense** (the creator: "we cannot put pain into his body and brain. He gotta learn
+   that himself"). Can Bob learn danger fast, keep it after good times, in any body, without becoming timid? A second
+   value stream that learns only from his needs getting worse (`docs/research/pain_brain_or_body_2026-12-22.md`, option B).
+   First see what the look inside says; he may already mark walls as bad by himself.
+3. **Eyes + smell.** Then the robot parts list. A -> B -> A, the design's main test, is still open.
+Each is its own study: draft with prior work, council, the creator's yes, frozen, blind recompute.
+
 ## An idea engine inside Bob (the creator agreed, 22 December 2026: "yes add it to the roadmap")
 From the creator's reading of Daniel Miessler's path to superintelligence (collect ideas and problems, combine them,
 test them, keep what works, repeat): the same loop, small, inside Bob. Bob already has a tiny version (planning a few

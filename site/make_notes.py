@@ -302,6 +302,19 @@ def fig_apples_fix() -> str:
     return sk.svg()
 
 
+def fig_why_random() -> str:
+    # source: Mind Lab portable/studies/button_random/findings.md (seeds 400..415, 5 lives each)
+    sk = Sketch(720, 440, 197, "Lives survived in Button World: Bob 83 percent; when the buttons keep their jobs 95 percent; "
+                               "with one random press in ten 99 percent; only random presses 100 percent.")
+    sk.text(360, 30, "Lives he survives", size=28)
+    bars(sk, 30, 80, 660, 250, [("Bob", 82.5, LINE["rust"], WASH["rust"]),
+                                ("same jobs", 95.0, LINE["sage"], WASH["sage"]),
+                                ("1 in 10 random", 98.75, LINE["slate"], WASH["slate"]),
+                                ("only random", 100.0, LINE["bronze"], WASH["sand"])], 108.0,
+         lambda v: f"{int(v + 0.5)}%", bar_w=104, size=23)
+    return sk.svg()
+
+
 def fig_transfer_setup() -> str:
     sk = Sketch(720, 425, 83, "Three brains go into 3D Snake. One lived in 2D Snake first, one lived in Button World "
                               "first, one never lived. Only the shared core moves; the body part is new.")
@@ -605,14 +618,27 @@ numbers were checked blind.)</p>
 new test runs, he survived more often with the fix (79.9% of lives against 74.4%). So the fix is now part of every
 Bob.</p>
 <p>But that world has a problem of its own. On December 22 I checked how random button presses do there, and
-<strong>they survive every life</strong>. So Bob is still worse than random in Button World, and I do not know why yet.
-The numbers are in <a href="{mindlab}/blob/master/portable/studies/random_floor/findings.md">the record</a>.</p>
+<strong>they survive every life</strong>. Random beats Bob in Button World (<a
+href="{mindlab}/blob/master/portable/studies/random_floor/findings.md">the numbers</a>).</p>
+
+<h2>Why random beats him</h2>
+<p>In Button World the buttons get new jobs every life, and nobody tells Bob. So I tried a few small changes, 16 runs for
+each:</p>
+{fig(fig_why_random(), "Share of lives he survives in Button World. 16 runs of 5 lives each.")}
+<p><strong>When the buttons keep their jobs, he learns them.</strong> He gets better every life, and in his last two lives
+he eats clearly more than random presses do. <strong>When the jobs change, he gets stuck.</strong> Nothing makes him check
+whether what he believes is still true. One random press in ten is enough to save him, most likely because it makes him
+try things again.</p>
+<p>I won\u2019t build random presses into him. That would be me acting for him. The next step is a curiosity that wakes up
+when his own predictions stop working. (<a
+href="{mindlab}/blob/master/portable/studies/button_random/findings.md">The full test</a>. It was a quick look for the cause, not a frozen study.)</p>
 <p>I like this story anyway. My job is to close the holes in how he learns, without telling him what to do.</p>
 <aside class="callout next">
 <h2>Corrected on December 22, 2026</h2>
 <p>The first version of this post said Bob crashed because a new life starts with a full stomach. The code shows that is
 wrong: he never learned from that moment. It also said he got better for 40 lives (he got worse after about 25), and it
-did not say that the hundred crashes were one run, or that random moves beat him in Button World.</p>
+did not say that the hundred crashes were one run, or that random moves beat him in Button World. The part on why random
+beats him was added the same evening.</p>
 </aside>
 """},
         {"slug": "practice-transfer", "date": "2026-12-22",

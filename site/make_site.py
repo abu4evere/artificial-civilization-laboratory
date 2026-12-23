@@ -338,11 +338,14 @@ mine.</p>
 <section class="me-sec">
 <h2>What I'm working on now</h2>
 <ul class="now">
-<li><strong>Why random beats Bob.</strong> In one of his worlds, pressing buttons at random keeps you alive better than
-Bob does (<a href="bob.html">more here</a>). He seems to get stuck doing the same thing. I am testing why.</li>
+<li><strong>Curiosity that wakes up.</strong> In one of his worlds, pressing buttons at random keeps you alive better
+than Bob does. I found out why: when the rules change, nothing makes him test what he believes (<a
+href="notes/death-loophole.html">the story</a>). So his curiosity should wake up when his own predictions stop
+working.</li>
 <li><strong>A better curiosity.</strong> Version 1.2 did not work, and I found the main reason: what Bob knows is spread
 over his whole brain, and that version could only look at one number at a time.</li>
-<li><strong>Next.</strong> Eyes and smell together. Later, a real robot body.</li>
+<li><strong>Next.</strong> Can he learn danger by himself and remember it, without me giving him pain? Then eyes and
+smell together. Later, a real robot body.</li>
 </ul>
 <p class="updated">Updated {nice(TODAY)}</p>
 </section>
@@ -510,10 +513,11 @@ test</a>).</li>
 
 <h2>What he cannot do yet</h2>
 <ul class="cannot">
-<li><strong>Beat random button presses.</strong> In Button World, where the buttons' jobs change every life, random
-presses survive every life. Bob survives about 80% (74% before the bug fix). I found this on December 22 and do not know
-why yet (<a href="{MINDLAB}/blob/master/portable/studies/random_floor/findings.md">the record</a>). His curiosity does help him explore there: he tries all
-five buttons in 96% of lives, against 85% without it. But random presses try them all too.</li>
+<li><strong>Adapt when the rules change.</strong> In Button World the buttons get new jobs every life. Random presses
+survive every life there; Bob survives about 80%. When the buttons keep their jobs, he learns them, gets better every
+life and ends up eating more than random. When the jobs change, he gets stuck: nothing makes him check whether what he
+believes is still true (<a href="{MINDLAB}/blob/master/portable/studies/button_random/findings.md">the test</a>). His curiosity helps him try all five buttons (96% of
+lives, 85% without it), but it does not wake up when old knowledge stops working.</li>
 <li><strong>Find food by smell.</strong> Without eyes, he ate 0.90 apples per life with a real smell and 0.83 with a fake
 one: too close to call. All his no-eyes versions beat random moves (<a href="notes/without-eyes.html">the test</a>).</li>
 <li><strong>Carry real skill from one world to another.</strong> Practice in flat Snake did not measurably help in 3D
@@ -544,7 +548,8 @@ than 250 pre-registered studies.</p>
 
 <aside class="callout next">
 <h2>Next</h2>
-<p>Finding out why random button presses beat him. Then eyes and smell together. Then, one day, a real robot body.</p>
+<p>A curiosity that wakes up when old knowledge stops working. Then: can he learn danger by himself, and remember it,
+without me giving him pain? Then eyes and smell together. Then, one day, a real robot body.</p>
 </aside>
 
 <p class="links"><a href="notes/">Notes from the lab</a> · <a href="{MINDLAB}">Mind Lab code and every study record</a>
