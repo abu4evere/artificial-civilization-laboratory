@@ -41,6 +41,15 @@ comes. The hurting itself is in the brain. The first two layers are inborn in an
    text. Primary rewards are "hard-wired by the evolutionary process"; predictors of them become learned (secondary)
    rewards; and all reward signals are made inside the animal, not by the world.
 
+**Added later the same evening** (the creator: "two people can have the exact same injury ... and feel completely different
+levels of pain"):
+- Coghill, McHaffie & Yen 2003, *PNAS*, 10.1073/pnas.1430684100. Read: abstract (PubMed). People who say the same heat
+  hurts them more also show stronger activity in pain-related brain areas: the difference is real, not exaggeration.
+- Koyama et al. 2005, *PNAS*, 10.1073/pnas.0408576102. Read: abstract (PubMed). Expecting less pain clearly lowered both
+  the felt pain and the brain activity. So what the brain has learned to expect changes how bad the same signal is.
+- For Bob: the same crash can come to mean different things to two Bobs with different pasts, through the learned value
+  only. The starting badness (hunger squared) is the same in every Bob.
+
 ## In machines
 9. **A separate memory for bad.** Mahajan, Tong, Lee & Seymour 2025, *eLife*, 10.7554/eLife.101371. Read: abstract; the
    first half of the full text through a page summary. Beside ordinary learning, a second stream learns only from
