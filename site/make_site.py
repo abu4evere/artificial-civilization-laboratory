@@ -326,8 +326,8 @@ nothing but simple laws of nature, with no answers written in?</p>
 centuries, but about nine in ten of their useful inventions died with the person who made them. The world was fine.
 The minds were too simple.</p>
 <p>Now I'm building <a href="bob.html">Bob</a>, a small brain that learns only from his own life. There is no language
-model inside him, and nobody tells him what anything means. He has lived as a button presser, a snake, and a snake in
-3D, and right now he is learning to live with no eyes at all.</p>
+model inside him, and nobody tells him what anything means. He has lived as a button presser, a snake, a snake in
+3D, and a <a href="notes/without-eyes.html">snake with no eyes</a>.</p>
 <p>I write down what happens, including what fails, in my <a href="notes/">notes from the lab</a>. My main studies
 are planned and frozen before there is any data, attacked by a panel of AI reviewers, and checked twice. Most answers are
 \u201cno\u201d, and they stay in the record.</p>
@@ -338,10 +338,10 @@ mine.</p>
 <section class="me-sec">
 <h2>What I'm working on now</h2>
 <ul class="now">
-<li><strong>Bob without eyes.</strong> A snake with only smell, heat and a feeling of how his own body is bent, like a
-worm. Running on my computer right now.</li>
-<li><strong>A better curiosity.</strong> Version 1.2 tried to let Bob tell \u201clamp on\u201d from \u201clamp
-off\u201d by himself. Tested on December 22: it did not work yet, so I am looking at why.</li>
+<li><strong>Why random beats Bob.</strong> In one of his worlds, pressing buttons at random keeps you alive better than
+Bob does (<a href="bob.html">more here</a>). He seems to get stuck doing the same thing. I am testing why.</li>
+<li><strong>A better curiosity.</strong> Version 1.2 did not work, and I found the main reason: what Bob knows is spread
+over his whole brain, and that version could only look at one number at a time.</li>
 <li><strong>Next.</strong> Eyes and smell together. Later, a real robot body.</li>
 </ul>
 <p class="updated">Updated {nice(TODAY)}</p>
@@ -388,7 +388,7 @@ but most of their inventions died with them. The world is frozen while the minds
 <p class="tag">The mind &middot; Mind Lab, since November 2026</p>
 <h3><a href="bob.html">Bob's brain</a></h3>
 <p>A small neural network that learns only from his own life, with no language model inside. One shared core moves
-from body to body: a button presser, a snake, a snake in 3D, and now a snake with no eyes.</p>
+from body to body: a button presser, a snake, a snake in 3D, and a snake with no eyes.</p>
 <p class="more"><a href="bob.html">Project page &rarr;</a><a href="notes/">Notes &rarr;</a><a href="{MINDLAB}">Code and records &rarr;</a></p>
 </div>
 </article>
@@ -514,6 +514,8 @@ test</a>).</li>
 presses survive every life. Bob survives about 80% (74% before the bug fix). I found this on December 22 and do not know
 why yet (<a href="{MINDLAB}/blob/master/portable/studies/random_floor/findings.md">the record</a>). His curiosity does help him explore there: he tries all
 five buttons in 96% of lives, against 85% without it. But random presses try them all too.</li>
+<li><strong>Find food by smell.</strong> Without eyes, he ate 0.90 apples per life with a real smell and 0.83 with a fake
+one: too close to call. All his no-eyes versions beat random moves (<a href="notes/without-eyes.html">the test</a>).</li>
 <li><strong>Carry real skill from one world to another.</strong> Practice in flat Snake did not measurably help in 3D
 Snake. What carried over was a general warm start, not Snake skill.</li>
 <li><strong>Tell situations apart by himself.</strong> His curiosity still lumps "lamp on" and "lamp off" together. A
@@ -542,8 +544,7 @@ than 250 pre-registered studies.</p>
 
 <aside class="callout next">
 <h2>Next</h2>
-<p>Bob without eyes: a snake with only smell, heat and a feeling of how his own body is bent, like a worm (running
-now). Then eyes and smell together. Then, one day, a real robot body.</p>
+<p>Finding out why random button presses beat him. Then eyes and smell together. Then, one day, a real robot body.</p>
 </aside>
 
 <p class="links"><a href="notes/">Notes from the lab</a> · <a href="{MINDLAB}">Mind Lab code and every study record</a>

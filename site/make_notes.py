@@ -451,6 +451,38 @@ def fig_ladder() -> str:
     return sk.svg()
 
 
+def fig_smell_test() -> str:
+    sk = Sketch(720, 400, 191, "Two boards. On the left the smell comes from the real apples. On the right it comes from "
+                               "ghost apples: a smell with no food, while the real apples have no smell.")
+    for bx, title, ghost in ((20, "real smell", False), (390, "ghost smell", True)):
+        col = LINE["rust"] if ghost else LINE["sage"]
+        sk.text(bx + 155, 28, title, size=30, color=col)
+        sk.box(bx, 55, 310, 250, fill=WASH["sage"], color=LINE["sage"])
+        sk.apple(bx + 245, 115, r=13)
+        sx, sy = (bx + 235, 250) if ghost else (bx + 245, 115)
+        for r in (30, 48, 66):
+            sk.ellipse(sx, sy, r, r * 0.8, color=col, width=1.5, passes=1)
+        if ghost:
+            sk.ellipse(sx, sy, 13, 12, color=LINE["gray"], width=2.0, passes=1)
+            sk.text(sx, sy, "?", size=20, color=LINE["gray"])
+        _worm(sk, bx + 80, 200)
+    sk.text(175, 345, "the smell leads to food", size=25)
+    sk.text(545, 345, "the smell leads to nothing", size=25)
+    return sk.svg()
+
+
+def fig_smell_bars() -> str:
+    # source: Mind Lab (branch smell-snake) portable/studies/smell_snake/findings.md (32 seeds 700..731, lives 41-120)
+    sk = Sketch(720, 430, 193, "Apples per life: random moves 0.33, no smell 0.82, ghost smell 0.83, real smell 0.90.")
+    sk.text(360, 30, "Apples per life, with no eyes", size=28)
+    bars(sk, 40, 80, 640, 260, [("random moves", 0.33, LINE["bronze"], WASH["sand"]),
+                                ("no smell", 0.82, LINE["gray"], WASH["paper"]),
+                                ("ghost smell", 0.83, LINE["rust"], WASH["rust"]),
+                                ("real smell", 0.90, LINE["sage"], WASH["sage"])], 1.0, lambda v: f"{v:.2f}",
+         bar_w=100, size=23)
+    return sk.svg()
+
+
 def fig_two_ways() -> str:
     sk = Sketch(720, 350, 167, "Two ways to learn. Chatbots learn from what people wrote. Bob learns only from his own "
                                "life.")
@@ -526,8 +558,8 @@ steps, and their records say so. Most answers are \u201cno\u201d. They stay in t
 <h2>Where it\u2019s going</h2>
 {fig(fig_path())}
 <p>Bob now has what I call a portable brain: one shared core (6,777 numbers) that can move from body to body, with a
-small extra part for each new body. So far he has lived as a button presser, as a snake, and as a snake in 3D. Right
-now he is learning to be a snake with no eyes. The goal is a brain that keeps learning in any world, with any body.
+small extra part for each new body. So far he has lived as a button presser, as a snake, and as a snake in 3D. I
+also tried him as a <a href="without-eyes.html">snake with no eyes</a>. The goal is a brain that keeps learning in any world, with any body.
 Then he goes back to ACL, and one day, I hope, into a real robot.</p>
 <p>This is where I write down what happens, in plain words. The full records are on <a href="{github}">GitHub</a>.</p>
 """},
@@ -676,8 +708,8 @@ every animal and every baby learns, and it is the part I want to understand.</p>
 with nobody writing the answers in.</p>
 <ul class="honest">
 <li><strong>Worm.</strong> Follow a smell, keep away from heat, feel your own body, learn from your own mistakes. This
-is where Bob is. Right now he is playing Snake with no eyes at all, only smell, heat and a feeling of how his own body
-is bent. That is a worm test.</li>
+is the step Bob is on, and he has not finished it. I let him play Snake with no eyes, only smell, heat and a feeling of
+how his own body is bent. <a href="without-eyes.html">The answer was too close to call</a>.</li>
 <li><strong>Insect.</strong> Put several senses together. Find the way. Remember places. Keep going for a long time
 with no help.</li>
 <li><strong>Mouse.</strong> Plan around things in the way. Explore because you are curious. Learn by watching others.
@@ -689,6 +721,48 @@ Bob exists.</li>
 </ul>
 <p>Worms solved staying alive long before brains got big, so the worm step is not nothing. And every step up has to be
 earned in a test, with the plan written down first. I will tell you here when he climbs one.</p>
+"""},
+        {"slug": "without-eyes", "date": "2026-12-22",
+         "title": "Bob without eyes: can he find food by smell?",
+         "summary": "I took away Bob\u2019s eyes and gave him a nose, like a worm. Did he learn to follow the smell? "
+                    "Honest answer: I can\u2019t say yet.",
+         # source: Mind Lab (branch smell-snake) portable/studies/smell_snake/findings.md, recompute_smell_blind.md
+         "body": f"""
+<p>Some tiny worms have no eyes at all, and they still find food. They follow smells and move away from heat. So I
+wondered: could Bob live like that?</p>
+<p>I put him back in Snake and took away his eyes. He got three other senses:</p>
+<ul>
+<li><strong>Smell.</strong> One number: how strong the apples smell where his head is. It does not say where they are.</li>
+<li><strong>Heat.</strong> One number that grows when he gets close to a wall.</li>
+<li><strong>His own body.</strong> How each part of him is bent.</li>
+</ul>
+<p>Nobody told him what any of these numbers mean.</p>
+
+<h2>The trick: ghost apples</h2>
+{fig(fig_smell_test())}
+<p>If Bob eats apples with a nose, that does not prove he uses it. He could just bump into food. So some Bobs smelled
+<strong>ghost apples</strong>: a smell with no food behind it. If smell helps, Bobs with the real smell should eat more
+than Bobs who smell ghosts. Other Bobs had no smell at all.</p>
+
+<h2>What happened</h2>
+{fig(fig_smell_bars(), "32 runs for each kind of Bob, 120 lives each. The bars show lives 41 to 120.")}
+<p>Bobs with the real smell ate a bit more: 0.90 apples per life, against 0.83 with ghosts. But the runs differ so much
+from each other that this gap could be luck. My rule, written down before the test, says that is not a yes. It is not a
+no either. It is <strong>too close to call</strong>.</p>
+<p>The feeling of his own body was too close to call as well. Bobs who had it ran into themselves a little less, but not
+clearly.</p>
+
+<h2>What he did learn</h2>
+<p>Even without eyes, all the Bobs ate two and a half times what random moves get, or more, and lived about five times
+as long. That includes the Bobs with no smell. So he learned something about staying alive in the dark. I just can\u2019t
+say it was his nose.</p>
+<p>With eyes, the same brain got almost 8 apples per life in an earlier test. So losing his eyes cost him a lot.</p>
+
+<h2>Why it is hard</h2>
+<p>One smell number tells you how close food is, not where it is. To use it, you have to remember how it smelled a moment
+ago, notice whether it got stronger, and connect that to the turn you just made. Maybe Bob needs more practice. Maybe
+this brain can\u2019t do it yet. This test can\u2019t tell those two apart.</p>
+<p>Next I want to give him his eyes back and keep the nose, to see if he can use two senses together.</p>
 """},
     ]
 
