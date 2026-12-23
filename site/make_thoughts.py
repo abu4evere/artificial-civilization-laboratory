@@ -304,6 +304,6 @@ def build_thoughts(base, author, page, header, footer, nice, here):
               "url": base + path, "datePublished": d, "image": base + "img/share.png",
               "author": {"@type": "Person", "name": author, "url": base}}
         page(path, f"{plain(q)} | {author}" if len(q) < 60 else f"{plain(q)[:57].rsplit(' ', 1)[0]}\u2026 | {author}", plain(desc),
-             body, ld, base, header, footer, active="", body_class="reading notes thought")
+             body, ld, base, header, footer, active="thoughts", body_class="reading notes thought")
         paths.append(path)
     return paths

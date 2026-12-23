@@ -57,7 +57,7 @@ from make_notes import page as notes_page  # noqa: E402
 from make_notes import (LINE, WASH, Sketch, _person, build as build_notes, fig_loop, nice,  # noqa: E402
                         posts as note_posts)
 
-NAV = [("Home", "", "home"), ("Notes", "notes/", "notes"), ("Projects", "projects.html", "projects"),
+NAV = [("Home", "", "home"), ("Notes", "notes/", "notes"), ("Thoughts", "thoughts.html", "thoughts"), ("Projects", "projects.html", "projects"),
        ("About", "about.html", "about")]
 GITHUB_ME = "https://github.com/abu4evere"
 
@@ -302,7 +302,7 @@ the people who lived in it.</p>
 shell("acl.html", TITLE, DESCRIPTION, ACL_BODY, LD, "home acl")
 
 THOUGHTS_DESC = f"Sentences by {AUTHOR} about worlds, minds, Bob and life. Thoughts, not findings."
-shell("thoughts.html", f"Thoughts | {AUTHOR}", THOUGHTS_DESC, f"""{site_header("", "")}
+shell("thoughts.html", f"Thoughts | {AUTHOR}", THOUGHTS_DESC, f"""{site_header("", "thoughts")}
 <main class="thoughts"><div class="wrap">
 <header class="page-head"><h1>Thoughts</h1>
 <p class="sec-lede">Sentences from my own notebook. Open one to read the story behind it. They are thoughts, not findings, and
