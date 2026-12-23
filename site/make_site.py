@@ -6,7 +6,8 @@ The creator's personal site in the manner of danielmiessler.com (22 Dec 2026: "t
 portfolio website"): a home page that says hello in the creator's own voice with link buttons down the side, a
 projects page, ACL's own project page (the research-style page of earlier that day), Bob's brain, the notes and
 About. A menu bar and a footer on every page. Every number names its record, and says when a plan was not frozen. Old pages
-are kept as tiny redirects so links already shared do not break. It holds no book text.
+are kept as tiny redirects so links already shared do not break. It holds no book text; THOUGHTS are single sentences of the
+creator's own, picked for the site at his request (22 Dec 2026).
 """
 import json
 import sys
@@ -112,7 +113,7 @@ def shell(path, title, desc, body, ld, body_class, og_type="website", extra_head
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Patrick+Hand&family=Alegreya+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=46">
+<link rel="stylesheet" href="style.css?v=47">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body class="{body_class}">
@@ -297,6 +298,79 @@ the people who lived in it.</p>
 """
 shell("acl.html", TITLE, DESCRIPTION, ACL_BODY, LD, "home acl")
 
+# The creator's own sentences (spelling and small grammar tidied, nothing added), the day he said them, and the short story
+# behind each (asked for 22 Dec 2026; written from his own notes of that day, checked by him before publishing).
+THOUGHTS = [
+    ("Worlds and laws", [
+        ("I write the laws of a world, but I refuse to write its history.", "2026-11-30",
+         "I wrote this in an email, to explain my project to a scientist. I program bodies, senses and physics, but never what "
+         "people should invent. If I pushed them toward inventions, then finding inventions would prove nothing."),
+        ("If you've lived your entire life inside a simulation, how would you even know there's another reality outside it?",
+         "2026-11-07",
+         "I was thinking about The Matrix, and about the people in my own world. They live inside a simulation, and they cannot "
+         "know it. Maybe the only way to find out is to find a bug."),
+        ("We count gravity as a physical law. But what if it is a bug of the simulation, and we do not know?", "2026-11-07",
+         "The same evening. If my world has a bug, its people still build their life on it. For them it feels normal, so for "
+         "them it is a law. We cannot prove that our own world has no mistakes either."),
+    ]),
+    ("Minds", [
+        ("It's not the amount of neurons. It's their connections that matter more.", "2026-11-14",
+         "That day I was testing brains of different sizes. An elephant's brain is much bigger than ours and has more neurons, "
+         "and still humans are considered the most intelligent. So size cannot be the whole answer."),
+        ("A learning brain does not need to be correct all the time. It has to learn over time.", "2026-12-01",
+         "This is how I explained what I want from Bob. He can be wrong today. What matters is that he keeps learning from his "
+         "own life."),
+        ("When I was three or four years old, I just woke up, and that's it. I cannot remember my past before that. Maybe that "
+         "day I really felt consciousness.", "2026-11-29",
+         "I was asking myself if a newborn baby is conscious. I remember my life from the time when I started to talk. So maybe "
+         "language is what wakes us up."),
+    ]),
+    ("Bob", [
+        ("If Bob eventually develops his own goals and refuses to obey me, I would consider that a success, for sure.",
+         "2026-11-24",
+         "I said this after watching Ex Machina, a movie about a robot who is kept in a cage and tested. I am trying to build a "
+         "mind that thinks for itself. A mind like that must be able to say no, even to me."),
+        ("Even animals have their rights, so Bob should have them too.", "2026-11-03",
+         "I was talking about letting Bob out of his world and into the internet one day. Then comes the question: is he "
+         "something, or someone?"),
+        ("Pain is a strong teacher, and a quick one. But there are people who do not feel pain, and they still live a normal "
+         "life.", "2026-12-22",
+         'I was asking myself if Bob needs pain. For now I decided not to give it to him. He has to learn by himself what is '
+         'bad and what is good (<a href="notes/walls-are-bad.html">what he learned about walls</a>).'),
+    ]),
+    ("Life", [
+        ("Humans created money, and now they chase their own creation.", "2026-11-12",
+         "Early people needed meat to survive. Today our meat is money, and we made it ourselves. We all think about a perfect "
+         "life, but a perfect life does not exist."),
+        ("For growth there should be suffering too, at least for some period.", "2026-11-16",
+         "My agents could feel hunger, tiredness and curiosity, but no pain, and they did not know that one day they will die. I "
+         "felt we were forgetting these two things. I still do not know if a mind can grow without them."),
+        ("We just have to start. Most people overthink their ideas: what happens if it does not work out? But what if it works "
+         "out?", "2026-10-31",
+         "When I started this project, I started with questions. I did not know how to build it, and I did not even know what to "
+         "start with. The main thing is to start today, not tomorrow."),
+    ]),
+]
+HOME_THOUGHTS = (THOUGHTS[0][1][0], THOUGHTS[2][1][0], THOUGHTS[3][1][0])
+
+
+def sayings(items):
+    return '<ul class="sayings">\n' + "".join(
+        f'<li><blockquote>{q}</blockquote><p class="why">{why}</p><time datetime="{d}">{nice(d)}</time></li>\n'
+        for q, d, why in items) + "</ul>"
+
+
+THOUGHTS_DESC = f"Sentences by {AUTHOR} about worlds, minds, Bob and life. Thoughts, not findings."
+shell("thoughts.html", f"Thoughts | {AUTHOR}", THOUGHTS_DESC, f"""{site_header("", "")}
+<main class="thoughts"><div class="wrap">
+<header class="page-head"><h1>Thoughts</h1>
+<p class="sec-lede">Sentences from my own notebook, and the short story behind each one. They are thoughts, not findings, and some
+of them may be wrong.</p></header>
+{"".join(f"<section><h2>{h}</h2>{sayings(items)}</section>" for h, items in THOUGHTS)}
+</div></main>
+{site_footer("")}""", [{"@context": "https://schema.org", "@type": "WebPage", "name": "Thoughts", "url": BASE + "thoughts.html",
+                       "author": {"@type": "Person", "name": AUTHOR, "url": BASE}}], "me-page")
+
 # The personal home page (22 Dec 2026), in the creator's own voice, after danielmiessler.com
 HOME_TITLE = f"{AUTHOR} | Independent researcher, New York"
 HOME_DESC = (f"{AUTHOR} is a student and independent researcher in New York who builds the Artificial Civilization "
@@ -349,6 +423,12 @@ href="notes/walls-are-bad.html">how I looked</a>). Does he remember it after a l
 eyes and smell together. Later, a real robot body.</li>
 </ul>
 <p class="updated">Updated {nice(TODAY)}</p>
+</section>
+
+<section class="me-sec">
+<div class="sec-head"><h2>Thoughts</h2><a class="text-link" href="thoughts.html">All thoughts &rarr;</a></div>
+<p class="updated">My own sentences. Some of them may be wrong.</p>
+{sayings(HOME_THOUGHTS)}
 </section>
 
 <section class="me-sec">
@@ -457,7 +537,7 @@ def article(path, title, description, body, ld, active=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=EB+Garamond:wght@400;500&family=Alegreya+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=46">
+<link rel="stylesheet" href="style.css?v=47">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body class="reading">
@@ -625,7 +705,7 @@ NOTES = build_notes(BASE, AUTHOR, AUTHOR_ALT, GITHUB, MINDLAB, TODAY, site_heade
 
 (HERE / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in ("", "acl.html", "projects.html", "bob.html", "about.html", *NOTES))
+    + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in ("", "acl.html", "projects.html", "bob.html", "thoughts.html", "about.html", *NOTES))
     + "</urlset>\n", encoding="utf-8")
 (HERE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
 (HERE / ".nojekyll").write_text("", encoding="utf-8")
@@ -640,6 +720,7 @@ NOTES = build_notes(BASE, AUTHOR, AUTHOR_ALT, GITHUB, MINDLAB, TODAY, site_heade
     "no reward for inventing, no language models.",
     f"- [Bob's brain]({BASE}bob.html): Mind Lab, a small neural brain that learns only from its own life",
     f"- [Notes from the lab]({BASE}notes/): short posts about building Bob, in plain words",
+    f"- [Thoughts]({BASE}thoughts.html): sentences of mine about worlds, minds and life; thoughts, not findings",
     f"- [About]({BASE}about.html)",
     f"- [ACL code and every experiment record]({GITHUB}) (public; all rights reserved)",
     f"- [Mind Lab code and records]({MINDLAB})",

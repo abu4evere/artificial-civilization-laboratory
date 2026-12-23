@@ -368,6 +368,21 @@ body.me-page { background: var(--ivory); }
 .now li:last-child::before { background: var(--slate); }
 .now strong { font-weight: 500; }
 .updated { margin: 6px 0 0; font-family: var(--font-display); font-style: italic; font-size: 17px; color: var(--warm-gray); }
+.sayings { list-style: none; margin: 14px 0 0; padding: 0; }
+.sayings li { padding: 24px 0 22px; border-bottom: 1px solid var(--bronze-soft); }
+.sayings li:last-child { border-bottom: 0; }
+.sayings blockquote { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 31px; line-height: 1.28;
+  color: var(--charcoal); text-wrap: pretty; }
+.sayings .why { margin: 12px 0 0; font-size: 20px; line-height: 1.55; color: var(--brown); text-wrap: pretty; }
+.sayings .why a { color: var(--brown); text-decoration-color: var(--bronze); text-underline-offset: 4px; }
+.sayings time { display: block; margin-top: 12px; font-family: var(--font-inscription); font-size: 11px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--warm-gray); }
+.thoughts { padding: 56px 0 88px; }
+.thoughts .wrap { max-width: 820px; }
+.thoughts section { margin-top: 52px; }
+.thoughts section h2 { margin: 0; padding-bottom: 14px; border-bottom: 1px solid var(--bronze); font-family: var(--font-inscription);
+  font-weight: 600; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brown); }
+.thoughts .sayings { margin-top: 0; }
 .text-link { font-family: var(--font-inscription); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--brown); text-decoration: none; }
 .text-link:hover { color: var(--charcoal); }
@@ -395,6 +410,10 @@ body.me-page { background: var(--ivory); }
   .me-sec { margin-top: 44px; }
   .me-sec h2 { font-size: 28px; }
   .now li { font-size: 18px; }
+  .sayings blockquote { font-size: 25px; }
+  .sayings .why { font-size: 18px; }
+  .sayings li { padding: 20px 0 18px; }
+  .thoughts { padding: 32px 0 56px; }
   .me-sec .note-rows a { grid-template-columns: 1fr; }
   .projects { padding: 32px 0 56px; }
   .site-head .brand-mark { font-size: 15px; }
