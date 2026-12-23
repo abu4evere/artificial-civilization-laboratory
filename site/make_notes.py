@@ -931,8 +931,8 @@ def page(path: str, title: str, desc: str, body: str, ld, base: str, header, foo
 <meta name="theme-color" content="#f4ecdf">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=EB+Garamond:wght@400;500&family=Patrick+Hand&family=Alegreya+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-{extra_head}<link rel="stylesheet" href="../style.css?v=49">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Patrick+Hand&family=Alegreya+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+{extra_head}<link rel="stylesheet" href="../style.css?v=50">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body class="{body_class}">

@@ -52,7 +52,7 @@ LD = [{"@context": "https://schema.org", "@type": "ResearchProject", "name": "Ar
 BACKGROUND = "img/background.jpg"
 PHOTO_CREDIT = "Background image: AI-generated"
 
-from make_thoughts import BOLD_FONTS, build_thoughts, groups, home_items, sayings  # noqa: E402
+from make_thoughts import build_thoughts, groups, home_items, sayings  # noqa: E402
 from make_notes import page as notes_page  # noqa: E402
 from make_notes import (LINE, WASH, Sketch, _person, build as build_notes, fig_loop, nice,  # noqa: E402
                         posts as note_posts)
@@ -115,8 +115,8 @@ def shell(path, title, desc, body, ld, body_class, og_type="website", extra_head
 <meta name="theme-color" content="#faf6ee">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Patrick+Hand&family=Alegreya+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=49">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Patrick+Hand&family=Alegreya+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=50">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body class="{body_class}">
@@ -310,7 +310,7 @@ some of them may be wrong.</p></header>
 {"".join(f"<section><h2>{h}</h2>{sayings(items, nice)}</section>" for h, items in groups())}
 </div></main>
 {site_footer("")}""", [{"@context": "https://schema.org", "@type": "WebPage", "name": "Thoughts", "url": BASE + "thoughts.html",
-                       "author": {"@type": "Person", "name": AUTHOR, "url": BASE}}], "me-page", extra_head=BOLD_FONTS)
+                       "author": {"@type": "Person", "name": AUTHOR, "url": BASE}}], "me-page")
 
 # The personal home page (22 Dec 2026), in the creator's own voice, after danielmiessler.com
 HOME_TITLE = f"{AUTHOR} | Independent researcher, New York"
@@ -383,7 +383,7 @@ eyes and smell together. Later, a real robot body.</li>
 </main>
 {site_footer("")}"""
 shell("index.html", HOME_TITLE, HOME_DESC, HOME_BODY, HOME_LD, "me-page",
-      extra_head=BOLD_FONTS + '<meta name="google-site-verification" content="A2cUnqQfhJHbxhupCtxqF2Zxo8TpFhgormO1F3wDHWM">\n')
+      extra_head='<meta name="google-site-verification" content="A2cUnqQfhJHbxhupCtxqF2Zxo8TpFhgormO1F3wDHWM">\n')
 
 
 def cradle_sketch():
@@ -477,8 +477,8 @@ def article(path, title, description, body, ld, active=""):
 <meta name="theme-color" content="#f4ecdf">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=EB+Garamond:wght@400;500&family=Alegreya+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=49">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Alegreya+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=50">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body class="reading">

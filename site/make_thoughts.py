@@ -4,9 +4,6 @@ Each story is written in his voice from his own notes of that day; no private me
 Every thought leads to the next one, and the last leads back to the first. make_site.py calls build_thoughts()."""
 import re
 
-BOLD_FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=EB+Garamond:wght@600'
-              '&display=swap" rel="stylesheet">\n')  # only for the pages with bold thoughts
-
 # (slug, group, date, sentence, one line for search engines, story, the line that leads to the next thought)
 THOUGHTS = [
     ("laws-not-history", "Worlds and laws", "2026-11-30", "I write the laws of a world, *not its history*.",
@@ -307,6 +304,6 @@ def build_thoughts(base, author, page, header, footer, nice, here):
               "url": base + path, "datePublished": d, "image": base + "img/share.png",
               "author": {"@type": "Person", "name": author, "url": base}}
         page(path, f"{plain(q)} | {author}" if len(q) < 60 else f"{plain(q)[:57].rsplit(' ', 1)[0]}\u2026 | {author}", plain(desc),
-             body, ld, base, header, footer, active="", body_class="reading notes thought", extra_head=BOLD_FONTS)
+             body, ld, base, header, footer, active="", body_class="reading notes thought")
         paths.append(path)
     return paths
