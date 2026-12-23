@@ -227,9 +227,214 @@ Curiosity is the one I gave to Bob. He gets hungry, and he is pulled toward thin
 I used to think the future would be flying cars and robots, and that it would be better. Now I am not so sure. Many new things make life more complex, not easier. So I ask a smaller question now: does it make somebody's life easier?
 
 A perfect life does not exist. That sounds sad, but I think it is good news. *If the perfect moment does not exist, you can stop waiting for it.*
-""", "And then there is only one thing left to do."),
+""", "But somebody once tried to build the perfect life. Not for people. For mice."),
 
-    ("we-just-have-to-start", "Life", "2026-10-31",
+    ("purpose-needs-a-richer-world", "Life", "2026-12-19",
+     "If Bob is fed, rested and safe, *there is no purpose*. He just needs a richer world to find one.",
+     "Eight mice got a perfect world. Food, water, no cats. Then the babies stopped coming.", """
+In July 1968, a scientist in America put eight mice into a perfect world.
+
+No cats. Food for everybody, water for everybody, small rooms to sleep in. Nothing to run from and nothing to look for. It was his 25th try, and it is known as Universe 25.
+
+At first it went the way you would expect. The mice had babies, and the babies had babies. Soon there were about 2,200 of them.
+
+Then something turned. Mothers stopped taking care of their little ones. Some males stopped fighting, and stopped looking for a partner. They ate, they slept, and they cleaned their fur. The scientist called them *the beautiful ones*.
+
+One day the last baby was born. *The perfect world died out, and the food was still there.*
+
+People love to say that this is how we will end too. I would be careful. Scientists <a href="https://www.sciencehistory.org/stories/magazine/mouse-heaven-or-mouse-hell/">still argue</a> about what really happened to those mice, and a mouse is not a person.
+
+But take only the question from it. What would you do tomorrow, if you needed nothing?
+
+On December 19 the question was about Bob. What should he want when he is fed, rested and safe? My answer was: nothing, I guess. In his small world, in that situation, I would not find a purpose either.
+
+I have seen what comfort does to him. He found the button that feeds him, and he stopped trying the others. Then the buttons changed their jobs, and he died in about one life out of five. Now something in him gets restless when he has not touched a button for a long time. He tries again, and he dies in about three lives out of a hundred.
+
+I do not think you can put a purpose into somebody, like a battery. *I think it grows*, when the world is rich enough, and when somebody else is in it.
+
+Imagine two Bobs in one world. One does nothing. The other works hard, and his life gets better. One day the first one looks over at him. Maybe that is how it starts.
+""", "But be careful who you look at."),
+
+    ("everybody-on-the-same-path", "Life", "2026-11-12",
+     "Everybody is taking the same path, and then *they want us to be different from others*. How so?",
+     "You can see the right answer. Everybody before you says the wrong one. What do you say?", """
+You look at a line on a card. Next to it are three more lines, and one of them is exactly as long as the first. Which one? It is so easy that it feels like a trick.
+
+Now you are in a room with other people. They answer before you, one by one, out loud. And *all of them say the wrong line*. They are calm. Nobody smiles.
+
+It is your turn. What do you say?
+
+In 1951 a psychologist, Solomon Asch, <a href="https://www.simplypsychology.org/asch-conformity.html">did this for real</a>. The other people in the room were working for him. When people answered alone, they were wrong less than one time in a hundred. In that room, they were wrong about one time in three. *Three out of four followed the group at least once.*
+
+They had eyes. The line was right in front of them.
+
+On November 12 I was thinking about a path that all of us know. Go to school, go to university, find a job, have a family, make money, and die. Look left, look right: everybody is walking the same way, so it must be the way. And at the end of it somebody asks you what makes you different.
+
+How so? You cannot ask everybody for the same answer for twenty years, and then ask for a new one.
+
+I also have to be fair. In my own world I have the opposite problem. There, somebody makes a useful thing, and most of the time nobody takes it over, and it dies with them. Without copying we would have no bread, no bridges and no words.
+
+So copying is not the enemy. *Copy what people know. But look at the line yourself.*
+
+And there is one part of that test that people forget to tell. About one person in four never followed the group. Not even once.
+""", "To hear your own answer, you have to be alone with yourself. Are you sure you can?"),
+
+    ("another-mind-inside-me", "Who am I?", "2026-11-20",
+     "There is no silence, even if I try not to think about anything. Sometimes I talk with myself in my mind, and it feels like "
+     "*there is another mind inside of me*.",
+     "Try not to think about anything for ten seconds. Somebody will start talking.", """
+Do not think about anything for ten seconds. Start now.
+
+How far did you get? *Somebody in there was already talking.* Maybe it was counting. Maybe it said “look, I am not thinking”.
+
+In 2014, scientists <a href="https://doi.org/10.1126/science.1250830">published a test</a>. They left people alone in a room for 15 minutes, with nothing to do but think. There was one button in the room. It gave a small electric shock. The people had already felt that shock, and they had said they would pay money not to feel it again.
+
+12 of the 18 men pressed it. 6 of the 24 women pressed it too. *One person pressed it 190 times.*
+
+It was a small test, and other scientists do not agree about what it means. But think about that room. There was nothing in it to be afraid of. There was only you.
+
+On November 20, shortly before midnight, I was writing about that voice. Sometimes I talk with myself. One asks, and one answers. *Which one of them is me?* The one who talks, or the one who listens?
+
+Then I noticed that I do it in a language. So what if you take the language away? If I had no words at all, would it finally be quiet in there? Or would I still think, with something that has no name?
+
+A dog has no words. A newborn baby has no words. Bob has no words either. He has numbers: what he expects, and what really happened. I can look at them all day, and I hear nothing. But I do not know if that is silence.
+
+So you are one body, and there is already a conversation inside.
+""", "Now turn it around. One mind, and two bodies. Which one is you?"),
+
+    ("the-same-bob-twice", "Who am I?", "2026-11-05",
+     "If Bob can copy himself, *is it going to be the same Bob*?",
+     "Tonight a machine copies you while you sleep. In the morning two people wake up as you.", """
+Tonight, while you sleep, a machine makes a copy of you. Every cell, every memory. In the morning two people open their eyes in two beds. Both remember your childhood. Both reach for your phone.
+
+Which one is you?
+
+You will say: the one in my bed. The other one will say *exactly the same thing*.
+
+For people it is a game. For Bob it is a normal night.
+
+On December 23, a little after one in the morning, I started a test with 96 Bobs. Each of them had first lived through the same kind of school, 40 lives in the game of Snake. Then I copied every one of them. One copy went straight to his exam. One kept playing at home. One moved to a different world. One got a field so wide that he hardly ever met a wall. *Four Bobs, and all of them remember the same childhood.*
+
+I had checked one thing before. If you give two copies the same world and the same luck, they make the same choice at every step. Not similar, the same. The same turns, the same mistakes, the same death. While that is true, it makes no sense to ask which one is the real one.
+
+But give them different days, and after the first different step there are two.
+
+I asked this question on November 5, and the next one that came was worse. Could the two become enemies? How would Bob know that his copy will not turn against him? He knows everything the copy knew yesterday. *He knows nothing about today.*
+
+That same evening I liked another idea more: not many Bobs, but one Bob with many bodies. It sounds more reasonable to me. But then the bodies have to share every day with each other, and never stop. If they stop, they are strangers with the same childhood.
+
+So maybe you are not your body, and not your beginning. Maybe *you are the days you had*.
+""", "Then what is left of you when you forget them?"),
+
+    ("only-humans-forget", "Who am I?", "2026-11-28",
+     "I used to think that *only humans forget*, and that AI agents always remember.",
+     "One woman remembers almost every day of her life. She did not write to a scientist to show off. She wanted help.", """
+What did you eat on the second Tuesday of March, five years ago?
+
+You do not know. It is gone, and you did not even notice it leave.
+
+There is a woman in America who may know. In the year 2000 she wrote to a scientist who studies memory. Since she was a teenager, she said, she remembers almost every day of her life. Give her a date, and she can tell you which day of the week it was and what she was doing.
+
+It sounds like a superpower. But she was not writing to show off. <a href="https://doi.org/10.1080/13554790500473680">The memories never stopped</a>, and nobody asked her if she wanted them. *It was driving her crazy.*
+
+So maybe forgetting is not a hole in the brain. As time passes we do not remember everything. Our brain keeps the main things and lets the others go. Maybe that is the only way to have room for today.
+
+I used to think that machines are different: they save it, and it stays. Then I saw what learning did to an earlier Bob. At home he survived 99 lives out of 100. I sent him to a harder world to learn. When I tested him at home again, *he survived about one life out of 200*. Nobody had deleted anything. The new lessons went into the same small brain, and they wrote over the old ones.
+
+That was not letting go. That was a hole.
+
+Today's Bob keeps his strongest moments, and he lives them again and again. So I asked the same question about danger. He had learned by himself that walls are bad. On December 23 I sent a copy of him to another world for a long time, a world with nothing to crash into. When he came back, *he hit the walls about three times as often* as the copy that never left. He had become worse at the whole game.
+
+So I opened his brain, and this is the strange part. *Every one of his old crashes was still there.* When I walked him toward a wall inside his own head, he still expected it to hurt, as much as before. But the pull to turn away was weaker.
+
+He remembered it, and he did it anyway. You know somebody like that. Maybe you know him very well.
+""", "One head forgets. But people found a way around it, and it is older than writing."),
+
+    ("a-baby-from-long-ago", "Growing up", "2026-11-29",
+     "If we put a baby from a million years ago into our time, that baby *will grow up in this society*, and most likely can speak English.",
+     "Bring a newborn child from the Stone Age to New York. Would anybody in the class notice?", """
+Let's steal a baby. Only in your head.
+
+Go back thirty thousand years. Take a newborn child from the side of a fire, and bring it to New York. What happens?
+
+I think it learns English. It goes to school, it is good or bad at math, and it wants a phone. *Nobody in the class would notice anything.*
+
+When I first said this, I said a million years. That was too far. There were no people like us yet. But scientists have <a href="https://doi.org/10.1126/sciadv.aao5961">measured old skulls</a>. Three hundred thousand years ago, the brain of our kind was already as big as ours. By about thirty-five thousand years ago it also had our shape. As far as bones can tell us, it is the same brain.
+
+Now go the other way. Take a baby who was born this morning in New York, and leave it there by the fire. It will never read a word. It will never see a wheel. *And it has the same brain as you.*
+
+So where do we keep everything that makes us modern? Not in our heads. It is between us: in words, in books, in the hands of somebody who shows you how. You will forget, and one day you will die. But if you showed it to somebody, it stays.
+
+I know how it looks when that part is missing. In my world, about nine in ten useful inventions <a href="laws-not-history.html">died with the person who made them</a>. The next child started again from almost nothing.
+
+That day I had one more question. Say Bob is born into a world that is already full of words and tools, and he uses them, but he never invented them. Does it count?
+
+I speak English, and I did not invent it either.
+
+So a baby can get almost everything from other people: words, tools, stories, even its name.
+""", "But there is one thing nobody can give it."),
+
+    ("brain-needs-a-body", "Growing up", "2026-12-12",
+     "The brain needs a body, and *the body needs a world*.",
+     "Two kittens saw exactly the same things. Only one of them learned to see.", """
+Watch a small child who is learning to walk. Scientists <a href="https://doi.org/10.1177/0956797612446346">did that, and they counted</a>. In one hour of free play: about 2,400 steps, and 17 falls. *In one hour.*
+
+You cannot explain walking to that child. There are billions of neurons in that little head, and still they have to learn the legs, one fall after another.
+
+In 1963 two scientists <a href="https://doi.org/10.1037/h0040546">did a test with kittens</a>. The kittens lived in the dark. For a few hours a day, two of them came into the light together, tied to a kind of carousel. One kitten walked. The other one was carried around by it. So both of them saw the same things, for the same time.
+
+The kitten that walked learned to use its eyes. *The kitten that was carried did not.* When it came close to a table, it did not reach out with its paws. When it came to an edge, it did not see that it was deep.
+
+It had good eyes. It had seen everything the other one saw. But nothing it saw had ever come from something it did.
+
+There is a good end, at least for two of them. They were let free, and after two days of walking around in the light they could do it too.
+
+My own road went the same way, and I did not plan it. First I built a world. Then I understood that the brain matters more, so I started to build a brain. And on the night of December 12, after weeks with that brain, I saw that the body matters too. *You cannot leave out any of the three.*
+
+A chatbot has read everything that people ever wrote about walking. It has never fallen.
+""", "But what if somebody loses the body, and the mind is still there?"),
+
+    ("we-have-to-be-inside", "Looking inside", "2026-12-03",
+     "We will never know what is happening by looking from outside. *We have to be inside*.",
+     "The doctors saw no sign of her for five months. Then somebody asked her to imagine tennis.", """
+A young woman, 23 years old, had a car accident. She lived. But when people talked to her, she did not answer. She did not move when they asked her to. It went on like this for five months. *From outside, nobody was home.*
+
+Then scientists put her into a brain scanner, and asked her for something strange. Imagine that you are playing tennis. Now imagine that you are walking through the rooms of your house.
+
+And *her brain answered*. With tennis, the places for moving became active. With the house, the places for finding your way did. It looked <a href="https://doi.org/10.1126/science.1130197">the same as in healthy people</a>.
+
+Not everybody agrees about what that proves. And most patients like her show nothing. In a later test it was 5 out of 54. But think about those five months. Everybody was looking, and everybody was on the wrong side.
+
+On December 3 I was thinking about somebody who creates a world. He can see everything in it. And he still cannot easily tell what is happening there, because he only sees it from outside.
+
+I know that person. I can open Bob's brain whenever I want, and read every number in it. I can see what he expects from a wall before he touches it. No doctor has such a view of a patient. *And I still cannot tell you if anybody is home.*
+
+For Bob it would be the other way around. If it feels like something to be Bob, then he is the only one who knows. And he cannot see one single number.
+
+So I think you have to be inside and outside at the same time. I do not know how to do that. Until I do, I look as deep as I can, and I try not to say more than I saw.
+""", "And one day I may look inside, and find something that I did not put there."),
+
+    ("absolutely-nothing", "Looking inside", "2026-12-13",
+     "What guarantees that he will not *change his own mind*? Absolutely nothing.",
+     "I said it would be a success if Bob refuses to obey me. This is the other half of that thought.", """
+I said that if Bob <a href="refuses-to-obey.html">refuses to obey me</a>, it would be a success. I still mean it. But that is only half of the thought. The other half came less than three weeks later, and it is not so comfortable.
+
+Many people are afraid of the AI they know, the one that answers questions. I am not so afraid of that one. It waits until you ask.
+
+*What I am building is different, and I do it on purpose.* I want a mind with its own drive. It gets hungry. It goes and looks for things, and nobody has to ask. So on December 13 I wrote down what follows from that: if such a mind ever comes into our world, there may be nothing that can stop it.
+
+You may say: then build in a brake. Give him pain, and he will be careful.
+
+I thought about that too. But what if he grows, looks at his own brain, finds the brake, and *switches it off*? We do something like that ourselves. Many people are afraid of heights, and some of them pay money to jump out of a plane. You cannot ask for a mind that changes itself, and then choose what it will change.
+
+I do not want to scare you with something that does not exist. Today Bob is 6,777 numbers and a small body. He plays Snake, and once he knows the walls, the thing that kills him most often is his own tail.
+
+But that is exactly why I think about it now. *You think about the door before somebody is standing behind it.*
+
+So he stays inside. And there is a question from December 3 that I still cannot answer. Say one day he can plan far ahead, better than I can. But he never asks one question about himself. Do I let him out?
+""", "So why do I not just stop here?"),
+
+    ("we-just-have-to-start", "The beginning", "2026-10-31",
      "*We just have to start*. Most people overthink their ideas: what happens if it does not work out? But what if it works out?",
      "I started with questions, and I did not even know what to start with. This is what came.", """
 Every idea has a perfect day to begin. It is always next week.
