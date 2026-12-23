@@ -4,12 +4,12 @@
    ========================================================================== */
 
 :root {
-  --parchment: #f4ecdf;
-  --ivory: #faf6ee;
-  --bronze: #8f6b3e;
+  --parchment: #eae0cd;
+  --ivory: #f2eadb;
+  --bronze: #7a5a32;
   --bronze-soft: rgba(143, 107, 62, 0.35);
   --brown: #5b4636;
-  --warm-gray: #7c6f63;
+  --warm-gray: #6a6057;
   --charcoal: #2c2622;
 
   --font-inscription: "Cinzel", "Trajan Pro", Georgia, serif;
@@ -59,7 +59,7 @@ body {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1px solid rgba(250, 246, 238, 0.5);
+  border: 1px solid rgba(242, 234, 219, 0.5);
   background: transparent;
   color: var(--ivory);
   font-size: 22px;
@@ -73,7 +73,7 @@ body {
 body.reading { background: var(--parchment); }
 .sheet {
   max-width: 760px; margin: 40px auto 64px; padding: clamp(24px, 5vw, 56px);
-  background: rgba(248, 243, 234, 0.9); border: 1px solid var(--bronze-soft);
+  background: rgba(245, 238, 225, 0.9); border: 1px solid var(--bronze-soft);
   box-shadow: 0 18px 50px rgba(60, 40, 20, 0.08);
 }
 .sheet h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(32px, 5vw, 46px); line-height: 1.15;
@@ -169,7 +169,7 @@ body.reading { background: var(--parchment); }
    Site chrome (22 Dec 2026, the creator: "more like a research website"): the menu bar and footer on every page
    -------------------------------------------------------------------------- */
 .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
-.site-head { position: sticky; top: 0; z-index: 10; background: rgba(250, 246, 238, 0.95);
+.site-head { position: sticky; top: 0; z-index: 10; background: rgba(242, 234, 219, 0.95);
   border-bottom: 1px solid var(--bronze-soft); backdrop-filter: blur(6px); }
 .site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 64px; }
 .brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; color: var(--charcoal); }
@@ -201,7 +201,7 @@ body.reading { background: var(--parchment); }
   text-transform: uppercase; text-decoration: none; color: var(--brown); background: var(--ivory);
   border: 1px solid var(--bronze-soft); border-radius: 2px; cursor: pointer;
   transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease); }
-.btn:hover { border-color: var(--bronze); color: var(--charcoal); background: #fffdf8; }
+.btn:hover { border-color: var(--bronze); color: var(--charcoal); background: #faf5ea; }
 .btn.primary { background: var(--brown); border-color: var(--brown); color: var(--ivory); }
 .btn.primary:hover { background: var(--charcoal); border-color: var(--charcoal); color: var(--ivory); }
 
@@ -215,8 +215,8 @@ body.home { background: var(--ivory); }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--photo) 60% 72% / cover no-repeat;
   transform: scaleX(-1); }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg, rgba(250, 246, 238, 0.97) 0%, rgba(250, 246, 238, 0.9) 40%,
-    rgba(250, 246, 238, 0.25) 64%, rgba(250, 246, 238, 0) 100%); }
+  background: linear-gradient(90deg, rgba(242, 234, 219, 0.97) 0%, rgba(242, 234, 219, 0.9) 40%,
+    rgba(242, 234, 219, 0.25) 64%, rgba(242, 234, 219, 0) 100%); }
 .hero-in { padding: 64px 0 88px; }
 .hero-copy { max-width: 640px; }
 .hero .lead { max-width: 590px; }
@@ -228,7 +228,7 @@ body.home { background: var(--ivory); }
 .hero .motto { margin: 16px 0 0; font-family: var(--font-display); font-style: italic; font-size: 24px; color: var(--charcoal); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .hero-credit { position: absolute; right: 14px; bottom: 10px; margin: 0; padding: 2px 8px; font-size: 12px;
-  color: #4a413a; background: rgba(250, 246, 238, 0.65); }
+  color: #4a413a; background: rgba(242, 234, 219, 0.65); }
 .stats { background: var(--parchment); border-top: 1px solid var(--bronze-soft); border-bottom: 1px solid var(--bronze-soft); }
 .stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
 .stat { padding: 26px 16px; text-align: center; }
@@ -244,7 +244,7 @@ body.home { background: var(--ivory); }
 .cards { display: grid; gap: 24px; margin-top: 36px; }
 .cards.two { grid-template-columns: 1fr 1fr; }
 .cards.four { grid-template-columns: repeat(4, 1fr); gap: 20px; }
-.card { display: flex; flex-direction: column; overflow: hidden; background: #fffdf8; border: 1px solid var(--bronze-soft);
+.card { display: flex; flex-direction: column; overflow: hidden; background: #faf5ea; border: 1px solid var(--bronze-soft);
   border-radius: 3px; }
 .card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
   border-bottom: 1px solid var(--bronze-soft); }
@@ -262,7 +262,7 @@ body.home { background: var(--ivory); }
 .aside-line { margin: 26px 0 0; font-size: 17px; color: var(--brown); }
 .aside-line a, .about-row a { color: var(--brown); text-underline-offset: 3px; text-decoration-color: var(--bronze-soft); }
 .finding { display: flex; flex-direction: column; padding: 20px 20px 22px; color: var(--charcoal); text-decoration: none;
-  background: #fffdf8; border: 1px solid var(--bronze-soft); border-top: 4px solid var(--sage); border-radius: 3px;
+  background: #faf5ea; border: 1px solid var(--bronze-soft); border-top: 4px solid var(--sage); border-radius: 3px;
   transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease); }
 .finding.slate { border-top-color: var(--slate); }
 .finding.warn { border-top-color: var(--rust); }
@@ -312,8 +312,8 @@ body.home { background: var(--ivory); }
   .site-nav a { font-size: 11px; letter-spacing: 0.1em; }
   .hero { min-height: 0; }
   .hero::before { background-position: 70% 85%; }
-  .hero::after { background: linear-gradient(180deg, rgba(250, 246, 238, 0.96) 0%, rgba(250, 246, 238, 0.9) 62%,
-    rgba(250, 246, 238, 0.3) 100%); }
+  .hero::after { background: linear-gradient(180deg, rgba(242, 234, 219, 0.96) 0%, rgba(242, 234, 219, 0.9) 62%,
+    rgba(242, 234, 219, 0.3) 100%); }
   .hero-in { padding: 36px 0 120px; }
   .hero .lead { font-size: 18px; }
   .hero .motto { font-size: 21px; }
@@ -353,9 +353,9 @@ body.me-page { background: var(--ivory); }
 .side a { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 54px; padding: 10px 16px;
   font-family: var(--font-inscription); font-size: 13px; font-weight: 600; letter-spacing: 0.14em;
   text-transform: uppercase; color: var(--charcoal); text-decoration: underline; text-underline-offset: 5px;
-  text-decoration-color: var(--bronze-soft); background: #fffdf8; border: 1px solid var(--bronze-soft); border-radius: 4px;
+  text-decoration-color: var(--bronze-soft); background: #faf5ea; border: 1px solid var(--bronze-soft); border-radius: 4px;
   transition: border-color 0.2s var(--ease), background 0.2s var(--ease), text-decoration-color 0.2s var(--ease); }
-.side a:hover { background: #fff; border-color: var(--bronze); text-decoration-color: var(--bronze); }
+.side a:hover { background: #fdf9f1; border-color: var(--bronze); text-decoration-color: var(--bronze); }
 .side a:focus-visible, .text-link:focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; }
 .side svg { width: 17px; height: 17px; flex: none; color: var(--brown); }
 .me-sec { margin-top: 64px; padding-top: 34px; border-top: 1px solid var(--bronze-soft); }
@@ -387,7 +387,7 @@ body.me-page { background: var(--ivory); }
 .thought .sheet p strong { font-weight: 600; color: #17120f; }
 .leads { margin-top: 44px; padding-top: 26px; border-top: 1px solid var(--bronze); }
 .leads p { margin: 0 0 18px; font-family: var(--font-display); font-style: italic; font-size: 24px; line-height: 1.35; }
-.leads a { display: block; padding: 22px 24px; background: #fffdf8; border: 1px solid var(--bronze-soft); border-radius: 4px;
+.leads a { display: block; padding: 22px 24px; background: #faf5ea; border: 1px solid var(--bronze-soft); border-radius: 4px;
   text-decoration: none; transition: border-color 0.2s var(--ease); }
 .leads a:hover { border-color: var(--bronze); }
 .leads .label { display: block; margin-bottom: 8px; font-family: var(--font-inscription); font-size: 11px; letter-spacing: 0.16em;
