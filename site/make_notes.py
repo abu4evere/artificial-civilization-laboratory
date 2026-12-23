@@ -911,7 +911,8 @@ def nice(d: str) -> str:
     return f"{NICE_MONTHS[int(m) - 1]} {int(dd)}, {y}"
 
 
-def page(path: str, title: str, desc: str, body: str, ld, base: str, header, footer) -> None:
+def page(path: str, title: str, desc: str, body: str, ld, base: str, header, footer, active: str = "notes",
+         body_class: str = "reading notes", extra_head: str = "") -> None:
     (HERE / path).write_text(f"""<!doctype html>
 <html lang="en">
 <head>
@@ -931,11 +932,11 @@ def page(path: str, title: str, desc: str, body: str, ld, base: str, header, foo
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=EB+Garamond:wght@400;500&family=Patrick+Hand&family=Alegreya+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=48">
+{extra_head}<link rel="stylesheet" href="../style.css?v=49">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
-<body class="reading notes">
-{header("../", "notes")}
+<body class="{body_class}">
+{header("../", active)}
 <article class="sheet">
 {body}
 </article>
