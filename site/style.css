@@ -453,3 +453,44 @@ body.me-page { background: var(--ivory); }
   .card p:not(.tag):not(.more), .aside-line, .note-rows .s, .notes-list .s { font-size: 19px; }
   .finding p:not(.tag):not(.big), .fig figcaption, .small-note { font-size: 18.5px; }
 }
+
+/* --------------------------------------------------------------------------
+   One size smaller (22 Dec 2026, the creator: "make other things more little like -1 size"): everything that is not a
+   sentence. Small text 1px down, big headings about 5%. Labels already at 11px stay: below that they are hard to read.
+   -------------------------------------------------------------------------- */
+.site-head .brand-mark { font-size: 16px; }
+.site-nav a, .text-link, .more a, .finding .go, .btn { font-size: 13px; }
+.side a { font-size: 15px; min-height: 50px; }
+.side svg { width: 16px; height: 16px; }
+.hero h1 { font-size: clamp(36px, 4.95vw, 59px); }
+.page-head h1 { font-size: clamp(36px, 4.75vw, 53px); }
+.sheet h1 { font-size: clamp(30px, 4.75vw, 43.5px); }
+.band h2 { font-size: clamp(28.5px, 3.4vw, 40px); }
+.me-sec h2 { font-size: 32px; }
+.sheet h2 { font-size: 14px; }
+.card h3, .notes-list .t { font-size: 26px; }
+.note-rows .t { font-size: 25px; }
+.finding h3, .book .sub { font-size: 21px; }
+.finding .big { font-size: 40px; }
+.stat b { font-size: 42px; }
+.stat span { font-size: 14px; }
+.hero .motto { font-size: 23px; }
+.kicker, .eyebrow, .hero-credit, .site-foot h4 { font-size: 11px; }
+.notes .sheet p.kicker, .notes .sheet p.signoff, .postnav a { font-size: 18px; }
+.book p.eyebrow { font-size: 17px; }
+.card p.tag { font-size: 16px; }
+.finding p.tag, .links, .site-foot .brand-mark { font-size: 15px; }
+.aka, .site-foot .f-motto { font-size: 17px; }
+.updated { font-size: 16px; }
+.steps li::before { font-size: 19px; }
+.site-foot { font-size: 14px; }
+.site-foot .f-small { font-size: 12px; }
+@media (max-width: 760px) {
+  .site-head .brand-mark { font-size: 14px; }
+  .site-nav a { font-size: 12px; }
+  .side a { font-size: 13px; min-height: 48px; }
+  .me-sec h2 { font-size: 27px; }
+  .notes-list .t { font-size: 23px; }
+  .stat b { font-size: 34px; }
+  .hero .motto { font-size: 20px; }
+}
