@@ -54,6 +54,7 @@ LD = [{"@context": "https://schema.org", "@type": "ResearchProject", "name": "Ar
 BACKGROUND = "img/background.jpg"
 PHOTO_CREDIT = "Background image: AI-generated"
 
+from make_game import build_game  # noqa: E402
 from make_thoughts import build_thoughts, groups, home_items, sayings  # noqa: E402
 from make_notes import page as notes_page  # noqa: E402
 from make_notes import (LINE, WASH, Sketch, _person, build as build_notes, fig_loop, nice,  # noqa: E402
@@ -345,7 +346,8 @@ centuries, but about nine in ten of their useful inventions died with the person
 The minds were too simple.</p>
 <p>Now I'm building <a href="bob.html">Bob</a>, a small brain that learns only from his own life. There is no language
 model inside him, and nobody tells him what anything means. He has lived as a button presser, a snake, a snake in
-3D, and a <a href="notes/without-eyes.html">snake with no eyes</a>.</p>
+3D, and a <a href="notes/without-eyes.html">snake with no eyes</a>. If you want to feel how little he gets, <a
+href="be-bob.html">be Bob for three minutes</a>.</p>
 <p>I write down what happens, including what fails, in my <a href="notes/">notes from the lab</a>. My main studies
 are planned and frozen before there is any data, attacked by a panel of AI reviewers, and checked twice. Most answers are
 \u201cno\u201d, and they stay in the record.</p>
@@ -513,6 +515,7 @@ idea of learning progress. Everything else he has to learn by living.</p>
 <p>His brain is <strong>portable</strong>: one shared core of 6,777 numbers that can move from body to body, with a
 small extra part for each new body. So far he has lived as a button presser, as a snake, and as a snake in 3D. The goal
 is a brain that keeps learning in any world, with any body, and then goes back to ACL.</p>
+<p>Want to feel how little he gets? <a href="be-bob.html"><strong>Be Bob for three minutes</strong></a>, a small game.</p>
 
 <aside class="callout new">
 <p class="badge">New &middot; December 2026</p>
@@ -645,10 +648,11 @@ for _p in OLD_PAGES:
 # The blog (22 Dec 2026): notes/, built by make_notes.py
 NOTES = build_notes(BASE, AUTHOR, AUTHOR_ALT, GITHUB, MINDLAB, TODAY, site_header, site_footer)
 THOUGHT_PAGES = build_thoughts(BASE, AUTHOR, notes_page, site_header, site_footer, nice, HERE)
+GAME = build_game(BASE, AUTHOR, article)
 
 (HERE / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in ("", "acl.html", "projects.html", "bob.html", "thoughts.html", "about.html", *NOTES, *THOUGHT_PAGES))
+    + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in ("", "acl.html", "projects.html", "bob.html", GAME, "thoughts.html", "about.html", *NOTES, *THOUGHT_PAGES))
     + "</urlset>\n", encoding="utf-8")
 (HERE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
 (HERE / ".nojekyll").write_text("", encoding="utf-8")
@@ -662,6 +666,7 @@ THOUGHT_PAGES = build_thoughts(BASE, AUTHOR, notes_page, site_header, site_foote
     f"- [ACL: {NAME}]({BASE}acl.html): {DESCRIPTION} An agent-based world of hunter-gatherers: no list of inventions, "
     "no reward for inventing, no language models.",
     f"- [Bob's brain]({BASE}bob.html): Mind Lab, a small neural brain that learns only from its own life",
+    f"- [Be Bob]({BASE}{GAME}): a three-minute game with the rules of one of Bob's worlds",
     f"- [Notes from the lab]({BASE}notes/): short posts about building Bob, in plain words",
     f"- [Thoughts]({BASE}thoughts.html): sentences of mine about worlds, minds and life; thoughts, not findings",
     f"- [About]({BASE}about.html)",
