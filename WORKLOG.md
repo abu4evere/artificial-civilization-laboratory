@@ -1685,3 +1685,4 @@ creator's explicit OK. Cloud runs: .github/workflows/cloud-run.yml; fetch with t
 - 2026-12-23 21:17 Mind Lab: two houses final. The blind recompute agrees: the new Bob could not learn both houses (two tries), so nothing is said about his forgetting. Findings written (design/portable_brain/findings_two_houses.md).
 - 2026-12-23 21:39 Mind Lab: the photo draft has been at the council (roundtable_photo_v4_2026-12-23.md); draft 5 waits for a yes. Website: sitemap for khudoyberdiev.com submitted to Google, 36 pages found.
 - 2026-12-23 21:45 Mind Lab: the photo test, draft 5, with the council's changes (design/portable_brain/photo_draft_v5.md). Not locked.
+- 2026-12-23 21:50 Mind Lab: the photo test, draft 5, seen by the council (roundtable_photo_v5_2026-12-23.md): lock after three repairs. Waits for a yes.
