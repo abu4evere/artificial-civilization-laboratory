@@ -17,7 +17,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 REPO = sys.argv[1] if len(sys.argv) > 1 else "artificial-civilization-laboratory"
-BASE = f"https://abu4evere.github.io/{REPO}/"
+BASE = "https://khudoyberdiev.com/"
 GITHUB = f"https://github.com/abu4evere/{REPO}"
 AMAZON = "https://www.amazon.com/dp/B0HNVKRLFL"
 GOOGLE_PLAY = "https://play.google.com/store/books/details?id=R10gEgAAQBAJ"

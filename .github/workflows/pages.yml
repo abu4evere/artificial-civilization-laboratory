@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Leave the build scripts out of the site
-        run: rm -rf site/make_site.py site/make_notes.py site/__pycache__
+        run: rm -rf site/make_*.py site/__pycache__
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -36,7 +36,7 @@ before it runs, every world replays bit for bit, and every wrong guess stays in 
 | What decides whether a small world survives? | **How far people can see.** Halve sight: 49 of 64 worlds die; double it: 8. | [SA1](experiments/SA1_sensitivity/findings.md) |
 | Where does cumulative culture break? | **At the first hand-over.** About 1 useful invention in 10 is ever learned by anyone else. | [CA1](experiments/CA1_chain_audit/findings.md), [CA2](experiments/CA2_teaching_gates/findings.md), [CA3](experiments/CA3_opportunity/findings.md) |
 
-Website: **[abu4evere.github.io/artificial-civilization-laboratory](https://abu4evere.github.io/artificial-civilization-laboratory/)**. All of ACL's studies (about 190), with their predictions and results: [`experiments/INDEX.md`](experiments/INDEX.md).
+Website: **[khudoyberdiev.com](https://khudoyberdiev.com/)**. All of ACL's studies (about 190), with their predictions and results: [`experiments/INDEX.md`](experiments/INDEX.md).
 
 ## Since November 2026: building the mind
 
@@ -58,7 +58,7 @@ from above, a calendar before winter. So his results (detours around walls, 99% 
 winter) **do not count until they are run again with a clean Bob**. One clean rerun is done: without that help he
 survives 77% of lives on new lands, and none when his learned meanings are scrambled.
 
-Plain-words summary: **[Bob's brain](https://abu4evere.github.io/artificial-civilization-laboratory/bob.html)**. Code and
+Plain-words summary: **[Bob's brain](https://khudoyberdiev.com/bob.html)**. Code and
 every study record: **[mindlab-brain](https://github.com/abu4evere/mindlab-brain)**.
 
 
