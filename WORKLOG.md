@@ -1672,3 +1672,4 @@ creator's explicit OK. Cloud runs: .github/workflows/cloud-run.yml; fetch with t
 - 2026-12-23 18:40 Mind Lab: draft 1 of "the fly and the photo" (the creator's photo idea + fly cells) written, for after the big forgetting test; nothing built or run.
 - 2026-12-23 18:55 Mind Lab: council round 1 on "the fly and the photo": photo first, fly later, add WRONG PHOTO and a newborn with his memories; a closer paper found (Attentive Experience Replay 2020). Nothing built or run.
 - 2026-12-23 19:08 Mind Lab: draft 2 of the photo written: one body, two houses (a first brick of Cradle), he comes home; first whether he forgets there at all, then the photo against reliving any days. Nothing built or run.
+- 2026-12-23 19:16 Mind Lab: council round 1 on the photo in two houses: good place to test, but the rule for "he forgot" was wrong (each Bob must be compared with himself); draft 3 waits for the creator. Nothing built or run.
