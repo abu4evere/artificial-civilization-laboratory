@@ -55,7 +55,7 @@ BACKGROUND = "img/background.jpg"
 PHOTO_CREDIT = "Background image: AI-generated"
 
 from make_game import build_game  # noqa: E402
-from make_signup import ON as SIGNUP, counter, signup_box, subscribe_body  # noqa: E402
+from make_signup import ON as SIGNUP, confirmed_body, counter, signed_up_body, signup_box, subscribe_body  # noqa: E402
 from make_thoughts import build_thoughts, groups, home_items, sayings  # noqa: E402
 from make_notes import page as notes_page  # noqa: E402
 from make_notes import (LINE, WASH, Sketch, _person, build as build_notes, fig_loop, nice,  # noqa: E402
@@ -121,7 +121,7 @@ def shell(path, title, desc, body, ld, body_class, og_type="website", extra_head
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Patrick+Hand&family=Alegreya+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=53">
+<link rel="stylesheet" href="style.css?v=54">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body class="{body_class}">
@@ -465,7 +465,7 @@ shell("projects.html", f"Projects | {AUTHOR}", "The projects of " + AUTHOR + ": 
 # Two reading pages (11 Dec 2026, the creator: "we should add our new things there"): Bob's brain, and the researcher.
 # The home page stays one screen; these are plain articles on the same parchment. Every number is from a final,
 # blind-recomputed study record (Mind Lab: brain_v2/*/findings.md; ACL: experiments/INDEX.md).
-def article(path, title, description, body, ld, active=""):
+def article(path, title, description, body, ld, active="", robots=""):
     (HERE / path).write_text(f"""<!doctype html>
 <html lang="en">
 <head>
@@ -473,7 +473,7 @@ def article(path, title, description, body, ld, active=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{description}">
-<link rel="canonical" href="{BASE}{path}">
+{'<meta name="robots" content="' + robots + '">' + chr(10) if robots else ""}<link rel="canonical" href="{BASE}{path}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:type" content="article">
@@ -485,7 +485,7 @@ def article(path, title, description, body, ld, active=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Alegreya+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=53">
+<link rel="stylesheet" href="style.css?v=54">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body class="reading">
@@ -633,6 +633,10 @@ if SIGNUP:
     article("subscribe.html", f"New stories by email | {AUTHOR}", f"Get the new stories and notes by {AUTHOR} by email: about "
             "Bob, about a world with its own people, and about the questions they leave.", subscribe_body(),
             ld=[{"@context": "https://schema.org", "@type": "WebPage", "name": "New stories by email", "url": BASE + "subscribe.html"}])
+    for _path, _name, _body in (("signed-up.html", "One more click", signed_up_body()),
+                                ("confirmed.html", "You\u2019re on the list", confirmed_body())):
+        article(_path, f"{_name} | {AUTHOR}", "New stories by email.", _body, robots="noindex",
+                ld=[{"@context": "https://schema.org", "@type": "WebPage", "name": _name, "url": BASE + _path}])
 
 
 def redirect(path):

@@ -57,6 +57,45 @@ stories, and I do not give it to anybody else. Every email has a link at the bot
 """
 
 
+# The two pages after signing up (24 Dec 2026). Kit's own pages carry an advertisement for Kit; the form in Kit sends people here
+# instead: signed-up.html after the form, confirmed.html after the button in the email.
+AFTER = {"signed-up.html": ("purpose-needs-a-richer-world", "the-same-bob-twice", "brain-needs-a-body"),
+         "confirmed.html": ("i-just-woke-up", "only-humans-forget", "we-have-to-be-inside")}
+
+
+def stories(slugs):
+    from make_thoughts import THOUGHTS, plain, strong
+    by = {t[0]: t for t in THOUGHTS}
+    return '<ul class="notes-list after">\n' + "".join(
+        f'<li><a href="thoughts/{s}.html"><span class="t">{plain(by[s][4])}</span>'
+        f'<span class="s">{strong(by[s][3])}</span></a></li>\n' for s in slugs) + "</ul>"
+
+
+def signed_up_body():
+    return f"""
+<header>
+<p class="kicker">By email</p>
+<h1>One more click</h1>
+<p class="lede">An email is on its way to you. Open it, click the button inside, and you are on the list.</p>
+</header>
+<p>Can\u2019t find it? Look in your spam folder. The sender is Abdurashid Khudoyberdiev.</p>
+<h2>While you wait</h2>
+{stories(AFTER["signed-up.html"])}
+"""
+
+
+def confirmed_body():
+    return f"""
+<header>
+<p class="kicker">By email</p>
+<h1>You\u2019re on the list</h1>
+<p class="lede">Thank you. The next story will come to you.</p>
+</header>
+<h2>Until then</h2>
+{stories(AFTER["confirmed.html"])}
+"""
+
+
 def counter():
     """On every page, from the footer."""
     if not COUNTER:

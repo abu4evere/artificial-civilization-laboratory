@@ -614,3 +614,6 @@ body { font-size: 18px; line-height: 1.5; }
 .signup p.signup-small, .notes .sheet .signup p.signup-small:not(.kicker):not(.signoff) { margin: 14px 0 0; font-size: 16px; color: var(--warm-gray); }
 .signup-small a { color: inherit; }
 @media (max-width: 480px) { .signup-row { flex-direction: column; } .signup { padding: 20px 18px 18px; } }
+.sheet ul.after { margin-top: 6px; padding-left: 0; }
+.sheet ul.after li { margin: 0; }
+.sheet ul.after li:first-child { border-top: 0; }
