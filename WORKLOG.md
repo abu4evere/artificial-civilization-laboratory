@@ -1680,3 +1680,4 @@ creator's explicit OK. Cloud runs: .github/workflows/cloud-run.yml; fetch with t
 - 2026-12-23 20:32 Mind Lab: two houses, first try: today's Bob learned both houses and forgets the first one (95% -> 35%); the blind recompute agrees. The new Bob needs his second try.
 - 2026-12-23 20:50 The website is live at khudoyberdiev.com: domain verified, HTTPS on, 40 pages and 44 inner links checked, all 40 old addresses forward to the same page. Mind Lab: the new Bob's second try in the two houses is running since 20:41.
 - 2026-12-23 20:52 Website: the game Be Bob goes online with the real Bob's checked result (95% before the move, 35% back home).
+- 2026-12-23 21:04 Mind Lab: the photo test, draft 4 (design/portable_brain/photo_draft_v4.md), with a look into the real memories of the 48 Bobs. Not locked, council has not seen it.
