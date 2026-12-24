@@ -55,6 +55,7 @@ BACKGROUND = "img/background.jpg"
 PHOTO_CREDIT = "Background image: AI-generated"
 
 from make_game import build_game  # noqa: E402
+from make_signup import ON as SIGNUP, counter, signup_box, subscribe_body  # noqa: E402
 from make_thoughts import build_thoughts, groups, home_items, sayings  # noqa: E402
 from make_notes import page as notes_page  # noqa: E402
 from make_notes import (LINE, WASH, Sketch, _person, build as build_notes, fig_loop, nice,  # noqa: E402
@@ -80,17 +81,18 @@ def site_header(prefix="", active=""):
 
 def site_footer(prefix=""):
     home = prefix or "./"
+    by_email = f'\n<li><a href="{prefix}subscribe.html">Stories by email</a></li>' if SIGNUP else ""
     return f"""<footer class="site-foot"><div class="wrap">
 <div class="f-brand"><p class="brand-mark">{AUTHOR}</p><p>Student and independent researcher in New York, building the
 Artificial Civilization Laboratory and Bob.</p><p class="f-motto">Nature is programmed. History is written by nobody.</p></div>
 <div><h4>Explore</h4><ul><li><a href="{home}">Home</a></li><li><a href="{prefix}projects.html">Projects</a></li>
-<li><a href="{prefix}notes/">Notes from the lab</a></li><li><a href="{prefix}about.html">About</a></li></ul></div>
+<li><a href="{prefix}notes/">Notes from the lab</a></li><li><a href="{prefix}about.html">About</a></li>{by_email}</ul></div>
 <div><h4>Projects</h4><ul><li><a href="{prefix}acl.html">ACL</a></li><li><a href="{prefix}bob.html">Bob's brain</a></li>
 <li><a href="{CRADLE}">Cradle</a></li><li><a href="{AMAZON}">The book</a></li></ul></div>
 <div><h4>Code</h4><ul><li><a href="{GITHUB_ME}">GitHub</a></li><li><a href="{GITHUB}">ACL records</a></li>
 <li><a href="{MINDLAB}">Mind Lab records</a></li></ul></div>
 <p class="f-small">&copy; 2026 {AUTHOR} &middot; updated {TODAY}</p>
-</div></footer>"""
+</div></footer>{counter()}"""
 
 
 def shell(path, title, desc, body, ld, body_class, og_type="website", extra_head=""):
@@ -119,7 +121,7 @@ def shell(path, title, desc, body, ld, body_class, og_type="website", extra_head
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Patrick+Hand&family=Alegreya+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=52">
+<link rel="stylesheet" href="style.css?v=53">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body class="{body_class}">
@@ -381,6 +383,7 @@ eyes and smell together. Later, a real robot body.</li>
 <ul class="note-rows">
 {NOTE_ROWS}</ul>
 </section>
+{signup_box()}
 </div>
 <aside class="side" aria-label="Links">{SIDE}</aside>
 </div>
@@ -482,7 +485,7 @@ def article(path, title, description, body, ld, active=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Alegreya+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=52">
+<link rel="stylesheet" href="style.css?v=53">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body class="reading">
@@ -626,6 +629,12 @@ mine. Failures stay in the record.</p>
                       "sameAs": [ORCID, "https://github.com/abu4evere", GITHUB, MINDLAB, AMAZON]}}])
 
 
+if SIGNUP:
+    article("subscribe.html", f"New stories by email | {AUTHOR}", f"Get the new stories and notes by {AUTHOR} by email: about "
+            "Bob, about a world with its own people, and about the questions they leave.", subscribe_body(),
+            ld=[{"@context": "https://schema.org", "@type": "WebPage", "name": "New stories by email", "url": BASE + "subscribe.html"}])
+
+
 def redirect(path):
     """A link already shared to an old ACL page lands on ACL's project page."""
     target = "../" * path.count("/") + "acl.html"
@@ -652,7 +661,7 @@ GAME = build_game(BASE, AUTHOR, article)
 
 (HERE / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in ("", "acl.html", "projects.html", "bob.html", GAME, "thoughts.html", "about.html", *NOTES, *THOUGHT_PAGES))
+    + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in ("", "acl.html", "projects.html", "bob.html", GAME, "thoughts.html", "about.html", *(["subscribe.html"] if SIGNUP else []), *NOTES, *THOUGHT_PAGES))
     + "</urlset>\n", encoding="utf-8")
 (HERE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
 (HERE / ".nojekyll").write_text("", encoding="utf-8")
