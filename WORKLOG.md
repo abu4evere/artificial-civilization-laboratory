@@ -1675,3 +1675,6 @@ creator's explicit OK. Cloud runs: .github/workflows/cloud-run.yml; fetch with t
 - 2026-12-23 19:16 Mind Lab: council round 1 on the photo in two houses: good place to test, but the rule for "he forgot" was wrong (each Bob must be compared with himself); draft 3 waits for the creator. Nothing built or run.
 - 2026-12-23 19:19 Mind Lab: draft 3 of the two houses written: only step 1 (does he learn both, does he forget the first?), each Bob against himself, counted by first bites. Nothing built or run.
 - 2026-12-23 19:26 Mind Lab: council round 2 on the two houses: all three say lock it after small repairs. Nothing built or run.
+- 2026-12-23 19:49 Mind Lab: two houses (step 1) LOCKED (c44bd5b9), world and checks built, all fine (777b024c); the 48 Bobs are running, about 30 min.
+- 2026-12-23 20:29 Mind Lab: the 48 Bobs of the two houses are done (8 lived again the same, all lives replay). First answer read; blind recompute running. The creator bought khudoyberdiev.com.
+- 2026-12-23 20:32 Mind Lab: two houses, first try: today's Bob learned both houses and forgets the first one (95% -> 35%); the blind recompute agrees. The new Bob needs his second try.
