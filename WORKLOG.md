@@ -1692,3 +1692,4 @@ creator's explicit OK. Cloud runs: .github/workflows/cloud-run.yml; fetch with t
 - 2026-12-23 23:17 Mind Lab: draft 1 of "old selves" written on the creator's yes (old_selves_draft_v1.md), with three looks on old Bobs; not locked, council not asked.
 - 2026-12-23 23:28 Mind Lab: the council on "old selves" (roundtable_old_selves_v1_2026-12-23.md): almost this test exists already; a new question proposed, the creator decides.
 - 2026-12-24 00:24 Mind Lab: draft 1 "can he come home better than he left?" (come_home_draft_v1.md) with eight looks: sharing how the world moves gives nothing in the two houses; bringing home new foods works in the looks; not locked.
+- 2026-12-24 01:12 Mind Lab: look 9 of "come home better": what he brings home helps for a few hundred steps and is worth nothing after 1,000; no test, line closed for this world.
