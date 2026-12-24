@@ -1705,3 +1705,5 @@ creator's explicit OK. Cloud runs: .github/workflows/cloud-run.yml; fetch with t
 - 2026-12-24 10:39 Mind Lab: the creator said yes to Azure for the big forgetting test; point 8 of the locked plan changed before any test Bob was born (study_forgetting_cure_change1.md, tag forgetting-cure-change1).
 - 2026-12-24 10:43 Mind Lab: the big forgetting test started on Azure (960 new Bobs, 7,680 runs, 4 workers; code checked by sha256, four practice runs repeated the same). Then 24 Bobs live again, then the soundness check; no result is looked at before.
 - 2026-12-24 10:46 Second Medium story published on the creator's word: "I Borrowed a Trick From a Fly, and My Tiny AI Forgot Less" (https://medium.com/@pro100gamer0009/i-borrowed-a-trick-from-a-fly-and-my-tiny-ai-forgot-less-8b9e52c53b53).
+- 2026-12-24 13:10 Medium: reply posted under the first reader comment on the second story (the creator approved the words).
+- 2026-12-24 13:21 Third Medium story "What If Gravity Is a Bug?" (two Thoughts joined, on the creator's yes) scheduled on Medium for Sunday 27 December, 10:00 New York time; its original link points to the website.
