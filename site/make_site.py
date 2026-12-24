@@ -326,7 +326,6 @@ HOME_DESC = (f"{AUTHOR} is a student and independent researcher in New York who 
 HOME_LD = [{"@context": "https://schema.org", "@type": "WebSite", "name": AUTHOR, "url": BASE},
            {"@context": "https://schema.org", "@type": "Person", "name": AUTHOR, "alternateName": AUTHOR_ALT,
             "url": BASE, "description": HOME_DESC,
-            "affiliation": {"@type": "CollegeOrUniversity", "name": "Borough of Manhattan Community College (CUNY)"},
             "knowsAbout": ["artificial intelligence", "artificial life", "agent-based simulation", "neural networks"],
             "sameAs": [GITHUB_ME, GITHUB, MINDLAB, AMAZON]}]
 SIDE = "".join([side_button("projects.html", "Projects", "projects"), side_button("notes/", "Notes", "notes"),
@@ -339,8 +338,8 @@ HOME_BODY = f"""{site_header("", "home")}
 <div class="me-main">
 <div class="intro">
 <p class="hi">Hi,</p>
-<p>My name is <a href="about.html">{AUTHOR}</a>. I'm a student at Borough of Manhattan Community College (CUNY) in
-New York, and an independent researcher. I've been working on this since September 2026.</p>
+<p>My name is <a href="about.html">{AUTHOR}</a>. I'm a student and an independent researcher in
+New York. I've been working on this since September 2026.</p>
 <p>I want to find out one thing: can a mind that thinks for itself, and a culture that builds on itself, grow from
 nothing but simple laws of nature, with no answers written in?</p>
 <p>So first I built <a href="acl.html">a world of early people</a> where only nature is programmed. They survived for
@@ -596,8 +595,7 @@ article("about.html", f"{AUTHOR} | Artificial Civilization Laboratory", ABOUT_DE
 <p class="kicker">About</p>
 <h1>{AUTHOR}</h1>
 <p class="aka">Also written {", ".join(AUTHOR_ALT[:-1])} or {AUTHOR_ALT[-1]}</p>
-<p class="lede">I am a student at Borough of Manhattan Community College (CUNY) in New York, and an independent
-researcher. I want to know whether a mind that thinks for itself, and a culture that builds on itself, can grow from
+<p class="lede">I am a student and an independent researcher in New York. I want to know whether a mind that thinks for itself, and a culture that builds on itself, can grow from
 nothing but simple laws of nature, with no answers written in.</p>
 </header>
 
@@ -622,8 +620,6 @@ mine. Failures stay in the record.</p>
 """, active="about", ld=[{"@context": "https://schema.org", "@type": "ProfilePage", "url": BASE + "about.html", "dateModified": TODAY,
        "mainEntity": {"@type": "Person", "name": AUTHOR, "alternateName": AUTHOR_ALT, "url": BASE + "about.html",
                       "description": ABOUT_DESC,
-                      "affiliation": {"@type": "CollegeOrUniversity",
-                                      "name": "Borough of Manhattan Community College (CUNY)"},
                       "knowsAbout": ["artificial life", "agent-based simulation", "neural networks",
                                      "cognitive science", "cultural evolution"],
                       "sameAs": [ORCID, "https://github.com/abu4evere", GITHUB, MINDLAB, AMAZON]}}])
