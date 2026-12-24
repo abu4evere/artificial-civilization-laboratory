@@ -1,0 +1,34 @@
+<h1>I Borrowed a Trick From a Fly, and My Tiny AI Forgot Less</h1>
+<p><em>He knew where he was. He knew what was in front of him. He could hardly put the two together.</em></p>
+<p>In my last story I told you about Bob, a small artificial brain. He grew up in one house, lived in another, and when he came home he no longer knew what to eat there. At the end I promised to tell you what happened next, whatever it was.</p>
+<p>Here it is. First a no, then a surprise, and then a fly.</p>
+<p><em>(AI tools help me build Bob, and an AI assistant helped me write this post from my lab notes. The experiments, the numbers and the failures are real, and all of them are public.)</em></p>
+<h2>The no</h2>
+<p>The question was simple. The food stays the same and only the walls change. Does Bob still know what to eat?</p>
+<p>About half of it. On my scale, 100 means he is always right and 0 means he knows nothing. At home he had 82. Behind walls he had never seen, he had 46.</p>
+<p>I had an idea how to help him there. I wrote down how much it had to help before I ran it. It helped a little, and less than I had asked for. So the answer is no, and I did not keep it.</p>
+<p>But the same test showed me something I had not asked about. I had also tried the new house with the rule turned around, so that the good food was now the bad one. There the grown-up Bobs, every kind of them, lived worse on average than a newborn who knew nothing. <strong>Knowing something wrong was worse for him than knowing nothing at all.</strong></p>
+<h2>The surprise</h2>
+<p>So I asked a different question. What if Bob never has to move? What if he lives in both houses from the day he is born, one life here, one life there?</p>
+<p>Then there is nothing to forget. Both houses are fresh in his mind all the time.</p>
+<p>He still could not do it well. I counted the rooms where his first bite was right in both houses. After 10,000 steps it was 18 or 19 out of 100. Somebody who moves by dice gets 22.</p>
+<p>I looked inside him. From his inner numbers I could read which house he was in, 99 times out of 100. I could also read which food was in front of him, 97 times out of 100.</p>
+<p><strong>He knew where he was. He knew what was in front of him. He could hardly put the two together.</strong></p>
+<p>And that was my fault. The part of Bob that guesses what will happen next only <em>weighs</em> things. It can learn "this food is good". It can learn "this house is good". But "this food is good <em>in this house</em>" is not a sum of the two. A bigger Bob of the same kind did no better.</p>
+<p>So a part of what I had called forgetting was probably something else. There was hardly room in him for two opposite rules, and the two houses were pulling at the same place.</p>
+<h2>The fly</h2>
+<p>I had been asking myself if animals hold an answer to this. That is how I came to the fly.</p>
+<p>A fruit fly has a small place in its brain where it learns which smells are good and which are bad. Two things about it are strange. <a href="https://doi.org/10.1038/nature12063">The wiring into its cells looks random</a>, as if somebody had thrown dice. And for any smell, <a href="https://doi.org/10.1523/JNEUROSCI.1099-11.2011">only a few of the cells speak</a>. The rest stay silent.</p>
+<p>So I gave Bob 200 small cells like that. Each one listens to only 7 of his inner numbers, picked by dice, and this wiring never changes. Only the loudest tenth may speak. That way "this food in this house" and "this food in that house" wake up different cells, and he can learn something different about each.</p>
+<p>Then I wrote down the rules, locked them, and let 96 new Bobs be born.</p>
+<figure><img src="https://raw.githubusercontent.com/abu4evere/artificial-civilization-laboratory/master/drafts/posts/2026-12-24_fly_cells/chart_both_houses.png"><figcaption>Both houses from birth. The dashed line is a Bob who has only one rule to learn.</figcaption></figure>
+<p>From 18.5 to 46.4. And when he moved from one house to the other, the way he did in my first story, this happened:</p>
+<figure><img src="https://raw.githubusercontent.com/abu4evere/artificial-civilization-laboratory/master/drafts/posts/2026-12-24_fly_cells/chart_left_of_home.png"><figcaption>The same exam at home, taken again and again while he lives somewhere else.</figcaption></figure>
+<p>After 3,000 steps away he knew more of his old home, and he knew more of the new house too. Everything I had tried in these houses before took from one to give to the other.</p>
+<h2>What I have to say about it</h2>
+<p><strong>He still forgets.</strong> He starts at 77 and ends at 19. That is less forgetting. It is not a cure.</p>
+<p>It also has a price. When only the walls change and the rule stays, Bob with the fly's cells starts out worse than the old Bob. Cells that are good at telling two places apart are less good at seeing that two places are alike. And in the first few hundred steps after he moves, he forgets a little faster, not slower.</p>
+<p>It is not a new trick either. Other people have <a href="https://arxiv.org/abs/2107.07617">taken this idea from the fly</a> and have shown that cells like these <a href="https://arxiv.org/abs/2401.13034">make a learning machine forget less</a>. What I found is something about Bob: that his forgetting was hiding a second problem, and that I had built it into him myself.</p>
+<p>And all of this happened in two tiny rooms with two kinds of food. I took a first look in two bigger worlds, with 24 practice Bobs, and there I could not see a clear help. So this answers one question, not all of them.</p>
+<p>But I keep thinking about the first part. For days I asked why he forgets. It turned out that I should have asked first whether he could ever have known it.</p>
+<p><em>The plans, written before the tests, and the full results are public: <a href="https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/findings_same_thing.md">the same food behind other walls</a> and <a href="https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/findings_fly_cells.md">the fly's cells</a>. The first story: <a href="https://medium.com/@pro100gamer0009/my-tiny-ai-moved-house-and-forgot-its-home-9308964cb0d7">My Tiny AI Moved House and Forgot Its Home</a>. More about Bob: <a href="https://khudoyberdiev.com/">khudoyberdiev.com</a>.</em></p>
