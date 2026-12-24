@@ -6,7 +6,7 @@
 
 Show HN: A simulated civilization where nature is programmed and culture is not
 
-**URL:** https://abu4evere.github.io/artificial-civilization-laboratory/
+**URL:** https://khudoyberdiev.com/
 
 **First comment (post it yourself right after submitting):**
 
@@ -69,7 +69,7 @@ The question: can civilization start by itself? So far the answer is "not yet", 
 Every experiment has its prediction written down and frozen before it runs, and the wrong ones stay in the record.
 It's open source (Python, no dependencies, exact replay).
 
-Website with the findings: https://abu4evere.github.io/artificial-civilization-laboratory/
+Website with the findings: https://khudoyberdiev.com/
 Code and all records: https://github.com/abu4evere/artificial-civilization-laboratory
 
 Happy to answer questions, and I'd really like criticism of the method.

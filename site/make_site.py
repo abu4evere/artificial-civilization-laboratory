@@ -289,7 +289,7 @@ the people who lived in it.</p>
 <dialog class="film" id="film" aria-label="The ACL film">
 <button class="film-close" type="button" id="close-film" aria-label="Close">&times;</button>
 <video controls preload="none" playsinline poster="img/scene_fire.jpg" width="1280" height="720">
-<source src="img/acl_film.mp4" type="video/mp4">Your browser cannot play this video.</video>
+<source src="img/acl_film.mp4?v=2" type="video/mp4">Your browser cannot play this video.</video>
 </dialog>
 <script>
 (function () {{

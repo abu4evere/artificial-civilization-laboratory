@@ -135,7 +135,7 @@ and respect. A stranger with neither starts at a severe disadvantage under that 
 If you build simulations, study cultural evolution, or just like a good puzzle, I'd love your criticism, especially
 anywhere it looks like I've scripted the answer without noticing.
 
-- Website and findings: https://abu4evere.github.io/artificial-civilization-laboratory/
+- Website and findings: https://khudoyberdiev.com/
 - Code and every experiment record: https://github.com/abu4evere/artificial-civilization-laboratory
 - The story of the project, as a book: *The World That Nobody Wrote*,
-  https://abu4evere.github.io/artificial-civilization-laboratory/book.html
+  https://khudoyberdiev.com/acl.html
