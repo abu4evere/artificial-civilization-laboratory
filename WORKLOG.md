@@ -1674,3 +1674,4 @@ creator's explicit OK. Cloud runs: .github/workflows/cloud-run.yml; fetch with t
 - 2026-12-23 19:08 Mind Lab: draft 2 of the photo written: one body, two houses (a first brick of Cradle), he comes home; first whether he forgets there at all, then the photo against reliving any days. Nothing built or run.
 - 2026-12-23 19:16 Mind Lab: council round 1 on the photo in two houses: good place to test, but the rule for "he forgot" was wrong (each Bob must be compared with himself); draft 3 waits for the creator. Nothing built or run.
 - 2026-12-23 19:19 Mind Lab: draft 3 of the two houses written: only step 1 (does he learn both, does he forget the first?), each Bob against himself, counted by first bites. Nothing built or run.
+- 2026-12-23 19:26 Mind Lab: council round 2 on the two houses: all three say lock it after small repairs. Nothing built or run.
