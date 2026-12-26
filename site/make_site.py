@@ -22,6 +22,7 @@ GITHUB = f"https://github.com/abu4evere/{REPO}"
 AMAZON = "https://www.amazon.com/dp/B0HNVKRLFL"
 GOOGLE_PLAY = "https://play.google.com/store/books/details?id=R10gEgAAQBAJ"
 ORCID = "https://orcid.org/0009-0005-9088-1546"
+ABOUT_CHANGED = "2026-12-24T15:01:20-05:00"  # when the text of the About page last changed; Google wants the time and time zone too, a bare date is "invalid"
 NAME = "Artificial Civilization Laboratory (ACL)"
 AUTHOR = "Abdurashid Khudoyberdiev"
 # The same name in the spellings people use (the creator's passport, emails and introductions differ)
@@ -625,7 +626,7 @@ mine. Failures stay in the record.</p>
 
 <p class="links"><a href="{ORCID}">ORCID</a> · <a href="https://github.com/abu4evere">GitHub</a> · <a href="{GITHUB}">ACL records</a> ·
 <a href="{MINDLAB}">Mind Lab records</a> · <a href="{AMAZON}">The book on Amazon</a></p>
-""", active="about", ld=[{"@context": "https://schema.org", "@type": "ProfilePage", "url": BASE + "about.html", "dateModified": TODAY,
+""", active="about", ld=[{"@context": "https://schema.org", "@type": "ProfilePage", "url": BASE + "about.html", "dateModified": ABOUT_CHANGED,
        "mainEntity": {"@type": "Person", "name": AUTHOR, "alternateName": AUTHOR_ALT, "url": BASE + "about.html",
                       "description": ABOUT_DESC,
                       "knowsAbout": ["artificial life", "agent-based simulation", "neural networks",
