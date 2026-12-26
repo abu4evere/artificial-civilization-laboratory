@@ -617,3 +617,64 @@ body { font-size: 18px; line-height: 1.5; }
 .sheet ul.after { margin-top: 6px; padding-left: 0; }
 .sheet ul.after li { margin: 0; }
 .sheet ul.after li:first-child { border-top: 0; }
+
+/* --------------------------------------------------------------------------
+   One menu button on phones, the big question, three main buttons (26 Dec 2026, after the three advisers, chosen by the creator)
+   -------------------------------------------------------------------------- */
+.menu-btn, .menu-btn[hidden] { display: none; }
+.intro .ask { margin: 28px 0 30px; }
+.intro .ask span { display: block; margin-top: 8px; font-family: var(--font-display); font-weight: 500; font-size: 33px; line-height: 1.24;
+  color: var(--charcoal); text-wrap: balance; }
+
+.me-grid { grid-template-rows: auto 1fr; column-gap: 90px; row-gap: 0; }
+.me-grid > .intro, .me-rest { grid-column: 1; }
+.me-grid > .side { grid-column: 2; grid-row: 1 / span 2; gap: 0; }
+.side-main { display: flex; flex-direction: column; gap: 12px; }
+.side-main a { min-height: 50px; font-size: 15px; font-weight: 700; border-color: rgba(143, 107, 62, 0.6); }
+.side-more { display: flex; flex-direction: column; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--bronze-soft); }
+.side-more a { justify-content: flex-start; gap: 10px; min-height: 36px; padding: 4px 6px; font-size: 14px; letter-spacing: 0.08em; background: none; border: 0;
+  text-decoration-color: transparent; color: var(--brown); }
+.side-more a:hover { background: none; text-decoration-color: currentColor; }
+.side-more svg { width: 14px; height: 14px; color: var(--brown); }
+
+@media (max-width: 1000px) {
+  .me-grid { grid-template-rows: none; }
+  .me-grid > .intro, .me-rest, .me-grid > .side { grid-column: 1; grid-row: auto; }
+  .me-grid > .side { display: block; margin: 14px 0 0; }
+  .side-main { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .side-more { flex-flow: row wrap; justify-content: center; gap: 0 14px; margin-top: 10px; padding-top: 0; border-top: 0; }
+}
+@media (max-width: 760px) {
+  .site-head .wrap { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0 12px; min-height: 56px; padding: 4px 0; }
+  .site-head .brand-mark { font-size: clamp(13px, 4.1vw, 16px); letter-spacing: 0.08em; white-space: nowrap; }
+  .folds .menu-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 0 0 auto; padding: 0 4px; background: none; border: 0; cursor: pointer;
+    font-family: var(--font-caps); font-size: 16px; font-weight: 500; letter-spacing: 0.08em; text-transform: lowercase; color: var(--charcoal); }
+  .menu-btn::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform 0.2s var(--ease); }
+  .open .menu-btn::after { margin-top: 4px; transform: rotate(-135deg); }
+  .menu-btn:focus-visible { outline: 2px solid var(--bronze); outline-offset: -2px; }
+  .folds .site-nav { display: none; }
+  .folds.open .site-nav { display: flex; flex-direction: column; flex: 1 0 100%; gap: 0; padding: 0 0 8px; }
+  .folds .site-nav a { padding: 11px 2px; font-size: 16px; border-top: 1px solid var(--bronze-soft); border-bottom: 0; }
+  .folds .site-nav a[aria-current="page"] { font-weight: 700; }
+  .intro .ask { margin: 24px 0 26px; }
+  .intro .ask span { font-size: 28px; }
+  .side-main { gap: 8px; }
+  .side-main a { flex-direction: column; gap: 5px; min-height: 66px; padding: 8px 2px; font-size: 14px; letter-spacing: 0.04em; }
+}
+
+@media (max-width: 350px) { .site-head .wrap { gap: 0 6px; } .site-head .brand-mark { font-size: 12px; letter-spacing: 0.06em; } }
+
+/* Bob's brain, one moment played slowly (brain_play.js); the still picture is always underneath */
+.brain-box { position: relative; }
+.brain-over { position: absolute; inset: 1px; overflow: hidden; border-radius: 2px; opacity: 0; transition: opacity 0.45s var(--ease); pointer-events: none; }
+.brain-over.on { opacity: 1; }
+.fig.photo .brain-over img, .brain-over canvas { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.brain-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 16px; color: var(--warm-gray); }
+.brain-row[hidden] { display: none; }
+.brain-row button { flex: none; min-height: 44px; padding: 0 16px; white-space: nowrap; font-family: var(--font-caps); font-size: 15px; font-weight: 700; letter-spacing: 0.06em; color: var(--charcoal);
+  background: #faf5ea; border: 1px solid var(--bronze-soft); border-radius: 4px; cursor: pointer; transition: border-color 0.2s var(--ease); }
+.brain-row button:hover { border-color: var(--bronze); }
+.brain-row button:focus-visible { outline: 2px solid var(--bronze); outline-offset: 2px; }
+@media (max-width: 760px) { .brain-row { padding: 0 12px; } }
+@media (prefers-reduced-motion: reduce) { .brain-row { display: none; } }
+@media print { .brain-over, .brain-row { display: none; } }

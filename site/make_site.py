@@ -31,7 +31,7 @@ AUTHOR_ALT = ["Abdurashid Khudayberdiyev", "Abdurashid Khudoyberdiyev", "Abduras
 MINDLAB = "https://github.com/abu4evere/mindlab-brain"
 CRADLE = "https://github.com/abu4evere/cradle"
 TODAY = date.today().isoformat()
-NOW_DATE = "2026-12-24"  # the day the "What I'm working on now" text was last changed: set by hand, it is not the day of the build
+NOW_DATE = "2026-12-26"  # the day the "What I'm working on now" text was last changed: set by hand, it is not the day of the build
 # about.html is a real page again (11 Dec 2026); the others stay tiny redirects so shared links do not break
 OLD_PAGES = ["book.html", "method.html", "faq.html",
              "findings/why-inventions-disappear.html", "findings/why-small-worlds-die-out.html"]
@@ -69,6 +69,12 @@ GITHUB_ME = "https://github.com/abu4evere"
 MEDIUM = "https://medium.com/@pro100gamer0009"
 
 
+# On a phone the links sit behind one "Menu" button. Without JavaScript the button stays hidden and the links stay on the page.
+MENU_JS = ('(function(h){var b=h.querySelector(".menu-btn");b.hidden=false;h.classList.add("folds");b.onclick=function(){'
+           'b.setAttribute("aria-expanded",h.classList.toggle("open"))};h.onkeydown=function(e){if(e.key==="Escape"&&h.classList.contains("open")){'
+           'b.click();b.focus()}}})(document.currentScript.parentNode)')
+
+
 def site_header(prefix="", active=""):
     """The menu bar on every page; `prefix` is the way back to the site's root ("" or "../")."""
     links = []
@@ -79,7 +85,9 @@ def site_header(prefix="", active=""):
     links.append(f'<a href="{GITHUB_ME}">GitHub &#8599;</a>')
     return (f'<header class="site-head"><div class="wrap"><a class="brand" href="{prefix or "./"}">'
             f'<span class="brand-mark">{AUTHOR}</span></a>'
-            f'<nav class="site-nav" aria-label="Site">{"".join(links)}</nav></div></header>')
+            f'<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>'
+            f'<nav class="site-nav" id="site-nav" aria-label="Site">{"".join(links)}</nav></div>'
+            f'<script>{MENU_JS}</script></header>')
 
 
 def site_footer(prefix=""):
@@ -125,7 +133,7 @@ def shell(path, title, desc, body, ld, body_class, og_type="website", extra_head
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Patrick+Hand&family=Alegreya+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=54">
+<link rel="stylesheet" href="style.css?v=55">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body class="{body_class}">
@@ -334,20 +342,19 @@ HOME_LD = [{"@context": "https://schema.org", "@type": "WebSite", "name": AUTHOR
             "url": BASE, "description": HOME_DESC,
             "knowsAbout": ["artificial intelligence", "artificial life", "agent-based simulation", "neural networks"],
             "sameAs": [GITHUB_ME, MEDIUM, GITHUB, MINDLAB, AMAZON]}]
-SIDE = "".join([side_button("projects.html", "Projects", "projects"), side_button("notes/", "Notes", "notes"),
-                side_button("bob.html", "Bob's brain", "bob"), side_button("acl.html#film", "The ACL film", "film"),
-                side_button(AMAZON, "The book", "book"), side_button(GITHUB_ME, "GitHub", "github"), side_button(MEDIUM, "Medium", "medium"),
-                side_button("about.html", "About me", "about")])
+SIDE = (f"""<div class="side-main">{side_button("projects.html", "Projects", "projects")}{side_button("bob.html", "Bob's brain", "bob")}"""
+        f"""{side_button("notes/", "Notes", "notes")}</div>
+<div class="side-more">{side_button("acl.html#film", "The ACL film", "film")}{side_button(AMAZON, "The book", "book")}"""
+        f"""{side_button(MEDIUM, "Medium", "medium")}{side_button(GITHUB_ME, "GitHub", "github")}{side_button("about.html", "About me", "about")}</div>""")
 HOME_BODY = f"""{site_header("", "home")}
 <main class="me">
 <div class="me-grid">
-<div class="me-main">
-<div class="intro">
+<div class="me-main intro">
 <p class="hi">Hi,</p>
 <p>My name is <a href="about.html">{AUTHOR}</a>. I'm a student and an independent researcher in
 New York. I've been working on this since September 2026.</p>
-<p>I want to find out one thing: can a mind that thinks for itself, and a culture that builds on itself, grow from
-nothing but simple laws of nature, with no answers written in?</p>
+<p class="ask">I want to find out one thing: <span>can a mind that thinks for itself, and a culture that builds on itself, grow from
+nothing but simple laws of nature, with no answers written in?</span></p>
 <p>So first I built <a href="acl.html">a world of early people</a> where only nature is programmed. They survived for
 centuries, but about nine in ten of their useful inventions died with the person who made them. The world was fine.
 The minds were too simple.</p>
@@ -361,18 +368,20 @@ are planned and frozen before there is any data, attacked by a panel of AI revie
 <p>I use AI tools as assistants for coding, checking and review. The questions, the decisions and the direction are
 mine.</p>
 </div>
+<aside class="side" aria-label="Links">{SIDE}</aside>
+<div class="me-main me-rest">
 
 <section class="me-sec">
 <h2>What I'm working on now</h2>
 <ul class="now">
-<li><strong>Curiosity that wakes up.</strong> When the buttons in his world get new jobs, Bob used to get stuck. Now the
-longer he hasn't tried something, the more it pulls him again. He survives 97% of his lives there, up from 81%. Pressing
-buttons at random still survives every life, so I'm not done.</li>
-<li><strong>A better curiosity.</strong> Version 1.2 did not work, and I found the main reason: what Bob knows is spread
-over his whole brain, and that version could only look at one number at a time.</li>
-<li><strong>Next.</strong> He learned by himself that walls are bad, without me giving him pain (<a
-href="notes/walls-are-bad.html">how I looked</a>). Does he remember it after a long good time, and in a new body? Then
-eyes and smell together. Later, a real robot body.</li>
+<li><strong>Keeping what he knows.</strong> When Bob spends a long time in another world and comes back, he has lost most of what
+he learned: he keeps 29% of his apples in Snake. In a test with 960 new Bobs, a changed brain kept 62%. It isn't free: he
+learns more slowly.</li>
+<li><strong>Learning fast and still remembering.</strong> When he goes back over old memories, which ones should come back:
+the most surprising ones, or a bit of everything? Half and half looks good on Bobs I had already used. New Bobs have to
+decide.</li>
+<li><strong>Next.</strong> Living well in worlds with danger, where he has to react in time. Eyes and smell together. Later, a
+real robot body.</li>
 </ul>
 <p class="updated">Updated {nice(NOW_DATE)}</p>
 </section>
@@ -390,7 +399,6 @@ eyes and smell together. Later, a real robot body.</li>
 </section>
 {signup_box()}
 </div>
-<aside class="side" aria-label="Links">{SIDE}</aside>
 </div>
 </main>
 {site_footer("")}"""
@@ -490,7 +498,7 @@ def article(path, title, description, body, ld, active="", robots=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Alegreya+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=54">
+<link rel="stylesheet" href="style.css?v=55">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body class="reading">
@@ -524,7 +532,9 @@ idea of learning progress. Everything else he has to learn by living.</p>
 small extra part for each new body. So far he has lived as a button presser, as a snake, and as a snake in 3D. The goal
 is a brain that keeps learning in any world, with any body, and then goes back to ACL.</p>
 
-<figure class="fig photo"><a href="img/bob_brain.webp"><img src="img/bob_brain.webp" alt="A drawing of one Bob's brain. On the left, dots for what he senses in eight directions and his hunger. In the middle, a ring of 24 cells inside a ring of 200 small cells, 19 of them active. On the right, his three moves; go left, toward the food, is green." width="1560" height="1352" loading="lazy"></a><figcaption>One real moment in one Bob's brain. He is hungry, there is good food one step to his left, and he goes left.</figcaption></figure>
+<figure class="fig photo brain-play"><div class="brain-box"><a href="img/bob_brain.webp"><img src="img/bob_brain.webp" srcset="img/bob_brain_900.webp 900w, img/bob_brain.webp 1560w" sizes="(max-width: 760px) 100vw, 622px" alt="A drawing of one Bob's brain. On the left, dots for what he senses in eight directions and his hunger. In the middle, a ring of 24 cells inside a ring of 200 small cells, 19 of them active. On the right, his three moves; go left, toward the food, is green." width="1560" height="1352" loading="lazy"></a></div>
+<div class="brain-row" hidden><span>The order is real, the speed is not.</span><button type="button">Play again</button></div><figcaption>One real moment in one Bob's brain. He is hungry, there is good food one step to his left, and he goes left.</figcaption></figure>
+<script src="brain_play.js?v=1" defer></script>
 <p>Each line shows how much one cell pushed another at that moment: the thicker, the stronger. Blue pushes up, orange
 pushes down, and an orange line into a move means he expects less hunger from it. This Bob is from a test: the outer ring, 200 cells
 wired like a fly's, is not in the standard Bob yet. The drawing is simpler than the real thing. Some in-between steps

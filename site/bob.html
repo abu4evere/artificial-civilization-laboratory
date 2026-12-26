@@ -17,11 +17,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Alegreya+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=54">
+<link rel="stylesheet" href="style.css?v=55">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Bob: building a mind one part at a time", "description": "Bob is a tiny neural network brain that learns only from its own life: no language model, no answers written in. What it can do, what it cannot do yet, and how each step is tested.", "url": "https://khudoyberdiev.com/bob.html", "dateModified": "2026-12-26", "author": {"@type": "Person", "name": "Abdurashid Khudoyberdiev", "alternateName": ["Abdurashid Khudayberdiyev", "Abdurashid Khudoyberdiyev", "Abdurashid Khudayberdiev", "Abdurashid Xudoyberdiyev"], "url": "https://khudoyberdiev.com/about.html"}, "about": ["artificial intelligence", "neural networks", "cognitive architecture", "artificial life"]}]</script>
 </head>
 <body class="reading">
-<header class="site-head"><div class="wrap"><a class="brand" href="./"><span class="brand-mark">Abdurashid Khudoyberdiev</span></a><nav class="site-nav" aria-label="Site"><a href="./">Home</a><a href="notes/">Notes</a><a href="thoughts.html">Thoughts</a><a href="projects.html" aria-current="page">Projects</a><a href="about.html">About</a><a href="https://github.com/abu4evere">GitHub &#8599;</a></nav></div></header>
+<header class="site-head"><div class="wrap"><a class="brand" href="./"><span class="brand-mark">Abdurashid Khudoyberdiev</span></a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button><nav class="site-nav" id="site-nav" aria-label="Site"><a href="./">Home</a><a href="notes/">Notes</a><a href="thoughts.html">Thoughts</a><a href="projects.html" aria-current="page">Projects</a><a href="about.html">About</a><a href="https://github.com/abu4evere">GitHub &#8599;</a></nav></div><script>(function(h){var b=h.querySelector(".menu-btn");b.hidden=false;h.classList.add("folds");b.onclick=function(){b.setAttribute("aria-expanded",h.classList.toggle("open"))};h.onkeydown=function(e){if(e.key==="Escape"&&h.classList.contains("open")){b.click();b.focus()}}})(document.currentScript.parentNode)</script></header>
 <article class="sheet">
 
 <header>
@@ -41,7 +41,9 @@ idea of learning progress. Everything else he has to learn by living.</p>
 small extra part for each new body. So far he has lived as a button presser, as a snake, and as a snake in 3D. The goal
 is a brain that keeps learning in any world, with any body, and then goes back to ACL.</p>
 
-<figure class="fig photo"><a href="img/bob_brain.webp"><img src="img/bob_brain.webp" alt="A drawing of one Bob's brain. On the left, dots for what he senses in eight directions and his hunger. In the middle, a ring of 24 cells inside a ring of 200 small cells, 19 of them active. On the right, his three moves; go left, toward the food, is green." width="1560" height="1352" loading="lazy"></a><figcaption>One real moment in one Bob's brain. He is hungry, there is good food one step to his left, and he goes left.</figcaption></figure>
+<figure class="fig photo brain-play"><div class="brain-box"><a href="img/bob_brain.webp"><img src="img/bob_brain.webp" srcset="img/bob_brain_900.webp 900w, img/bob_brain.webp 1560w" sizes="(max-width: 760px) 100vw, 622px" alt="A drawing of one Bob's brain. On the left, dots for what he senses in eight directions and his hunger. In the middle, a ring of 24 cells inside a ring of 200 small cells, 19 of them active. On the right, his three moves; go left, toward the food, is green." width="1560" height="1352" loading="lazy"></a></div>
+<div class="brain-row" hidden><span>The order is real, the speed is not.</span><button type="button">Play again</button></div><figcaption>One real moment in one Bob's brain. He is hungry, there is good food one step to his left, and he goes left.</figcaption></figure>
+<script src="brain_play.js?v=1" defer></script>
 <p>Each line shows how much one cell pushed another at that moment: the thicker, the stronger. Blue pushes up, orange
 pushes down, and an orange line into a move means he expects less hunger from it. This Bob is from a test: the outer ring, 200 cells
 wired like a fly's, is not in the standard Bob yet. The drawing is simpler than the real thing. Some in-between steps
