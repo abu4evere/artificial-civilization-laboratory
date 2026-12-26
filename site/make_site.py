@@ -31,6 +31,7 @@ AUTHOR_ALT = ["Abdurashid Khudayberdiyev", "Abdurashid Khudoyberdiyev", "Abduras
 MINDLAB = "https://github.com/abu4evere/mindlab-brain"
 CRADLE = "https://github.com/abu4evere/cradle"
 TODAY = date.today().isoformat()
+NOW_DATE = "2026-12-24"  # the day the "What I'm working on now" text was last changed: set by hand, it is not the day of the build
 # about.html is a real page again (11 Dec 2026); the others stay tiny redirects so shared links do not break
 OLD_PAGES = ["book.html", "method.html", "faq.html",
              "findings/why-inventions-disappear.html", "findings/why-small-worlds-die-out.html"]
@@ -65,6 +66,7 @@ from make_notes import (LINE, WASH, Sketch, _person, build as build_notes, fig_l
 NAV = [("Home", "", "home"), ("Notes", "notes/", "notes"), ("Thoughts", "thoughts.html", "thoughts"), ("Projects", "projects.html", "projects"),
        ("About", "about.html", "about")]
 GITHUB_ME = "https://github.com/abu4evere"
+MEDIUM = "https://medium.com/@pro100gamer0009"
 
 
 def site_header(prefix="", active=""):
@@ -87,7 +89,8 @@ def site_footer(prefix=""):
 <div class="f-brand"><p class="brand-mark">{AUTHOR}</p><p>Student and independent researcher in New York, building the
 Artificial Civilization Laboratory and Bob.</p><p class="f-motto">Nature is programmed. History is written by nobody.</p></div>
 <div><h4>Explore</h4><ul><li><a href="{home}">Home</a></li><li><a href="{prefix}projects.html">Projects</a></li>
-<li><a href="{prefix}notes/">Notes from the lab</a></li><li><a href="{prefix}about.html">About</a></li>{by_email}</ul></div>
+<li><a href="{prefix}notes/">Notes from the lab</a></li><li><a href="{prefix}about.html">About</a></li>{by_email}
+<li><a href="{MEDIUM}">Stories on Medium</a></li></ul></div>
 <div><h4>Projects</h4><ul><li><a href="{prefix}acl.html">ACL</a></li><li><a href="{prefix}bob.html">Bob's brain</a></li>
 <li><a href="{CRADLE}">Cradle</a></li><li><a href="{AMAZON}">The book</a></li></ul></div>
 <div><h4>Code</h4><ul><li><a href="{GITHUB_ME}">GitHub</a></li><li><a href="{GITHUB}">ACL records</a></li>
@@ -140,6 +143,8 @@ ICON = {  # small line icons for the side buttons (16 x 16, drawn here)
     "film": '<rect x="1.8" y="3" width="12.4" height="10" rx="1.2"/><path d="M6.6 5.9v4.2l3.6-2.1z" fill="currentColor"/>',
     "book": '<path d="M8 4.2C6.8 3.3 4.8 3 2 3.2v9.4c2.8-.2 4.8.1 6 1 1.2-.9 3.2-1.2 6-1V3.2c-2.8-.2-4.8.1-6 1zM8 4.2v9.4"/>',
     "about": '<circle cx="8" cy="5.4" r="2.6"/><path d="M2.8 14c.4-2.9 2.6-4.6 5.2-4.6s4.8 1.7 5.2 4.6"/>',
+    "medium": '<g fill="currentColor" stroke="none"><circle cx="4.6" cy="8" r="4.1"/><ellipse cx="11.2" cy="8" rx="2.05" ry="3.9"/>'
+              '<ellipse cx="14.8" cy="8" rx=".75" ry="3.5"/></g>',
     "github": '<path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17'
               '.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53'
               '.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31'
@@ -328,10 +333,10 @@ HOME_LD = [{"@context": "https://schema.org", "@type": "WebSite", "name": AUTHOR
            {"@context": "https://schema.org", "@type": "Person", "name": AUTHOR, "alternateName": AUTHOR_ALT,
             "url": BASE, "description": HOME_DESC,
             "knowsAbout": ["artificial intelligence", "artificial life", "agent-based simulation", "neural networks"],
-            "sameAs": [GITHUB_ME, GITHUB, MINDLAB, AMAZON]}]
+            "sameAs": [GITHUB_ME, MEDIUM, GITHUB, MINDLAB, AMAZON]}]
 SIDE = "".join([side_button("projects.html", "Projects", "projects"), side_button("notes/", "Notes", "notes"),
                 side_button("bob.html", "Bob's brain", "bob"), side_button("acl.html#film", "The ACL film", "film"),
-                side_button(AMAZON, "The book", "book"), side_button(GITHUB_ME, "GitHub", "github"),
+                side_button(AMAZON, "The book", "book"), side_button(GITHUB_ME, "GitHub", "github"), side_button(MEDIUM, "Medium", "medium"),
                 side_button("about.html", "About me", "about")])
 HOME_BODY = f"""{site_header("", "home")}
 <main class="me">
@@ -369,7 +374,7 @@ over his whole brain, and that version could only look at one number at a time.<
 href="notes/walls-are-bad.html">how I looked</a>). Does he remember it after a long good time, and in a new body? Then
 eyes and smell together. Later, a real robot body.</li>
 </ul>
-<p class="updated">Updated {nice(TODAY)}</p>
+<p class="updated">Updated {nice(NOW_DATE)}</p>
 </section>
 
 <section class="me-sec">
@@ -624,14 +629,14 @@ people?</li>
 independently. I use AI tools as assistants for coding, checking and review. The questions, decisions and direction are
 mine. Failures stay in the record.</p>
 
-<p class="links"><a href="{ORCID}">ORCID</a> · <a href="https://github.com/abu4evere">GitHub</a> · <a href="{GITHUB}">ACL records</a> ·
+<p class="links"><a href="{MEDIUM}">Medium</a> · <a href="{ORCID}">ORCID</a> · <a href="https://github.com/abu4evere">GitHub</a> · <a href="{GITHUB}">ACL records</a> ·
 <a href="{MINDLAB}">Mind Lab records</a> · <a href="{AMAZON}">The book on Amazon</a></p>
 """, active="about", ld=[{"@context": "https://schema.org", "@type": "ProfilePage", "url": BASE + "about.html", "dateModified": ABOUT_CHANGED,
        "mainEntity": {"@type": "Person", "name": AUTHOR, "alternateName": AUTHOR_ALT, "url": BASE + "about.html",
                       "description": ABOUT_DESC,
                       "knowsAbout": ["artificial life", "agent-based simulation", "neural networks",
                                      "cognitive science", "cultural evolution"],
-                      "sameAs": [ORCID, "https://github.com/abu4evere", GITHUB, MINDLAB, AMAZON]}}])
+                      "sameAs": [ORCID, "https://github.com/abu4evere", MEDIUM, GITHUB, MINDLAB, AMAZON]}}])
 
 
 if SIGNUP:
