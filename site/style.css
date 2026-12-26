@@ -678,3 +678,11 @@ body { font-size: 18px; line-height: 1.5; }
 @media (max-width: 760px) { .brain-row { padding: 0 12px; } }
 @media (prefers-reduced-motion: reduce) { .brain-row { display: none; } }
 @media print { .brain-over, .brain-row { display: none; } }
+
+/* ACL's page as an ordinary article (26 Dec 2026): the film in the text, the book's cover beside its words */
+.fig.photo video { display: block; width: 100%; height: auto; border: 1px solid var(--bronze-soft); border-radius: 2px; background: #000; }
+.book-row { display: grid; grid-template-columns: 116px 1fr; gap: 22px; align-items: start; margin-top: 18px; }
+#film { scroll-margin-top: 90px; }
+.book-row img { display: block; width: 100%; height: auto; border-radius: 2px; }
+.sheet .book-row p { margin-top: 0; }
+@media (max-width: 480px) { .book-row { grid-template-columns: 88px 1fr; gap: 16px; } }
