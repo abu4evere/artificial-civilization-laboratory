@@ -348,7 +348,51 @@ Today's Bob keeps his strongest moments, and he lives them again and again. So I
 So I opened his brain, and this is the strange part. *Every one of his old crashes was still there.* When I walked him toward a wall inside his own head, he still expected it to hurt, as much as before. But the pull to turn away was weaker.
 
 He remembered it, and he did it anyway. You know somebody like that. Maybe you know him very well.
-""", "One head forgets. But people found a way around it, and it is older than writing."),
+""", "We do not always do what we remember. But do we at least choose what we remember?"),
+
+    ("smell-of-coffee", "Who am I?", "2026-12-26",
+     "I smell coffee once, and next time I will remember that smell. My brain keeps it *even if I do not want it*.",
+     "You never decided to learn how coffee smells. A worm with 302 nerve cells can do it too.", """
+Try something. Try not to know how coffee smells.
+
+You cannot. You never sat down to learn it, and *nobody asked if you wanted to keep it*.
+
+On the evening of December 26 I was thinking about how a nose works, and coffee came to my mind. I can decide to look at something. I cannot decide to remember it. That part happens without me.
+
+You may think it takes a big brain to do that. It takes a worm.
+
+The worm is about one millimeter long, and it has <a href="https://doi.org/10.1016/j.neuron.2010.11.025">only 302 nerve cells</a>. It finds its food by smell. There is one kind of food that smells good to it, but makes it sick, and can kill it a few days later. Scientists left worms with that food for four hours. <a href="https://doi.org/10.1038/nature04216">After that, they avoided the smell</a>.
+
+Four hours, 302 cells, and *that worm already has a past*.
+
+Bob did his own small version of it this week. In a dark room, with no eyes, he found out which smell is good and which one is bad. Then he lived somewhere else, with other smells. When he came back, he still knew most of it. I never told him to keep it. (<a href="../notes/worm-exam.html">Here is the whole exam</a>.)
+
+So maybe remembering is not something we do. Maybe it is something that happens to us, and we find out later what is in there.
+""", "It keeps things I never asked for. So who throws the rest away?"),
+
+    ("how-was-your-day", "Who am I?", "2026-12-26",
+     "You live one day, and somebody asks you how it was. Your brain will tell you the things you remember. *But how does it choose them?* I still cannot understand it.",
+     "Your brain threw away most of yesterday, and it did not ask you. Who chose what stays?", """
+How was yesterday?
+
+You have an answer already. Maybe there are three things in it. But you were awake for about sixteen hours. *Who threw away the rest?*
+
+It was not you. You were not even asked.
+
+This is still the core question of my whole project, and on December 26 I noticed again that I do not have the answer.
+
+Scientists <a href="https://doi.org/10.1126/science.adk8261">looked for it in six mice</a>. The mice ran through a maze, and at the end of a run they got a drink. The interesting moment was not the running. It was the pause after the drink. The mouse stood still, and its brain played some of the last runs again, very fast. *What it played in that pause was mostly what it played again later, in its sleep.*
+
+The scientists think that this may be how a brain marks what to keep. They did not test if the mice really remember those runs better.
+
+But if it is true, your day is not chosen while it happens. It is chosen in the small empty moments after. The ones when we take out the phone.
+
+Bob has the same problem. He has room for 5,000 moments. When it is full, something has to go, and the most surprising ones stay. Then he goes back over them. When he went back only to the big surprises, he lived worse. Now half of the time he goes back to a surprise, and half of the time to any ordinary moment. With that he lives longer, and he eats more. *Maybe the ordinary days count too.*
+
+But that is a rule, and I put it there. Bob never chose it.
+
+I would like to know who wrote yours.
+""", "One head keeps very little. But people found a way around it, and it is older than writing."),
 
     ("a-baby-from-long-ago", "Growing up", "2026-11-29",
      "If we put a baby from a million years ago into our time, that baby *will grow up in this society*, and most likely can speak English.",
@@ -412,7 +456,31 @@ I know that person. I can open Bob's brain whenever I want, and read every numbe
 For Bob it would be the other way around. If it feels like something to be Bob, then he is the only one who knows. And he cannot see one single number.
 
 So I think you have to be inside and outside at the same time. I do not know how to do that. Until I do, I look as deep as I can, and I try not to say more than I saw.
-""", "And one day I may look inside, and find something that I did not put there."),
+""", "Now go inside. Would you see everything from there?"),
+
+    ("cannot-feel-the-script", "Looking inside", "2026-12-26",
+     "Even if we script a part of a brain, *the mind inside cannot feel it*. It cannot really notice that.",
+     "People explained why they chose a face. They had chosen the other one.", """
+Two photos, two faces. Which one do you like more?
+
+You point at one. The scientist gives it to you and asks: why this one? You look at it, and you tell him.
+
+But it is the other photo. He swapped them with a card trick.
+
+<a href="https://doi.org/10.1126/science.1111709">This test was published in 2005</a>, with 120 people. *Most of the swaps were never noticed.* And people explained why they had chosen a face that they had not chosen. Their reasons sounded just like their reasons for the real ones.
+
+They were not lying. It seems that something in the head made a reason, and it felt like their own.
+
+I know this trick from the other side, because *I was the one with the cards*. In December I found pieces of my own code that did Bob's thinking for him. One of them walked him to his food. From outside he looked clever. (<a href="../notes/secret-help.html">I wrote down everything I found</a>.)
+
+Now imagine that Bob could talk, and I asked him: why did you go left? I do not think he would say “because it is in the code”. I think he would say: “because I wanted to”.
+
+I took those pieces out. I could do it because I can open his brain and read it.
+
+Nobody can do that for me. My brain does a lot of things that I never notice. It keeps my balance, and it moves my eyes. And sometimes I say “I wanted that”. *How would I know?*
+
+It is the same as with a world. From inside a world, you cannot tell a law from a bug. From inside a mind, you cannot tell a lesson from a script.
+""", "And one day I may look inside Bob, and find something that I did not put there."),
 
     ("absolutely-nothing", "Looking inside", "2026-12-13",
      "What guarantees that he will not *change his own mind*? Absolutely nothing.",
@@ -433,6 +501,48 @@ But that is exactly why I think about it now. *You think about the door before s
 
 So he stays inside. And there is a question from December 3 that I still cannot answer. Say one day he can plan far ahead, better than I can. But he never asks one question about himself. Do I let him out?
 """, "So why do I not just stop here?"),
+
+    ("the-first-million", "The beginning", "2026-12-26",
+     "People say the first million dollars is hard to make, and then the next one is easier. *I think the same thing may happen with us.*",
+     "Why I stay so long with a mind as small as a worm's.", """
+Bob is not a genius. This month he passed an exam for worms.
+
+He has no eyes in it, only a nose. He finds food in the dark, he learns which smell is bad, and he still knows it after living somewhere else. That is all. And it was hard. In one night we tried about 36 kinds of brain to get there.
+
+So why do I stay so long with a worm?
+
+Look at how much time nature needed. This month I was reading A Brief History of Intelligence, and there I found Rodney Brooks, who builds robots. I saw that we think almost the same. Many years ago he <a href="https://doi.org/10.1016/0004-3702(91)90053-M">put the dates next to each other</a>. The first life: about 3.5 billion years ago. The first fish: about 550 million. Farming: ten thousand. Writing: about five thousand.
+
+Nature spent almost all of its time on small things that move around, feel something and stay alive. Then books, bridges and rockets came in the last blink. *Maybe the simple part is the hard part.*
+
+That is my bet. If Bob really has the mind of a worm, then the base is there. The insect may come faster, and what comes after it faster still.
+
+But it is only a bet, and I already see something that does not fit. The Bob who passed the worm exam finds about a third fewer apples in Snake than my main Bob. *He got richer in one pocket and poorer in the other.*
+
+So I cannot tell you yet if the saying is true for minds. Ask me again when he is an insect.
+""", "But what happens after the first one? Look at what we did with ours."),
+
+    ("everything-started-simple", "The beginning", "2026-12-27",
+     "Everything once started simple. As intelligence grew, it made the world more complex, and *the human brain had to adapt all the time*.",
+     "We build a thing, and then we have to learn how to live with it. Bob did it too, and he does not know it.", """
+Somebody builds a car, because he wants to go far. Then the car needs roads. The roads need lights. And now every small child has to learn not to run into the street.
+
+*Nobody had to learn that before.* We built the danger ourselves, and our children are born into it.
+
+We talk about the world as if it was just there, and we fit into it. But for a long time now we have been fitting into things that we made. We make the world more complex. Then we need a better mind to live in it. And that mind makes it more complex again. On the evening of December 27 I thought: maybe this is why our brain changed so much. I cannot prove it, and scientists still argue about it.
+
+The same evening I saw a very small version of it.
+
+I had put Bob into a land with plants. When he eats a fruit, its seed falls somewhere on his way. Some fruits are good for him and some are bad, and he found out which is which. So he left the bad ones alone.
+
+He did not want to change anything. He was only hungry. But a plant that nobody eats hardly travels. *At the beginning half of all plants were bad. In the end it was about 2 in 100.*
+
+(That was an early look with 24 Bobs, not a full test.)
+
+Nobody told him to do that, and he does not know that he did it. Now I am building the next part: children. A child of Bob will be born into a land that others changed before it came. It will have to learn that land, and it will change it again.
+
+I wrote the laws of that place. But I am not sure anymore that I am the only one who is making it.
+""", "It can start very small. But somebody has to start."),
 
     ("we-just-have-to-start", "The beginning", "2026-10-31",
      "*We just have to start*. Most people overthink their ideas: what happens if it does not work out? But what if it works out?",
