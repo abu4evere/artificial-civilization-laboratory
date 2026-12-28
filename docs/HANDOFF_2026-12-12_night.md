@@ -117,10 +117,10 @@ also ALL PASS on Oracle and Google), `analyse_v220.py` (frozen), `run_main.sh`, 
 - Add V2-20's result to Chapter 25 when it is final (their words only where they said them).
 
 ## 6. People and outside
-- **Dr. Odaelys Pollard** (BMCC Director of Research) introduced the creator to Professors Azhar and Tang for spring
+- **Dr. Odaelys Pollard** (the college's Director of Research) introduced the creator to Professors Azhar and Tang for spring
   research. A reply was drafted in chat on 10 Dec; the creator said they'd send it later. Ask whether they did.
 - Compute after the credits: the PC, the second PC (`selim@100.97.127.29`, low priority; Celtale uses it), maybe
-  BMCC/CUNY machines (memory note `user-student-compute`).
+  college machines (memory note `user-student-compute`).
 
 ## 7. Other projects (not touched in this session's brain work)
 - **Celtale** (was ContentForge): start with `D:/jarvis-desktop/ContentForge/HANDOFF_2026-12-06.md`; render PC notes in memory.

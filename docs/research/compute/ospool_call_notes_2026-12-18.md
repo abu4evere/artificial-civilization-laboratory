@@ -4,7 +4,7 @@ Ticket #86147. **Booked: Wed 6 Jan 2027, 1:00-1:45 PM (New York), booking J3NAAU
 Office Hours. The creator books and talks; these are talking points. Numbers from our own runs (Azure, 18 Dec).
 
 ## Say who you are and what you need (30 seconds)
-"I'm a student at BMCC (CUNY). I study how an artificial agent learns to survive in a simple simulated world: what it
+"I'm a student at a community college in New York. I study how an artificial agent learns to survive in a simple simulated world: what it
 remembers, what it fears, and whether it can learn from another agent. I run many small, independent simulations, each
 on one CPU core, and I need more cores than my laptop has."
 

@@ -19,14 +19,14 @@ only a test on our own code decides.
 - **Next step:** a prototype of MoveVIN's planning loop in Numba, in a separate environment, measured against the
   current code (speed and agreement).
 
-## 2. Big free compute through one professor (CUNY HPCC and NSF ACCESS)
+## 2. Big free compute through one professor (a university HPCC and NSF ACCESS)
 - **Read:** search results (the ACCESS allocations policy page, allocations.access-ci.org; university guides).
-- **CUNY HPCC:** CUNY's shared supercomputer centre (College of Staten Island) serves all CUNY colleges, BMCC included;
+- **University HPCC:** the university's shared supercomputer centre serves all its colleges, the creator's included;
   students usually need a faculty sponsor.
 - **NSF ACCESS:** national supercomputers, free for US research. Undergraduates cannot lead a request but can be users
   under a faculty or other eligible lead. Search results also mention streamlined paths for community colleges. The
   smallest tier ("Explore") is meant to be quick to get.
-- **For us:** one BMCC professor who agrees to sponsor could unlock both: hundreds of cores, far more than our three
+- **For us:** one professor at the college who agrees to sponsor could unlock both: hundreds of cores, far more than our three
   machines.
 
 ## 3. Automatic off-site backups: rclone to Google Drive (free)

@@ -43,8 +43,8 @@ need three things:
 1. **A faculty mentor**: someone in computer science, psychology/neuroscience or biology who can review my methods
    and meet now and then. I do the work; I need an expert eye on it.
 2. **Computer access**: my free cloud credits run out around 19 December, and each study needs many computer-hours
-   (my last one ran 96 jobs of about 2 hours each). Does BMCC or CUNY have research computing I could use?
-3. **BMCC's research fund**: to pay for computing time after the credits end, and later to present the work (a poster
+   (my last one ran 96 jobs of about 2 hours each). Does the college or the university have research computing I could use?
+3. **The college's research fund**: to pay for computing time after the credits end, and later to present the work (a poster
    or conference). **Ask: "What funds exist, and how do I apply?"**
 
 ---

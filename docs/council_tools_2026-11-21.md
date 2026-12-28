@@ -18,9 +18,9 @@ Both answers were read in full. The specific claims were checked against the sou
   - Crafter: survival with an achievement ladder;
   - Melting Pot: social dilemmas, with fixed background populations as controls.
   Neither recommends moving to these frameworks; both say to port their tasks into our worlds.
-- **Funding and compute come through a BMCC faculty mentor:**
-  - the BMCC Foundation Fund for Undergraduate Research;
-  - CRSP (the CUNY Research Scholars Program);
+- **Funding and compute come through a faculty mentor at the college:**
+  - the college's Foundation Fund for Undergraduate Research;
+  - CRSP (a research scholars program);
   - NSF REU summer programs;
   - (Gemini) CSTEP and NSF ACCESS with a faculty lead.
 - **Where to show the work:** the artificial-life community (ISAL, the ALIFE conference); workshop papers; a short
@@ -33,7 +33,7 @@ Both answers were read in full. The specific claims were checked against the sou
     and greedy baselines;
   - prioritized sweeping (Moore and Atkeson 1993) and Dyna before world models;
   - tools: pytest, Ruff, uv, joblib, MLflow later, OSF for preregistrations;
-  - named Dr. Odaelys Pollard (BMCC Director of Research).
+  - named Dr. Odaelys Pollard (the college's Director of Research).
 - **Gemini:**
   - the **successor representation** (Dayan; Gershman, Momennejad, Daw) as the best upgrade for detours: it separates
     the map's layout from where rewards are;
@@ -42,10 +42,10 @@ Both answers were read in full. The specific claims were checked against the sou
   - tools: **Numba** (10–100×), Hydra or OmegaConf, **rliable** (statistics for few seeds), Aim (local dashboards);
   - researchers: Brenden Lake (NYU), Lisa Soros, Anya Vostinar, Ken Stanley.
 - **Checked (web, 21 Nov):**
-  - **BMCC Foundation Fund:** $1,500 for one semester, 100 hours, faculty-mentored, 30 students a year (bmcc.cuny.edu).
+  - **The college's Foundation Fund:** $1,500 for one semester, 100 hours, faculty-mentored, 30 students a year (the college's website).
     GPT was right; Gemini's $1,000 was wrong.
-  - **Dr. Odaelys Pollard** is BMCC's Director of Research (Fiterman Hall F-1230F); Ayat Agha coordinates CRSP and the
-    Foundation Fund (bmcc.cuny.edu, Student Research Opportunities).
+  - **Dr. Odaelys Pollard** is the college's Director of Research; Ayat Agha coordinates CRSP and the
+    Foundation Fund (the college's website, Student Research Opportunities).
   - **Oracle Always Free A1** was cut from 4 OCPU / 24 GB to 2 OCPU / 12 GB on 15 June 2026 (InfoQ, July 2026;
     Oracle's documentation). GPT was right, Gemini out of date, and so was the assistant's earlier advice. The
     project's paid E3 machine is not affected.
@@ -54,15 +54,15 @@ Both answers were read in full. The specific claims were checked against the sou
     (`D:\mindlab\workbench\W3p\explore\numba_mv.py`, run in a separate environment).
 
 ## The assistant's shortlist (the creator decides)
-1. **The creator:** contact BMCC's Office of Research (Dr. Pollard) about a faculty mentor. One mentor opens:
+1. **The creator:** contact the college's Office of Research (Dr. Pollard) about a faculty mentor. One mentor opens:
    - the Foundation Fund (Spring 2027);
    - CRSP;
    - NSF ACCESS;
-   - CUNY HPCC.
+   - The university's HPCC.
 2. **The assistant:**
    - a Numba version of the new brain for the next studies;
    - a detour test suite from MiniGrid FourRooms and the animal detour task (with GPT's five controls);
    - the successor representation and prioritized sweeping as candidate brain parts after W3p;
    - rliable-style statistics beside the bootstrap;
    - a geometric-mean line in the Bob Profile beside the sum (the creator's floor rule already does this job).
-3. **Later:** a two-page brief for the ALIFE community and BMCC's research symposium, once W3p has a clean result.
+3. **Later:** a two-page brief for the ALIFE community and the college's research symposium, once W3p has a clean result.

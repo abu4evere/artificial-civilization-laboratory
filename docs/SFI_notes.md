@@ -8,7 +8,7 @@ Everything below was read on SFI's and Complexity Explorer's own pages on 21 Oct
 - **What:** 10-week, in-person summer research at SFI (Santa Fe, New Mexico), a project of your own with an SFI mentor.
   The 2026 program ran May 31 – August 8.
 - **Paid:** $7,000 stipend, free housing and meals, and travel support.
-- **Who can apply:** current undergraduates, **two-year colleges included** (BMCC qualifies), who will still be enrolled
+- **Who can apply:** current undergraduates, **two-year colleges included** (the creator's qualifies), who will still be enrolled
   for at least one more term after the summer. No research experience needed. Priority usually goes to juniors and
   seniors, but anyone may apply. Programming experience is "favorably considered". **Must be authorized to work in the
   US** (international students at US schools usually join through CPT).

@@ -542,7 +542,7 @@ about themselves is theirs. It is also the strongest evidence a mind can give ab
 
 **Compute (the creator's point):** stages 1-2 are within reach of our machines (the PC, Oracle, Google). A full
 language would need far bigger brains and far longer runs than CPUs allow: a GPU cluster or a research allocation
-(CUNY's HPCC through a faculty sponsor, student cloud credits, a grant). That is a reason to show stages 1-2 first:
+(the university's HPCC through a faculty sponsor, student cloud credits, a grant). That is a reason to show stages 1-2 first:
 results open doors to bigger machines.
 
 **When:** after Body v1 works in Mind Lab and Crafter, and after the world review of 7 December 2026 decides whether ACL's
