@@ -31,7 +31,7 @@ AUTHOR_ALT = ["Abdurashid Khudayberdiyev", "Abdurashid Khudoyberdiyev", "Abduras
 MINDLAB = "https://github.com/abu4evere/mindlab-brain"
 CRADLE = "https://github.com/abu4evere/cradle"
 TODAY = date.today().isoformat()
-NOW_DATE = "2026-12-26"  # the day the "What I'm working on now" text was last changed: set by hand, it is not the day of the build
+NOW_DATE = "2026-12-27"  # the day the "What I'm working on now" text was last changed: set by hand, it is not the day of the build
 # about.html is a real page again (11 Dec 2026); the others stay tiny redirects so shared links do not break
 OLD_PAGES = ["book.html", "method.html", "faq.html",
              "findings/why-inventions-disappear.html", "findings/why-small-worlds-die-out.html"]
@@ -221,14 +221,14 @@ mine.</p>
 <section class="me-sec">
 <h2>What I'm working on now</h2>
 <ul class="now">
-<li><strong>Keeping what he knows.</strong> When Bob spends a long time in another world and comes back, he has lost most of what
-he learned: he keeps 29% of his apples in Snake. In a test with 960 new Bobs, a changed brain kept 62%. It isn't free: he
-learns more slowly.</li>
-<li><strong>Learning fast and still remembering.</strong> When he goes back over old memories, which ones should come back:
-the most surprising ones, or a bit of everything? Half and half looks good on Bobs I had already used. New Bobs have to
-decide.</li>
-<li><strong>Next.</strong> Living well in worlds with danger, where he has to react in time. Eyes and smell together. Later, a
-real robot body.</li>
+<li><strong>Bob passed his worm exam.</strong> With no eyes, only a nose, he finds food, learns which smell is bad, and still
+knows it after living somewhere else. There is a price: he finds fewer apples in Snake. <a href="notes/worm-exam.html">The
+story</a>.</li>
+<li><strong>One Bob who can do both.</strong> Right now one Bob is better with his nose and another is better at Snake. I'm
+testing one who may be good at both.</li>
+<li><strong>Growing in one world.</strong> Can a small brain become a bigger one over many generations, the way life on Earth
+did? I'm building the first small land for it. When Bob eats a fruit there, its seed falls where he goes. In an early look, he
+left the bad fruit alone and almost only good plants were left in the end. Nobody told him to do that.</li>
 </ul>
 <p class="updated">Updated {nice(NOW_DATE)}</p>
 </section>
@@ -453,6 +453,14 @@ written list. The story is in <a href="notes/secret-help.html">When I was secret
 
 <h2>What he can do now</h2>
 <ul class="can">
+<li><strong>Find food with only a nose.</strong> Without eyes, new Bobs learned which smell is good and which is bad. They
+scored <span class="num">83 of 100</span> before they moved to another place and <span class="num">74</span> when they came back, where 0 is
+guessing. 75 of 96 did everything alone. This is a second Bob with a changed brain (<a href="notes/worm-exam.html">the worm
+exam</a>).</li>
+<li><strong>Come home and live well.</strong> My main Bob got a better way to go back over old memories. In a test with 720 new
+Bobs he lives <span class="num">164 steps</span> a life in Snake after his trips to another world, against 122 before the
+change, and eats 5.2 apples, against 3.4 (<a href="{MINDLAB}/blob/master/design/portable_brain/findings_who_lives_best.md">the
+test</a>).</li>
 <li><strong>Learn Snake from nothing.</strong> Random moves get about 0.3 apples per life. Bob got 0.85 at first, and
 <span class="num">7.83</span> after I fixed a bug that made crashing look better than staying alive (<a
 href="notes/death-loophole.html">the story</a>).</li>
@@ -469,8 +477,13 @@ test</a>).</li>
 stuck and survived 81% of his lives. Now the longer he hasn't tried something, the more it pulls him again, and he
 survives 97% (<a href="{MINDLAB}/blob/master/portable/studies/curiosity_wake/findings.md">the test</a>). But random presses
 still survive every life, and I see no sign yet that he learns the new jobs any better.</li>
-<li><strong>Find food by smell.</strong> Without eyes, he ate 0.90 apples per life with a real smell and 0.83 with a fake
-one: too close to call. All his no-eyes versions beat random moves (<a href="notes/without-eyes.html">the test</a>).</li>
+<li><strong>Be good at everything with one brain.</strong> The Bob who passed the worm exam finds 36% fewer apples in Snake than
+my main Bob. I'm testing one who may do both.</li>
+<li><strong>Keep all he learned.</strong> After his first trip to another world my main Bob has about half of his Snake skill
+left. He gets it back quickly, but he does lose it.</li>
+<li><strong>Survive in Crafter.</strong> In this small Minecraft-like game every Bob lives only a little longer than random moves.
+Zombies kill him, and he acts much the same when one stands beside him. (An early look, not a full
+test.)</li>
 <li><strong>Carry real skill from one world to another.</strong> Practice in flat Snake did not measurably help in 3D
 Snake. What carried over was a general warm start, not Snake skill.</li>
 <li><strong>Tell situations apart by himself.</strong> His curiosity still lumps "lamp on" and "lamp off" together. A
@@ -499,8 +512,9 @@ than 250 pre-registered studies.</p>
 
 <aside class="callout next">
 <h2>Next</h2>
-<p>He learned by himself that walls are
-bad (<a href="notes/walls-are-bad.html">how I looked</a>), but does he remember danger, and take it into a new body? Then eyes and smell together. Then, one day, a real robot body.</p>
+<p>First, one Bob who is good with his nose and at Snake. Then children: many Bobs in one land, where food is limited, a
+child costs food, and a bigger brain costs energy. A child gets the way its parent's brain is built, with small random
+changes, but not what the parent learned. Can a small brain grow that way? I don't know yet. One day, a real robot body.</p>
 </aside>
 
 <p class="links"><a href="notes/">Notes from the lab</a> · <a href="{MINDLAB}">Mind Lab code and every study record</a>

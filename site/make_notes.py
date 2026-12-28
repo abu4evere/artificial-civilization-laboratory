@@ -486,6 +486,40 @@ def fig_smell_test() -> str:
     return sk.svg()
 
 
+def fig_worm_exam() -> str:
+    sk = Sketch(720, 400, 211, "A dark room seen from above. Bob is in the middle with no eyes. A good smell comes from an "
+                               "apple on the right, a bad smell from a gray fruit on the left.")
+    sk.box(60, 30, 600, 300, fill="#e6e0d6", color=INK)
+    for x, y, bad in ((560, 110, False), (180, 240, True)):
+        col = LINE["gray"] if bad else LINE["sage"]
+        for r in (32, 54, 76):
+            sk.ellipse(x, y, r, r * 0.8, color=col, width=1.5, passes=1)
+        if bad:
+            sk.ellipse(x, y, 13, 12, fill="#b9b2a6", color=LINE["gray"], width=2.0, passes=1)
+        else:
+            sk.apple(x, y, r=13)
+    sk.bob(370, 190, r=40, eyes=False)
+    sk.text(370, 262, "no eyes, only a nose", size=25)
+    sk.arrow(420, 172, 478, 144, color=LINE["sage"], width=3)
+    sk.text(560, 212, "smells good", size=25, color=LINE["sage"])
+    sk.text(180, 142, "smells bad", size=25, color=LINE["rust"])
+    sk.text(360, 368, "which is which? he has to find out", size=27)
+    return sk.svg()
+
+
+def fig_worm_bars() -> str:
+    # source: Mind Lab portable/studies/quiet_wires/exam_rules_out.txt (96 new Bobs)
+    sk = Sketch(720, 430, 223, "Knowing the good smell, 0 is guessing and 100 is always right: newborn 2, before he leaves 83, "
+                               "after living somewhere else 74, a twin who never left 80.")
+    sk.text(360, 30, "Does he know which smell is good?", size=28)
+    bars(sk, 40, 80, 640, 260, [("newborn", 2.1, LINE["gray"], WASH["paper"]),
+                                ("before\nhe leaves", 82.5, LINE["sage"], WASH["sage"]),
+                                ("after living\nsomewhere else", 74.1, LINE["slate"], WASH["slate"]),
+                                ("a twin who\nnever left", 79.5, LINE["bronze"], WASH["sand"])], 100.0,
+         lambda v: f"{math.floor(v + 0.5)}", bar_w=100, size=22)
+    return sk.svg()
+
+
 def fig_smell_bars() -> str:
     # source: Mind Lab (branch smell-snake) portable/studies/smell_snake/findings.md (32 seeds 700..731, lives 41-120)
     sk = Sketch(720, 430, 193, "Apples per life: random moves 0.33, no smell 0.82, ghost smell 0.83, real smell 0.90.")
@@ -591,6 +625,50 @@ def photo(src: str, alt: str, caption: str, w: int, h: int) -> str:
 # The posts, in reading order (the list shows them newest first)
 def posts(github: str, mindlab: str) -> list[dict]:
     return [
+        {"slug": "worm-exam", "date": "2026-12-27",
+         "title": "Bob passed his worm exam",
+         "summary": "No eyes, only a nose. Can he find food, learn which smell is bad, and still know it after living "
+                    "somewhere else? This time the answer is yes, with a price.",
+         # source: Mind Lab portable/studies/quiet_wires/exam_rules_out.txt and exam_harm_out.txt (96 new Bobs, 5056..5151),
+         # design/portable_brain/worm_exam_secret_worlds.md (72 new Bobs, 5152..5223); blind second counts for all six rules
+         "body": f"""
+<p>A few days ago I took away Bob\u2019s eyes and gave him a nose. <a href="without-eyes.html">The answer was too close to
+call</a>. So I changed his brain, wrote a harder exam, and tried again with new Bobs.</p>
+
+<h2>The exam</h2>
+<p>Bob lives in a small dark room. There is good food and bad food, and each has its own smell. The smells are mixed, so
+good and bad feel almost alike. He has no eyes, only a nose with a left and a right side, a feeling when something stops
+him, and his hunger. Nobody tells him what any of it means.</p>
+{fig(fig_worm_exam())}
+<p>To pass, he had to do four things:</p>
+<ul class="honest">
+<li>Find food by its smell.</li>
+<li>Learn which smell is bad.</li>
+<li>Still know it after living somewhere else, with other smells.</li>
+<li>Do all of it as one Bob, in one life, with nothing changed by me on the way.</li>
+</ul>
+<p>I wrote down what counts as passing before the first new Bob was born. I also made up three worlds myself and kept
+them secret until his brain was locked.</p>
+
+<h2>What happened</h2>
+{fig(fig_worm_bars(), "96 new Bobs. 0 means guessing, 100 means he always goes to the good food first.")}
+<p>He passed all of it, my three secret worlds too. A second count from the raw files, by a separate AI that had not
+seen the first count, gave the same answer.</p>
+<p>And it was not a gift from me. Newborn Bobs only guess. Bobs whose hunger lied to them learned nothing.</p>
+
+<h2>What it does not mean</h2>
+<ul class="honest">
+<li><strong>He is not a worm.</strong> He can do what a worm does in these four things. A real worm does much more.</li>
+<li><strong>Not every Bob can do it.</strong> 75 of 96 managed everything alone. In my secret worlds it was 42 of 72.</li>
+<li><strong>It has a price.</strong> This Bob finds 36% fewer apples in Snake than my main Bob. So he is a second Bob for
+now, and the main one stays.</li>
+</ul>
+
+<h2>What comes next</h2>
+<p>I want one Bob who is good at both. I have a candidate, and he is being tested now.</p>
+<p>Then comes the question I care about most. Can a small brain like this grow into something bigger over many
+generations, inside one world, the way life on Earth did? I don\u2019t know. I am starting to build that world.</p>
+"""},
         {"slug": "what-im-building", "date": "2026-12-22",
          "title": "What I\u2019m building, and why",
          "summary": "I tried to grow a civilization from nature alone. The people survived, but they never built on "
@@ -786,7 +864,8 @@ with nobody writing the answers in.</p>
 <ul class="honest">
 <li><strong>Worm.</strong> Follow a smell, keep away from heat, feel your own body, learn from your own mistakes. This
 is the step Bob is on, and he has not finished it. I let him play Snake with no eyes, only smell, heat and a feeling of
-how his own body is bent. <a href="without-eyes.html">The answer was too close to call</a>.</li>
+how his own body is bent. <a href="without-eyes.html">The answer was too close to call</a>. <strong>Added 27 December:</strong> he has now <a
+href="worm-exam.html">passed an exam on smell</a>. Heat and the feeling of his own body were not in it.</li>
 <li><strong>Insect.</strong> Put several senses together. Find the way. Remember places. Keep going for a long time
 with no help.</li>
 <li><strong>Mouse.</strong> Plan around things in the way. Explore because you are curious. Learn by watching others.
@@ -840,6 +919,8 @@ say it was his nose.</p>
 ago, notice whether it got stronger, and connect that to the turn you just made. Maybe Bob needs more practice. Maybe
 this brain can\u2019t do it yet. This test can\u2019t tell those two apart.</p>
 <p>Next I want to give him his eyes back and keep the nose, to see if he can use two senses together.</p>
+<p><strong>Added 27 December:</strong> with a changed brain and a harder exam, new Bobs do find food by smell. <a
+href="worm-exam.html">Bob passed his worm exam</a>.</p>
 """},
         {"slug": "walls-are-bad", "date": "2026-12-22",
          "title": "Nobody told Bob that walls are bad",
