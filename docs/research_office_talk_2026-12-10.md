@@ -1,4 +1,4 @@
-# Talking points for Dr. Pollard (10 Dec 2026) — about 5 minutes, then conversation
+# Talking points for the college research office (10 Dec 2026) — about 5 minutes, then conversation
 
 Say it in your own words. Bold = the line to remember.
 

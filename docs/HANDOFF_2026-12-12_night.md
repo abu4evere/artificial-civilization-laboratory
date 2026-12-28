@@ -117,7 +117,7 @@ also ALL PASS on Oracle and Google), `analyse_v220.py` (frozen), `run_main.sh`, 
 - Add V2-20's result to Chapter 25 when it is final (their words only where they said them).
 
 ## 6. People and outside
-- **Dr. Odaelys Pollard** (the college's Director of Research) introduced the creator to Professors Azhar and Tang for spring
+- **The college's Director of Research** introduced the creator to two professors for spring
   research. A reply was drafted in chat on 10 Dec; the creator said they'd send it later. Ask whether they did.
 - Compute after the credits: the PC, the second PC (`selim@100.97.127.29`, low priority; Celtale uses it), maybe
   college machines (memory note `user-student-compute`).

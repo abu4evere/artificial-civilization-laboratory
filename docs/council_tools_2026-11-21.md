@@ -33,7 +33,7 @@ Both answers were read in full. The specific claims were checked against the sou
     and greedy baselines;
   - prioritized sweeping (Moore and Atkeson 1993) and Dyna before world models;
   - tools: pytest, Ruff, uv, joblib, MLflow later, OSF for preregistrations;
-  - named Dr. Odaelys Pollard (the college's Director of Research).
+  - named the college's Director of Research.
 - **Gemini:**
   - the **successor representation** (Dayan; Gershman, Momennejad, Daw) as the best upgrade for detours: it separates
     the map's layout from where rewards are;
@@ -44,7 +44,7 @@ Both answers were read in full. The specific claims were checked against the sou
 - **Checked (web, 21 Nov):**
   - **The college's Foundation Fund:** $1,500 for one semester, 100 hours, faculty-mentored, 30 students a year (the college's website).
     GPT was right; Gemini's $1,000 was wrong.
-  - **Dr. Odaelys Pollard** is the college's Director of Research; Ayat Agha coordinates CRSP and the
+  - The college's research office coordinates CRSP and the
     Foundation Fund (the college's website, Student Research Opportunities).
   - **Oracle Always Free A1** was cut from 4 OCPU / 24 GB to 2 OCPU / 12 GB on 15 June 2026 (InfoQ, July 2026;
     Oracle's documentation). GPT was right, Gemini out of date, and so was the assistant's earlier advice. The
@@ -54,7 +54,7 @@ Both answers were read in full. The specific claims were checked against the sou
     (`D:\mindlab\workbench\W3p\explore\numba_mv.py`, run in a separate environment).
 
 ## The assistant's shortlist (the creator decides)
-1. **The creator:** contact the college's Office of Research (Dr. Pollard) about a faculty mentor. One mentor opens:
+1. **The creator:** contact the college's Office of Research about a faculty mentor. One mentor opens:
    - the Foundation Fund (Spring 2027);
    - CRSP;
    - NSF ACCESS;
