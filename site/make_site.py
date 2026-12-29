@@ -22,7 +22,7 @@ GITHUB = f"https://github.com/abu4evere/{REPO}"
 AMAZON = "https://www.amazon.com/dp/B0HNVKRLFL"
 GOOGLE_PLAY = "https://play.google.com/store/books/details?id=R10gEgAAQBAJ"
 ORCID = "https://orcid.org/0009-0005-9088-1546"
-ABOUT_CHANGED = "2026-12-24T15:01:20-05:00"  # when the text of the About page last changed; Google wants the time and time zone too, a bare date is "invalid"
+ABOUT_CHANGED = "2026-12-29T11:36:00-05:00"  # when the text of the About page last changed; Google wants the time and time zone too, a bare date is "invalid"
 NAME = "Artificial Civilization Laboratory (ACL)"
 AUTHOR = "Abdurashid Khudoyberdiev"
 # The same name in the spellings people use (the creator's passport, emails and introductions differ)
@@ -31,7 +31,7 @@ AUTHOR_ALT = ["Abdurashid Khudayberdiyev", "Abdurashid Khudoyberdiyev", "Abduras
 MINDLAB = "https://github.com/abu4evere/mindlab-brain"
 CRADLE = "https://github.com/abu4evere/cradle"
 TODAY = date.today().isoformat()
-NOW_DATE = "2026-12-27"  # the day the "What I'm working on now" text was last changed: set by hand, it is not the day of the build
+NOW_DATE = "2026-12-29"  # the day the "What I'm working on now" text was last changed: set by hand, it is not the day of the build
 # about.html is a real page again (11 Dec 2026); the others stay tiny redirects so shared links do not break
 OLD_PAGES = ["book.html", "method.html", "faq.html",
              "findings/why-inventions-disappear.html", "findings/why-small-worlds-die-out.html"]
@@ -221,14 +221,15 @@ mine.</p>
 <section class="me-sec">
 <h2>What I'm working on now</h2>
 <ul class="now">
-<li><strong>Bob passed his worm exam.</strong> With no eyes, only a nose, he finds food, learns which smell is bad, and still
-knows it after living somewhere else. There is a price: he finds fewer apples in Snake. <a href="notes/worm-exam.html">The
-story</a>.</li>
-<li><strong>One Bob who can do both.</strong> Right now one Bob is better with his nose and another is better at Snake. I'm
-testing one who may be good at both.</li>
-<li><strong>Growing in one world.</strong> Can a small brain become a bigger one over many generations, the way life on Earth
-did? I'm building the first small land for it. When Bob eats a fruit there, its seed falls where he goes. In an early look, he
-left the bad fruit alone and almost only good plants were left in the end. Nobody told him to do that.</li>
+<li><strong>The brains grew, where growing was free.</strong> Bobs lived, had children and died in small lands for about 85 generations. A child gets
+how its parent's brain is built, with small changes, and nothing the parent knew. Nobody picked the winners. Where a bigger
+brain cost nothing, brains became about 2.6 times as big, more than luck alone would make them. Where it cost a lot of food,
+they shrank. This is an early look. Now I'm testing the important part: does the bigger brain also live better?</li>
+<li><strong>When Bob needs nothing, he wants nothing.</strong> I made a copy of his land where he is always full. He looked for
+nobody, had no favorite place, and went round in small circles. So what makes a mind want something when it needs nothing?
+That is my question right now.</li>
+<li><strong>Two Bobs, one hard fruit.</strong> Some fruits are too hard for one Bob alone. Sometimes two of them opened one
+together, but I found no sign that they learned to use each other. They just stood at the same tree.</li>
 </ul>
 <p class="updated">Updated {nice(NOW_DATE)}</p>
 </section>
@@ -478,7 +479,12 @@ stuck and survived 81% of his lives. Now the longer he hasn't tried something, t
 survives 97% (<a href="{MINDLAB}/blob/master/portable/studies/curiosity_wake/findings.md">the test</a>). But random presses
 still survive every life, and I see no sign yet that he learns the new jobs any better.</li>
 <li><strong>Be good at everything with one brain.</strong> The Bob who passed the worm exam finds 36% fewer apples in Snake than
-my main Bob. I'm testing one who may do both.</li>
+my main Bob. I tried one who might do both, and he came out a little worse in two things. So there are still two.</li>
+<li><strong>Want something when he needs nothing.</strong> In a land where he is always full, he looks for nobody, has no
+favorite place and goes round in small circles (<a href="{MINDLAB}/blob/master/design/portable_brain/stays_full_v1.md">the
+record</a>).</li>
+<li><strong>Use another Bob.</strong> Some fruits are too hard for one body. Two Bobs do open them together sometimes, but
+nothing shows that they learned it (<a href="{MINDLAB}/blob/master/design/portable_brain/new_acl_v1.md">the record</a>).</li>
 <li><strong>Keep all he learned.</strong> After his first trip to another world my main Bob has about half of his Snake skill
 left. He gets it back quickly, but he does lose it.</li>
 <li><strong>Survive in Crafter.</strong> In this small Minecraft-like game every Bob lives only a little longer than random moves.
@@ -512,9 +518,11 @@ than 250 pre-registered studies.</p>
 
 <aside class="callout next">
 <h2>Next</h2>
-<p>First, one Bob who is good with his nose and at Snake. Then children: many Bobs in one land, where food is limited, a
-child costs food, and a bigger brain costs energy. A child gets the way its parent's brain is built, with small random
-changes, but not what the parent learned. Can a small brain grow that way? I don't know yet. One day, a real robot body.</p>
+<p>Children. Many Bobs now live in one land, where food is limited, a child costs food, and a bigger brain costs energy. A
+child gets the way its parent's brain is built, with small random changes, but not what the parent learned. In a first long
+look, about 85 generations, brains became about 2.6 times as big where a bigger brain cost nothing, and shrank where it cost
+a lot of food (<a href="{MINDLAB}/blob/master/design/portable_brain/long_look_v1.md">the record</a>). Do the bigger ones also
+live better? I'm testing that now. One day, a real robot body.</p>
 </aside>
 
 <p class="links"><a href="notes/">Notes from the lab</a> · <a href="{MINDLAB}">Mind Lab code and every study record</a>
@@ -539,7 +547,7 @@ nothing but simple laws of nature, with no answers written in.</p>
 <h2>Projects</h2>
 <ul>
 <li><strong><a href="acl.html">Artificial Civilization Laboratory (ACL)</a></strong>: a world of early people where only
-nature is programmed. About 190 pre-registered studies so far.</li>
+nature is programmed. About 190 studies so far, 151 of them with a plan frozen before the run.</li>
 <li><strong><a href="bob.html">Mind Lab</a></strong>: building Bob, a small neural brain that learns only from its own
 life, one ability at a time.</li>
 <li><strong><a href="{CRADLE}">Cradle</a></strong>: can a learning child keep up with an ordinary life among AI

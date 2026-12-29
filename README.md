@@ -15,8 +15,8 @@ hunger, cold, fear, love, grief, curiosity and memory. Stone can be struck, wood
 list of inventions, no reward for being clever, no script. Whatever they come to make, believe or pass on, they find for
 themselves, or it never exists.
 
-Then I measure what happens, with the rigour of a lab: every experiment's predictions are written down and locked
-before it runs, every world replays bit for bit, and every wrong guess stays in the record.
+Then I measure what happens, with the rigour of a lab: the main experiments' predictions are written down and locked
+before they run, every world replays bit for bit, and every wrong guess stays in the record.
 
 ## What happened in their worlds
 
@@ -36,7 +36,8 @@ before it runs, every world replays bit for bit, and every wrong guess stays in 
 | What decides whether a small world survives? | **How far people can see.** Halve sight: 49 of 64 worlds die; double it: 8. | [SA1](experiments/SA1_sensitivity/findings.md) |
 | Where does cumulative culture break? | **At the first hand-over.** About 1 useful invention in 10 is ever learned by anyone else. | [CA1](experiments/CA1_chain_audit/findings.md), [CA2](experiments/CA2_teaching_gates/findings.md), [CA3](experiments/CA3_opportunity/findings.md) |
 
-Website: **[khudoyberdiev.com](https://khudoyberdiev.com/)**. All of ACL's studies (about 190), with their predictions and results: [`experiments/INDEX.md`](experiments/INDEX.md).
+Website: **[khudoyberdiev.com](https://khudoyberdiev.com/)**. All of ACL's studies (about 190 entries, 151 of them with a plan
+frozen before the run): [`experiments/INDEX.md`](experiments/INDEX.md).
 
 ## Since November 2026: building the mind
 
@@ -45,11 +46,18 @@ a mind is being built from scratch in a workshop called **Mind Lab**. I call him
 ten thousand numbers, no language model) that learns only from his own life. Only his body's feelings and curiosity are
 built in, and one shared core moves from body to body.
 
-- **Snake:** 7.83 apples per life. Before a bug fix he got 0.85; random moves get about 0.3.
-- **3D Snake:** the brains tested reach an apple in 42-55% of lives; random moves in 3-4%. Practice in flat Snake did not
-  clearly help, but having lived in another world did, by 7 points on the harder boards.
-- **Button World: random presses still beat him.** They survive every life; Bob about 80%. The cause is not known yet
-  ([record](https://github.com/abu4evere/mindlab-brain/blob/master/portable/studies/random_floor/findings.md)).
+- **He comes home and lives better.** In a test with 720 new Bobs, planned before the first one was born, he lives 164 steps
+  a life in Snake after trips to another world; the Bob before him lived 122. About half of his skill is left after the
+  first trip ([record](https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/findings_who_lives_best.md)).
+- **He can find food without eyes.** A second Bob with only a nose scored 83 of 100 before living elsewhere and 74 after
+  (0 is guessing).
+- **Button World: he survives 97% of lives, and random presses survive all of them.** So this is no sign of skill
+  ([record](https://github.com/abu4evere/mindlab-brain/blob/master/portable/studies/curiosity_wake/findings.md)).
+- **When he needs nothing, he wants nothing.** In a land where he is always full he seeks nobody and goes round in small
+  circles ([record](https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/stays_full_v1.md)).
+- **Can a brain grow over generations?** After about 85 generations brains were 2.6 times as big where a bigger brain costs
+  nothing, more than luck alone makes them, and a third smaller where it costs a lot of food. An early look
+  ([record](https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/long_look_v1.md)).
 
 **The first Bob (November to mid-December 2026) had hidden help.** An
 [audit on 18 December](https://github.com/abu4evere/mindlab-brain/blob/master/AUDIT_meanings_2026-12-18.md), and a
@@ -70,8 +78,8 @@ were built, what their people did, and every mistake along the way.
 ## Run a world yourself
 
 ```bash
-git clone https://github.com/abu4evere/simulated-world.git
-cd simulated-world
+git clone https://github.com/abu4evere/artificial-civilization-laboratory.git
+cd artificial-civilization-laboratory
 python -m acl watch
 ```
 
@@ -79,7 +87,7 @@ Pure Python, no dependencies. A world opens in your browser: click anyone to fol
 
 ## How it stays honest
 
-- **Predictions first.** Each experiment's plan and guesses are committed and git-tagged before any code or data.
+- **Predictions first.** Each main experiment's plan and guesses are committed and git-tagged before any code or data.
 - **Controls and replication.** Changes are compared on identical worlds, with "sham" worlds to show what chance alone
   does, and findings are re-checked on worlds nobody has looked at.
 - **Measurement never touches the world.** Every observer is proven read-only: the world ends identical with and without it.
