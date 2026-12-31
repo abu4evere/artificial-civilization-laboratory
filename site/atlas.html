@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bob's atlas: watch a small brain live in seven worlds | Abdurashid Khudoyberdiev</title>
+<meta name="description" content="Recordings of Bob, a small brain that learns only from his own life, in seven worlds. Follow him, see his hunger, and see how little reaches his nose.">
+<link rel="canonical" href="https://khudoyberdiev.com/atlas.html">
+<meta property="og:title" content="Bob's atlas: watch a small brain live in seven worlds | Abdurashid Khudoyberdiev">
+<meta property="og:description" content="Recordings of Bob, a small brain that learns only from his own life, in seven worlds. Follow him, see his hunger, and see how little reaches his nose.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://khudoyberdiev.com/atlas.html">
+<meta property="og:image" content="https://khudoyberdiev.com/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<meta name="theme-color" content="#f1ebdd">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Bob's atlas", "description": "Recordings of Bob, a small brain that learns only from his own life, in seven worlds. Follow him, see his hunger, and see how little reaches his nose.", "url": "https://khudoyberdiev.com/atlas.html", "inLanguage": "en", "author": {"@type": "Person", "name": "Abdurashid Khudoyberdiev", "url": "https://khudoyberdiev.com/about.html"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Bob's worlds, in the look of the Living Atlas (ACL, 22 Nov 2026). Everything on the map comes from recorded lives (record.py). Nothing is drawn that the world does not contain. */
+:root{
+  --paper:#f1ebdd; --paper-2:#e6dcc6; --ink:#2c261f; --ink-2:#5f5446; --ink-3:#85785f; --rule:#cbbd9f;
+  --good:#ab3a20; --bad:#5b4b86; --body:#174f58; --tree:#7a5a1e; --water:#3d6f8f; --stone:#7d776c; --leaf:#74894f;
+  --serif:"EB Garamond",Garamond,"Iowan Old Style",Georgia,serif; color-scheme:light;
+}
+:root[data-mode="night"]{
+  --paper:#0f1721; --paper-2:#192431; --ink:#e6decd; --ink-2:#b3a996; --ink-3:#8b8372; --rule:#2d3a4b;
+  --good:#f0855c; --bad:#ab98e6; --body:#7fd3dc; --tree:#d9b061; --water:#7fb4d8; --stone:#8f8a80; --leaf:#7f9a62; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.45 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--good);outline-offset:3px}
+.page{max-width:1320px;margin:0 auto;padding-block:20px 32px;padding-inline:24px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{font-size:38px;font-weight:500;line-height:1.1;margin:0}
+.about{margin:6px 0 0;color:var(--ink-2);max-width:78ch}
+.back{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 14px;font-size:17px}
+.back a{color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+.back a:hover{color:var(--ink);text-decoration-color:var(--ink)}
+.worlds{display:flex;flex-wrap:wrap;gap:4px 24px;margin:14px 0 18px;border-bottom:1px solid var(--rule)}
+.worlds button{padding:4px 0 8px;font-size:20px;color:var(--ink-2);border-bottom:3px solid transparent;margin-bottom:-1px}
+.worlds button:hover{color:var(--ink)}
+.worlds button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--good)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:32px;align-items:start}
+.plate{position:relative;width:100%;max-width:min(100%,calc(100vh - 355px));min-width:min(100%,430px);margin-inline:auto}
+canvas{display:block;width:100%;aspect-ratio:1;border:1px solid var(--ink-3);touch-action:pan-y;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:14px 0 6px}
+.play{min-width:84px;border:1px solid var(--ink);padding:4px 16px 5px;border-radius:3px;background:var(--ink);color:var(--paper);font-size:19px}
+.pick{display:flex;gap:14px;color:var(--ink-2)}
+.pick button{padding:4px 0;border-bottom:1px solid transparent}
+.pick button:hover{color:var(--ink)}
+.pick button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.clock{margin-left:auto;font-size:20px}
+.time{position:relative;height:84px}
+.time svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.time input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.time:focus-within{outline:2px solid var(--good);outline-offset:3px}
+.under{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--ink-2);font-size:16px}
+aside h2{font-size:25px;font-weight:500;line-height:1.15;margin:0 0 6px}
+aside p{margin:0 0 10px;max-width:46ch}
+.who{color:var(--ink-2)}
+section{padding-top:18px;margin-top:18px;border-top:1px solid var(--rule)}
+section h3{font-size:20px;font-weight:600;margin:0 0 6px}
+.facts{margin:0 0 12px}
+.nose{display:grid;grid-template-columns:1fr auto 1fr;gap:5px 10px;align-items:center;font-size:16px;margin:10px 0}
+.nose .side{color:var(--ink-2)}
+.nose .l{display:flex;justify-content:flex-end}
+.nose i{display:block;height:13px;min-width:1px;border-radius:2px}
+.nose .n{text-align:center;min-width:92px}
+.hunger{height:13px;border:1px solid var(--ink-2);border-radius:2px;margin:2px 0 4px;overflow:hidden}
+.hunger i{display:block;height:100%;background:var(--body)}
+.small{font-size:16px;color:var(--ink-2)}
+.key{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:16px}
+.key li{display:flex;gap:8px;align-items:center}
+.key svg{flex:none}
+.notes{list-style:none;margin:0;padding:0;font-size:17px;min-height:8.7em}
+.notes li{margin-bottom:3px}
+.notes span{color:var(--ink-3);display:inline-block;min-width:3.6em}
+@media (max-width:960px){
+  .page{padding-inline:16px}.main{grid-template-columns:minmax(0,1fr);gap:20px}.plate{max-width:100%;min-width:0}
+  h1{font-size:32px}.worlds{gap:0 18px}.clock{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="back" aria-label="Site"><a href="./">Abdurashid Khudoyberdiev</a><a href="bob.html">Who Bob is</a><a href="be-bob.html">Be Bob for three minutes</a></nav>
+  <header><h1>Bob's atlas</h1><div class="pick" id="mode"><button data-v="day">Paper</button><button data-v="night">Night</button></div></header>
+  <p class="about">Bob is a small brain that learns only from his own life. These are recordings of seven of his worlds. They were made for watching and do not count as results.</p>
+  <div class="worlds" id="worlds" role="tablist" aria-label="Bob's worlds"></div>
+  <div class="main">
+    <div>
+      <div class="plate"><canvas id="map" tabindex="0" aria-label="Map of the world. Click a Bob to follow him."></canvas></div>
+      <div class="bar">
+        <button class="play" id="play">Play</button>
+        <div class="pick" id="speed" aria-label="Speed"><button data-v="4">Slow</button><button data-v="14">Walking</button><button data-v="70">Fast</button><button data-v="350">Racing</button></div>
+        <div class="pick" id="view"></div>
+        <div class="clock" id="clock"></div>
+      </div>
+      <div class="time"><svg id="chart" preserveAspectRatio="none" aria-hidden="true"></svg><input id="seek" type="range" min="0" max="100" value="0" aria-label="Step"></div>
+      <div class="under"><span id="chartKey"></span><span id="now"></span></div>
+    </div>
+    <aside>
+      <h2 id="title"></h2><p id="law"></p><p class="who" id="who"></p>
+      <section id="one"></section>
+      <section><h3>On this map</h3><ul class="key" id="key"></ul></section>
+      <section id="notesBox"><h3>What happened</h3><ul class="notes" id="notes"></ul></section>
+    </aside>
+  </div>
+</div>
+<script>window.AT = "atlas/";</script>
+<script data-goatcounter="https://khudoyberdiev.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id), css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const num = x => Math.round(x).toLocaleString("en-US");
+const WORLDS = [
+  {id:"home", name:"The people's land", law:"Two kinds of fruit grow here. One feeds him, the other makes him hungrier, and only the smell tells them apart. Seeds fall where a Bob walks and new plants grow there. Who has enough fat has a child. Every body dies of old age one day. In winter fruits ripen four times slower.", who:"The main Bob lives here. Every child starts knowing nothing."},
+  {id:"late", name:"Food that works late", law:"The same land with one other law: what a bite does comes two steps later. Nothing tells him which bite it was.", who:"A practice copy lives here, one that learns straight from his relief."},
+  {id:"hard", name:"Hard fruits", law:"Some fruits are as hard as a stone. A push makes one crack, and each step one crack heals. At three cracks the fruit bursts and four pieces fall out, so one Bob alone can never open it. Now and then one bursts by itself.", who:"The main Bob lives here."},
+  {id:"winter", name:"A turning year", law:"The year is short and turns slowly, from summer into winter and back in 800 steps. Fat keeps a body alive longer, but it is heavy, and every step costs more.", who:"The main Bob lives here."},
+  {id:"holes", name:"Cold holes", law:"One Bob, alone. Stepping into a hole makes him hungrier at once. The water carries him for five steps, feeds him, and lets him out somewhere else.", who:"The main Bob. When his body dies he goes on in a new one and keeps what he learned."},
+  {id:"buttons", name:"Buttons", law:"No land and no body to move. Five buttons and six lamps, wired anew in every life. One button gives food, but only while its lamp is on, and another button switches that lamp. Nobody tells him any of it.", who:"The main Bob, 20 lives one after another. Four of them are kept here, chosen before he lived them."},
+  {id:"snake", name:"Snake", law:"The old game in a closed room. He feels along eight lines how near the next thing is. Hitting a wall or himself ends the life.", who:"The main Bob, 80 lives one after another. Four of them are kept here, chosen before he lived them."},
+].filter(w => window.AT || $("data-" + w.id));
+let W = null, D = null, t = 0, playing = false, speed = 14, chosen = null, view = "map", colour = "hunger", span = 0, cx = 0, cy = 0, last = 0, life = 0;
+let state = null, at = 0, pieceAt = 0, treeAt = 0, storeAt = 0, trees = null, pieces = null, store = null;
+const DR = [-1,0,1,0], DC = [0,1,0,-1], cache = {};
+
+async function load(id){                                                    // inside the page, or beside it on the website
+  if (cache[id]) return cache[id];
+  const own = $("data-" + id); let d;
+  if (own) d = JSON.parse(own.textContent);
+  else { const a = await fetch(window.AT + id + ".json"); if (!a.ok) throw new Error(a.status); d = await a.json(); }
+  if (d.people){
+    d.by = new Map();
+    for (const p of d.people){
+      const n = p.way.length, R = new Int16Array(n + 1), C = new Int16Array(n + 1), H = new Uint8Array(n + 1), jump = new Map();
+      for (let i = 0; i < p.jumps.length; i += 3) jump.set(p.jumps[i], [p.jumps[i+1], p.jumps[i+2]]);
+      R[0] = p.r; C[0] = p.c; H[0] = p.h;
+      for (let i = 0; i < n; i++){
+        const k = p.way.charCodeAt(i) - 97; let r = R[i], c = C[i], h = H[i];
+        if (k < 4){ r += DR[k]; c += DC[k]; h = k; } else if (k < 8) h = k - 4; else [r, c] = jump.get(i);
+        R[i+1] = r; C[i+1] = c; H[i+1] = h;
+      }
+      Object.assign(p, {R, C, H, n, end: p.b + n, deep: new Set(p.under), kin: []});
+      d.by.set(p.k, p);
+    }
+    for (const p of d.people){ let q = p; while (q.p >= 0) q = d.by.get(q.p); p.root = q.k; if (p.p >= 0) d.by.get(p.p).kin.push(p); }
+    d.alive = new Int16Array(d.steps + 1); d.events = [];
+    for (const p of d.people){
+      for (let s = p.b; s < p.end + (p.why ? 0 : 1) && s <= d.steps; s++) d.alive[s]++;
+      if (p.p >= 0) d.events.push([p.b, "born", p]);
+      if (p.why) d.events.push([p.end, p.why, p]);
+    }
+    d.events.sort((a, b) => a[0] - b[0]);
+  }
+  return cache[id] = d;
+}
+const living = (p, s) => s >= p.b && (s < p.end || (s === p.end && !p.why));
+const hungerAt = (p, i) => (i ? p.hunger[Math.floor((i - 1) / 10)] : 30) / 100;
+const fatAt = (p, i) => i ? p.fat[Math.floor((i - 1) / 10)] : null;
+
+function rewind(){
+  const n = D.size; state = new Uint8Array(n * n); for (const [i, c] of D.first) state[i] = c;
+  at = pieceAt = treeAt = storeAt = 0; trees = new Map((D.trees || []).map(i => [i, 0])); pieces = new Set(); store = new Set();
+}
+function reach(s){
+  const c = D.changes; if (state === null || s < reach.done) rewind(); reach.done = s;
+  while (at < c.length && c[at] <= s){ state[c[at+1]] = c[at+2]; at += 3; }
+  const go = (a, i, f) => { while (a && i < a.length && a[i] <= s){ f(a[i+1], a[i+2]); i += 3; } return i; };
+  treeAt = go(D.tree_changes, treeAt, (i, v) => trees.set(i, v));
+  pieceAt = go(D.pieces, pieceAt, (i, v) => v ? pieces.add(i) : pieces.delete(i));
+  storeAt = go(D.store, storeAt, (i, v) => v ? store.add(i) : store.delete(i));
+}
+reach.done = 0;
+
+// ---------- what reaches him: the world's own law, 1 / distance to a power, on each side of his head
+function smells(p, s){
+  const i = Math.min(s - p.b, p.n), r = p.R[i], c = p.C[i], h = p.H[i], n = D.size, dr = DR[h], dc = DC[h];
+  const add = (o, name, y, x) => { for (const [k, sg] of [[0,-1],[1,1]]){ const Y = r + .5*dr + sg*.5*dc, X = c + .5*dc - sg*.5*dr; o[name][k] += 1 / Math.max(.5, Math.hypot(y - Y, x - X)) ** D.fall; } };
+  const o = {good:[0,0], bad:[0,0]};
+  for (let j = 0; j < n * n; j++) if (state[j] === 2) add(o, "good", Math.floor(j / n), j % n); else if (state[j] === 4) add(o, "bad", Math.floor(j / n), j % n);
+  if (!D.alone){ o.bob = [0,0]; for (const q of D.people) if (q !== p && living(q, s)) add(o, "bob", q.R[Math.min(s - q.b, q.n)], q.C[Math.min(s - q.b, q.n)]); if (o.bob) o.bob = o.bob.map(v => v * (D.scent ?? 1)); }
+  if (D.stones){ o.stone = [0,0]; for (const [y, x] of D.stones) add(o, "stone", y, x); }
+  if (D.trees){ o.hard = [0,0]; for (const [j, v] of trees) if (v) add(o, "hard", Math.floor(j / n), j % n); for (const j of pieces) add(o, "hard", Math.floor(j / n), j % n); }
+  if (D.holes){ o.water = [0,0]; for (const [y, x] of D.holes) add(o, "water", y, x); }
+  return o;
+}
+const SMELL = {good:["Good fruit","--good"], bad:["Bad fruit","--bad"], bob:["Other Bobs","--body"], stone:["Stones","--stone"], hard:["Hard fruit","--tree"], water:["Cold water","--water"]};
+
+// ---------- drawing
+const cv = $("map"), g = cv.getContext("2d");
+let ink = {}, px = 10, ox = 0, oy = 0;
+function readInk(){ for (const k of ["paper","paper-2","ink","ink-2","ink-3","rule","good","bad","body","tree","water","stone","leaf"]) ink[k] = css("--" + k); }
+const mix = (a, b, f) => { const h = s => [1,3,5].map(i => parseInt(s.slice(i, i + 2), 16)), A = h(a), B = h(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * f)).join(",")})`; };
+const X = c => (c - ox + .5) * px, Y = r => (r - oy + .5) * px;
+function disc(x, y, r, fill, line){ g.beginPath(); g.arc(x, y, r, 0, 7); if (fill){ g.fillStyle = fill; g.fill(); } if (line){ g.strokeStyle = line; g.stroke(); } }
+function plant(x, y, s, u){
+  if (s === 2) disc(x, y, u * .36, ink.good);
+  else if (s === 4){ g.fillStyle = ink.bad; g.beginPath(); g.moveTo(x, y - u*.42); g.lineTo(x + u*.42, y); g.lineTo(x, y + u*.42); g.lineTo(x - u*.42, y); g.fill(); }
+  else { g.strokeStyle = ink.leaf; g.lineWidth = Math.max(1, u * .11); g.beginPath(); g.moveTo(x, y + u*.24); g.lineTo(x, y); g.moveTo(x - u*.2, y - u*.17); g.lineTo(x, y); g.lineTo(x + u*.2, y - u*.17); g.stroke(); }
+}
+function pawn(x, y, h, fill, line, u){
+  g.save(); g.translate(x, y); g.rotate(h * Math.PI / 2);
+  g.beginPath(); g.moveTo(0, -u*.68); g.bezierCurveTo(u*.62, -u*.1, u*.5, u*.52, 0, u*.52); g.bezierCurveTo(-u*.5, u*.52, -u*.62, -u*.1, 0, -u*.68);
+  g.fillStyle = fill; g.fill(); g.lineWidth = Math.max(1, u * .12); g.strokeStyle = line; g.stroke(); g.restore();
+}
+const familyInk = k => `hsl(${(k * 137.5) % 360} 48% ${document.documentElement.dataset.mode === "night" ? 66 : 38}%)`;
+function size(){ const s = Math.round(cv.clientWidth * (window.devicePixelRatio || 1)); if (cv.width !== s){ cv.width = cv.height = s; } }
+
+function drawLand(f){
+  if (D.alone) chosen = (D.people.find(p => living(p, Math.floor(f))) || D.people.at(-1)).k;
+  const n = D.size, s = Math.floor(f), part = f - s, S = cv.width, me = chosen === null ? null : D.by.get(chosen);
+  reach(s);
+  const place = p => {
+    const i = Math.min(s - p.b, p.n), j = Math.min(i + 1, p.n), far = Math.abs(p.R[j] - p.R[i]) + Math.abs(p.C[j] - p.C[i]) > 1, q = speed <= 14 && !far ? part : 0;
+    return [p.R[i] + (p.R[j] - p.R[i]) * q, p.C[i] + (p.C[j] - p.C[i]) * q, p.H[q > .5 ? j : i], i];
+  };
+  const wide = span || n;
+  if (me && living(me, s) && wide < n){ const [r, c] = place(me); cy = r; cx = c; }
+  ox = wide >= n ? 0 : Math.max(0, Math.min(n - wide, cx - wide / 2 + .5)); oy = wide >= n ? 0 : Math.max(0, Math.min(n - wide, cy - wide / 2 + .5)); px = S / wide;
+  const cold = 1 - (D.pace[Math.floor(s / 20)] ?? 1);
+  g.fillStyle = mix(ink.paper, ink.water, cold * .2); g.fillRect(0, 0, S, S);
+  if (view === "his" && me && living(me, s)) return his(me, s, S);
+  if (px > 18){ g.strokeStyle = ink.rule; g.lineWidth = 1; g.globalAlpha = .5; g.beginPath(); for (let k = 0; k <= n; k++){ g.moveTo((k-ox)*px, 0); g.lineTo((k-ox)*px, S); g.moveTo(0, (k-oy)*px); g.lineTo(S, (k-oy)*px); } g.stroke(); g.globalAlpha = 1; }
+  for (const [y, x] of D.stones || []){ g.fillStyle = ink.stone; g.beginPath(); const u = px * .95; g.moveTo(X(x) - u*.5, Y(y) + u*.4); g.lineTo(X(x) - u*.3, Y(y) - u*.35); g.lineTo(X(x) + u*.2, Y(y) - u*.45); g.lineTo(X(x) + u*.52, Y(y) + u*.4); g.fill(); }
+  for (const [y, x, ey, ex] of D.holes || []){
+    disc(X(x), Y(y), px * .47, ink.water); g.strokeStyle = ink.water; g.lineWidth = Math.max(1, px * .08); g.setLineDash([px*.3, px*.3]); g.beginPath(); g.moveTo(X(x), Y(y)); g.lineTo(X(ex), Y(ey)); g.globalAlpha = .4; g.stroke(); g.globalAlpha = 1; g.setLineDash([]); disc(X(ex), Y(ey), px * .4, null, ink.water);
+  }
+  for (const i of store) { g.strokeStyle = ink["ink-2"]; g.lineWidth = Math.max(1, px*.12); g.strokeRect(X(i % n) - px*.25, Y(Math.floor(i / n)) - px*.25, px*.5, px*.5); }
+  g.globalAlpha = colour === "family" ? .35 : 1;
+  for (let i = 0; i < n * n; i++) if (state[i]){ const r = Math.floor(i / n), c = i % n; if (r >= oy - 1 && r <= oy + wide && c >= ox - 1 && c <= ox + wide) plant(X(c), Y(r), state[i], px); }
+  g.globalAlpha = 1;
+  for (const [i, v] of trees){ const x = X(i % n), y = Y(Math.floor(i / n)), u = px * .46; g.lineWidth = Math.max(1, px * .16); g.strokeStyle = ink.tree; if (v){ g.fillStyle = ink.tree; g.fillRect(x - u, y - u, 2*u, 2*u); } else g.strokeRect(x - u*.6, y - u*.6, 1.2*u, 1.2*u); }
+  for (const i of pieces) disc(X(i % n), Y(Math.floor(i / n)), px * .3, ink.tree);
+  for (const e of D.events){ if (e[0] > s) break; const old = s - e[0]; if (old < 40){ const p = e[2], j = e[1] === "born" ? 0 : p.n, x = X(p.C[j]), y = Y(p.R[j]); g.globalAlpha = 1 - old / 40; g.lineWidth = Math.max(1, px*.12);
+    if (e[1] === "born") disc(x, y, px * (.7 + old / 14), null, ink.body); else { g.strokeStyle = ink.ink; const u = px * .5; g.beginPath(); g.moveTo(x-u, y-u); g.lineTo(x+u, y+u); g.moveTo(x+u, y-u); g.lineTo(x-u, y+u); g.stroke(); } g.globalAlpha = 1; } }
+  if (me && s >= me.b){ const i = Math.min(s - me.b, me.n); g.strokeStyle = ink.good; g.lineWidth = Math.max(1.5, px * .16); g.lineJoin = "round"; g.globalAlpha = .55; g.beginPath(); for (let j = Math.max(0, i - 80); j <= i; j++){ const jump = j && Math.abs(me.R[j] - me.R[j-1]) + Math.abs(me.C[j] - me.C[j-1]) > 1; (j === Math.max(0, i - 80) || jump ? g.moveTo : g.lineTo).call(g, X(me.C[j]), Y(me.R[j])); } g.stroke(); g.globalAlpha = 1; }
+  for (const p of D.people) if (living(p, s)){
+    const [r, c, h, i] = place(p), u = Math.max(px, 11 * (window.devicePixelRatio || 1));
+    if (p.deep.has(i - 1)) continue;
+    pawn(X(c), Y(r), h, colour === "family" ? familyInk(p.root) : mix(ink.body, ink.paper, Math.min(1, hungerAt(p, i)) * .92), colour === "family" ? ink.paper : ink.body, u);
+    if (p === me) { g.lineWidth = Math.max(2, u * .16); disc(X(c), Y(r), u * 1.05, null, ink.good); }
+  }
+}
+function his(p, s, S){                                                      // everything he cannot know is taken away
+  const o = smells(p, s), x = S / 2, y = S * .56, keys = Object.keys(o);
+  keys.forEach((k, j) => { for (const side of [0, 1]){
+    const v = Math.min(1, Math.sqrt(o[k][side]) / 2.2), sg = side ? 1 : -1, a = -Math.PI / 2 + sg * (.42 + j * .42), X1 = x + Math.cos(a) * S * .25, Y1 = y + Math.sin(a) * S * .25, r = S * (.05 + .17 * v), grad = g.createRadialGradient(X1, Y1, 0, X1, Y1, r);
+    const c = ink[{good:"good", bad:"bad", bob:"body", stone:"stone", hard:"tree", water:"water"}[k]]; grad.addColorStop(0, c); grad.addColorStop(1, c + "00"); g.globalAlpha = .12 + .88 * v; g.fillStyle = grad; g.beginPath(); g.arc(X1, Y1, r, 0, 7); g.fill(); g.globalAlpha = 1;
+  }});
+  pawn(x, y, 0, mix(ink.body, ink.paper, hungerAt(p, Math.min(s - p.b, p.n)) * .92), ink.body, S * .11);
+  g.fillStyle = ink["ink-2"]; g.textAlign = "center"; g.font = `${S * .029}px ${css("--serif")}`; g.fillText("No map, no fruit, no others. Smells left and right, his hunger, and a bump when he is stopped.", x, S * .93);
+}
+function drawSnake(f){
+  const L = D.lives[life], s = Math.min(Math.floor(f), L.rows.length - 1), [body, apples, h] = L.rows[s], n = D.size, S = cv.width; px = S / n; ox = oy = 0;
+  g.fillStyle = ink.paper; g.fillRect(0, 0, S, S);
+  g.strokeStyle = ink.rule; g.lineWidth = 1; g.beginPath(); for (let k = 0; k <= n; k++){ g.moveTo(k*px, 0); g.lineTo(k*px, S); g.moveTo(0, k*px); g.lineTo(S, k*px); } g.stroke();
+  const cells = []; for (let i = 0; i < body.length; i += 2) cells.push([body[i], body[i+1]]);
+  const on = new Set(cells.slice(1).map(c => c.join())), ap = new Set(); for (let i = 0; i < apples.length; i += 2) ap.add(apples[i] + "," + apples[i+1]);
+  const EIGHT = [[-1,0],[-1,1],[0,1],[1,1],[1,0],[1,-1],[0,-1],[-1,-1]];
+  g.lineWidth = Math.max(1.5, px * .03);
+  for (const [dr, dc] of EIGHT){ let [r, c] = cells[0], what = "wall"; for (;;){ r += dr; c += dc; if (r < 0 || c < 0 || r >= n || c >= n) break; if (on.has(r + "," + c)){ what = "body"; break; } if (ap.has(r + "," + c)){ what = "apple"; break; } }
+    g.strokeStyle = what === "apple" ? ink.good : what === "body" ? ink.body : ink["ink-3"]; g.globalAlpha = what === "wall" ? .45 : .9; g.beginPath(); g.moveTo(X(cells[0][1]), Y(cells[0][0])); g.lineTo(X(c), Y(r)); g.stroke(); } g.globalAlpha = 1;
+  for (const a of ap){ const [r, c] = a.split(",").map(Number); disc(X(c), Y(r), px * .32, ink.good); }
+  g.strokeStyle = ink.body; g.lineWidth = px * .5; g.lineJoin = g.lineCap = "round"; g.beginPath(); cells.forEach(([r, c], i) => (i ? g.lineTo : g.moveTo).call(g, X(c), Y(r))); g.stroke();
+  pawn(X(cells[0][1]), Y(cells[0][0]), h, ink.body, ink.paper, px * .8);
+}
+const DOES = {feeder:"gives food if its lamp is on", switch:"switches one lamp", noise:"switches any lamp", nothing:"does nothing"};
+function drawButtons(f){
+  const L = D.lives[life], s = Math.min(Math.floor(f), L.rows.length - 1), [a, lamps, , fed] = L.rows[s], S = cv.width, r = S * .042, w = S * .062;
+  const lx = i => S * (.5 + (i - (D.lamps - 1) / 2) * .14), bx = i => S * (.5 + (i - (D.buttons - 1) / 2) * .18), ly = S * .22, by = S * .66;
+  g.fillStyle = ink.paper; g.fillRect(0, 0, S, S);
+  L.lamp.forEach((l, i) => { if (l < 0) return; g.strokeStyle = L.roles[i] === "feeder" ? ink.good : ink["ink-3"]; g.lineWidth = Math.max(1.5, S * .003) * (a === i ? 2.4 : 1); g.setLineDash(L.roles[i] === "feeder" ? [S*.012, S*.012] : []); g.beginPath(); g.moveTo(bx(i), by - w); g.bezierCurveTo(bx(i), by - S*.22, lx(l), ly + S*.22, lx(l), ly + r * 1.3); g.stroke(); }); g.setLineDash([]);
+  for (let i = 0; i < D.lamps; i++){ const on = lamps >> i & 1; if (on){ g.globalAlpha = .22; disc(lx(i), ly, r * 1.75, ink.tree); g.globalAlpha = 1; } g.lineWidth = Math.max(1.5, S * .004); disc(lx(i), ly, r, on ? ink.tree : ink.paper, on ? ink.tree : ink["ink-3"]); }
+  g.textAlign = "center"; g.font = `${S * .025}px ${css("--serif")}`;
+  for (let i = 0; i < D.buttons; i++){
+    g.beginPath(); g.roundRect(bx(i) - w, by - w, 2 * w, 2 * w, w * .3); g.fillStyle = a === i ? ink.body : ink["paper-2"]; g.fill(); g.strokeStyle = ink.body; g.lineWidth = Math.max(1.5, S * .004); g.stroke();
+    if (a === i && fed) disc(bx(i), by, w * .45, ink.good);
+    g.fillStyle = ink["ink-2"]; const q = DOES[L.roles[i]].split(" "), m = q.length > 3 ? [q.slice(0, 2), q.slice(2, 4), q.slice(4)] : [q.slice(0, 2), q.slice(2)]; m.filter(x => x.length).forEach((x, j) => g.fillText(x.join(" "), bx(i), by + w + S * (.036 + j * .03)));
+  }
+  g.fillText("The wires and the words are ours. He only sees which lamps are on.", S / 2, S * .93);
+}
+function draw(){ if (!D) return; size(); D.people ? drawLand(t) : D.buttons ? drawButtons(t) : drawSnake(t); }
+
+// ---------- words beside the map
+function words(){
+  const s = Math.floor(t);
+  if (!D.people){
+    const L = D.lives[life], q = Math.min(s, L.rows.length - 1), row = L.rows[q], ate = D.buttons ? L.rows.slice(0, q + 1).reduce((n, x) => n + x[3], 0) : row[0].length / 2 - 3, what = D.buttons ? "meal" : "apple", full = 100 - (D.buttons ? row[2] : row[3]);
+    $("clock").textContent = `Life ${L.life}, step ${num(Math.min(s, L.rows.length - 1))} of ${num(L.rows.length - 1)}`;
+    $("now").textContent = "";
+    $("one").innerHTML = `<h3>Life ${L.life} of ${D.apples.length}</h3><p class="facts">${ate} ${what}${ate === 1 ? "" : "s"} so far. In the end ${L.apples}, and ${({wall:"he hit the wall", self:"he bit himself", old:"he lived to old age"})[L.why] || "he starved"}.</p><div class="hunger"><i style="width:${full}%"></i></div><p class="small">How full he is.${D.buttons ? "" : " The eight thin lines are all he feels of the room."}</p>`;
+    return;
+  }
+  const alive = D.people.filter(p => living(p, s)), fam = new Map(); alive.forEach(p => fam.set(p.root, (fam.get(p.root) || 0) + 1));
+  $("clock").textContent = `Step ${num(s)} of ${num(D.steps)}`;
+  if (D.alone) $("now").textContent = `Body ${D.people.filter(p => p.b <= s).length}`;
+  else { const top = [...fam].sort((a, b) => b[1] - a[1])[0], gen = Math.max(0, ...alive.map(p => p.g)); $("now").textContent = alive.length ? `${alive.length} alive. ${top[1] > 1 ? `The largest family, of Bob ${top[0]}, has ${top[1]}. ` : ""}Generation ${gen}.` : "Nobody is left."; }
+  const p = D.alone ? (alive[0] || D.people.at(-1)) : chosen === null ? null : D.by.get(chosen);
+  if (D.alone && p) chosen = p.k;
+  if (!p){ $("one").innerHTML = `<h3>Pick a Bob</h3><p>Click one on the map to follow him and to see what reaches his nose.</p>`; }
+  else if (s < p.b) $("one").innerHTML = `<h3>Bob ${p.k}</h3><p>Not born yet. He comes at step ${num(p.b)}.</p>`;
+  else {
+    const i = Math.min(s - p.b, p.n), kids = p.kin.filter(q => q.b <= s), on = living(p, s); let ok = 0, no = 0; for (let j = 0; j < p.ate.length && p.ate[j] < i; j += 2) p.ate[j+1] ? ok++ : no++;
+    const name = D.alone ? `Body ${p.k + 1}` : `Bob ${p.k}`, from = D.alone ? "" : p.p < 0 ? "One of the first. " : `Child of Bob ${p.p}, generation ${p.g}. `, end = on ? "" : p.why === "age" ? `Died of old age at step ${num(p.end)}. ` : `Starved at step ${num(p.end)}. `, fat = fatAt(p, i);
+    let h = `<h3>${name}</h3><p class="facts">${from}${end}Lived ${num(i)} steps${D.alone ? "" : `, ${kids.length} ${kids.length === 1 ? "child" : "children"}`}. Bit ${ok} good and ${no} bad fruits.</p>`;
+    if (on){
+      const full = 100 - 100 * hungerAt(p, i); h += `<div class="hunger"><i style="width:${full}%"></i></div><p class="small">How full he is${D.alone || fat === null ? "" : `. Fat for ${fat.toFixed(1)} whole hungers`}</p>`;
+      if (p.deep.has(i - 1)) h += `<p>He is under the ground, in the water.</p>`;
+      else { const o = smells(p, s); h += `<div class="nose"><span class="side l">left side</span><span></span><span class="side">right side</span>` + Object.entries(o).map(([k, v]) => { const w = q => Math.min(100, 45 * Math.sqrt(q)); return `<span class="l"><i style="width:${w(v[0])}%;background:var(${SMELL[k][1]})"></i></span><span class="n">${SMELL[k][0]}</span><span><i style="width:${w(v[1])}%;background:var(${SMELL[k][1]})"></i></span>`; }).join("") + `</div><p class="small">What reaches his nose. The names are ours: he gets all of it mixed, as six nameless numbers on each side.</p>`; }
+    }
+    $("one").innerHTML = h;
+  }
+  const seen = D.events.filter(e => e[0] <= s).slice(-6).reverse();
+  $("notes").innerHTML = seen.length ? seen.map(([at, what, p]) => `<li><span>${num(at)}</span>${what === "born" ? `Bob ${p.p} had a child, Bob ${p.k}` : D.alone ? `He starved and goes on in body ${p.k + 2}` : what === "age" ? `Bob ${p.k} died of old age, ${p.kin.filter(q => q.b <= at).length} children` : `Bob ${p.k} starved after ${num(p.n)} steps`}</li>`).join("") : "<li>Nothing yet.</li>";
+}
+function chart(){
+  const w = 1000, h = 84; let s = "";
+  if (!D.people){
+    const m = Math.max(1, ...D.apples), b = w / D.apples.length, shown = new Map(D.lives.map((q, i) => [q.life, i]));
+    D.apples.forEach((a, i) => { s += `<rect x="${i*b+1.5}" width="${b-3}" y="${h - 4 - a/m*(h-12)}" height="${a/m*(h-12)+4}" fill="var(${shown.has(i+1) ? (shown.get(i+1) === life ? "--good" : "--ink-2") : "--rule"})"/>`; });
+    $("chartKey").textContent = `${D.buttons ? "Meals" : "Apples"} in each of his ${D.apples.length} lives. Click a dark bar to watch that life.`;
+  } else {
+    const N = D.steps, m = Math.max(...D.alive) * 1.1, x = q => q / N * w;
+    for (let i = 0, j; i < D.pace.length; i = j){ for (j = i + 1; j < D.pace.length && D.pace[j] === D.pace[i];) j++; if (D.pace[i] < 1) s += `<rect shape-rendering="crispEdges" x="${x(i*20)}" width="${x((j-i)*20)}" y="0" height="${h}" fill="var(--water)" opacity="${(.24*(1-D.pace[i])).toFixed(2)}"/>`; }
+    if (D.alone) D.events.forEach(e => { s += `<rect x="${x(e[0])}" width="2" y="${h*.3}" height="${h*.7}" fill="var(--ink)"/>`; });
+    else { let d = `M0 ${h}`; for (let i = 0; i <= N; i += Math.max(1, Math.floor(N / 600))) d += `L${x(i).toFixed(1)} ${(h - D.alive[i] / m * h).toFixed(1)}`; s += `<path d="${d}L${w} ${h}Z" fill="var(--body)" opacity=".28"/>`; for (const e of D.events) s += e[1] === "born" ? `<rect x="${x(e[0])}" width="1.5" y="0" height="9" fill="var(--body)"/>` : `<rect x="${x(e[0])}" width="1.5" y="${h-9}" height="9" fill="var(--ink)"/>`; }
+    $("chartKey").textContent = D.alone ? "Each line is the end of one body." : "How many are alive. Ticks above are births, below deaths" + (D.pace.some(v => v < 1) ? ", blue is winter." : ".");
+  }
+  $("chart").setAttribute("viewBox", `0 0 ${w} ${h}`); $("chart").innerHTML = s + `<rect id="hand" width="2.5" y="0" height="${h}" fill="var(--good)"/>`; hand();
+}
+function hand(){ const e = $("hand"); if (e) D.people ? e.setAttribute("x", Math.min(997, t / D.steps * 1000)) : e.setAttribute("width", 0); $("seek").value = D.people ? t : D.lives[life].life; }
+function key(){
+  const I = (inner) => `<svg width="20" height="20" viewBox="-10 -10 20 20">${inner}</svg>`, drop = f => I(`<path d="M0-8C7-1 6 7 0 7C-6 7-7-1 0-8Z" fill="${f}" stroke="var(--body)" stroke-width="1.6"/>`);
+  const k = D.people ? [[drop("var(--body)"), "Bob, full"], [drop("var(--paper)"), "Bob, starving"], [I(`<circle r="5.5" fill="var(--good)"/>`), "Good fruit"], [I(`<path d="M0-7L7 0L0 7L-7 0Z" fill="var(--bad)"/>`), "Bad fruit"], [I(`<path d="M0 5V0M-5-4L0 0L5-4" stroke="var(--leaf)" stroke-width="2" fill="none"/>`), "Not ripe yet"]] : D.buttons ? [[I(`<circle r="6" fill="var(--tree)"/>`), "Lamp, on"], [I(`<circle r="6" fill="none" stroke="var(--ink-3)" stroke-width="1.6"/>`), "Lamp, off"], [I(`<rect x="-7" y="-7" width="14" height="14" rx="3" fill="var(--body)"/>`), "The button he pressed"], [I(`<circle r="4.5" fill="var(--good)"/>`), "It gave food"]] : [[I(`<path d="M-7 0H7" stroke="var(--body)" stroke-width="7" stroke-linecap="round"/>`), "Bob"], [I(`<circle r="6" fill="var(--good)"/>`), "Apple"]];
+  if (D.stones) k.push([I(`<path d="M-8 6L-5-5L3-7L8 6Z" fill="var(--stone)"/>`), "Stone, smells"]);
+  if (D.trees) k.push([I(`<rect x="-7" y="-7" width="14" height="14" fill="var(--tree)"/>`), "Hard fruit, ripe"], [I(`<rect x="-5" y="-5" width="10" height="10" fill="none" stroke="var(--tree)" stroke-width="2"/>`), "Hard, not ripe"], [I(`<circle r="4.5" fill="var(--tree)"/>`), "A piece of it"]);
+  if (D.store && D.store.length) k.push([I(`<rect x="-5" y="-5" width="10" height="10" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/>`), "Put in the ground"]);
+  if (D.holes) k.push([I(`<circle r="7" fill="var(--water)"/>`), "Hole"], [I(`<circle r="6" fill="none" stroke="var(--water)" stroke-width="2"/>`), "Where it lets him out"]);
+  if (D.people && !D.alone) k.push([I(`<path d="M-6-6L6 6M6-6L-6 6" stroke="var(--ink)" stroke-width="2"/>`), "Somebody died"], [I(`<circle r="7" fill="none" stroke="var(--body)" stroke-width="2"/>`), "Somebody was born"]);
+  $("key").innerHTML = k.map(([a, b]) => `<li>${a}${b}</li>`).join("");
+}
+
+// ---------- hands
+const press = (box, v) => [...$(box).children].forEach(b => b.setAttribute("aria-pressed", b.dataset.v === String(v)));
+function setPlay(v){ playing = v; $("play").textContent = v ? "Pause" : "Play"; }
+function tools(){
+  const v = $("view"); v.innerHTML = D.people ? `<button data-a="near">Close up</button><button data-a="his">His senses</button>${D.alone ? "" : `<button data-a="family">Families</button>`}` : "";
+  const set = (a, on) => { const b = v.querySelector(`[data-a=${a}]`); if (b) b.setAttribute("aria-pressed", on); }; set("near", span > 0 && view === "map"); set("his", view === "his"); set("family", colour === "family");
+}
+function someone(){ if (chosen === null || !living(D.by.get(chosen), Math.floor(t))){ const a = D.people.filter(p => living(p, Math.floor(t))); if (a.length) chosen = a.reduce((x, y) => y.b < x.b || (y.b === x.b && y.kin.length > x.kin.length) ? y : x).k; } }
+$("view").onclick = e => { const a = e.target.dataset.a; if (!a || !D) return; if (a === "near"){ span = span && view === "map" ? 0 : 21; if (span) someone(); view = "map"; } if (a === "his"){ view = view === "his" ? "map" : "his"; if (view === "his") someone(); } if (a === "family") colour = colour === "family" ? "hunger" : "family"; tools(); draw(); words(); };
+$("play").onclick = () => { if (!playing && t >= end()){ t = 0; if (!D.people && life === D.lives.length - 1){ life = 0; chart(); } } setPlay(!playing); };
+$("speed").onclick = e => { if (e.target.dataset.v){ speed = +e.target.dataset.v; press("speed", speed); } };
+$("mode").onclick = e => { if (e.target.dataset.v) mode(e.target.dataset.v); };
+function mode(m){ document.documentElement.dataset.mode = m; press("mode", m); readInk(); if (D) draw(); }
+const end = () => !D ? 0 : D.people ? D.steps : D.lives[life].rows.length - 1;
+$("seek").oninput = e => { if (!D) return; const v = +e.target.value; if (D.people) t = v; else { let best = 0; D.lives.forEach((q, i) => { if (Math.abs(q.life - v) < Math.abs(D.lives[best].life - v)) best = i; }); if (best !== life){ life = best; t = 0; } chart(); } draw(); words(); hand(); };
+cv.onclick = e => { if (!D || !D.people || D.alone || view === "his") return; const b = cv.getBoundingClientRect(), q = cv.width / b.width, x = (e.clientX - b.left) * q, y = (e.clientY - b.top) * q, s = Math.floor(t); let best = null, far = Math.max(px * 2.2, 26 * q); for (const p of D.people) if (living(p, s)){ const i = Math.min(s - p.b, p.n), d = Math.hypot(X(p.C[i]) - x, Y(p.R[i]) - y); if (d < far){ far = d; best = p.k; } } chosen = best; draw(); words(); };
+cv.onkeydown = e => { if (e.key === " "){ e.preventDefault(); $("play").click(); } };
+let asked = null;
+async function open_(id){
+  asked = id; let d; const w = WORLDS.find(w => w.id === id), slow = setTimeout(() => { if (asked === id) $("title").textContent = w.name + " is loading"; }, 250);
+  try { d = await load(id); } catch (e) { if (asked === id){ $("title").textContent = w.name + " did not load"; $("law").textContent = "Check your connection, then press its name again."; $("who").textContent = ""; } return; } finally { clearTimeout(slow); }
+  if (asked !== id) return;
+  W = w; D = d; state = null; t = 0; life = 0; chosen = null; view = "map"; span = 0; colour = "hunger";
+  [...$("worlds").children].forEach(b => b.setAttribute("aria-selected", b.dataset.v === id));
+  $("title").textContent = W.name; $("law").textContent = W.law; $("who").textContent = W.who; $("notesBox").hidden = !D.people;
+  const s = $("seek"); if (D.people){ s.min = 0; s.max = D.steps; rewind(); reach.done = 0; reach(0); } else { s.min = 1; s.max = D.apples.length; }
+  try { history.replaceState(null, "", "#" + id); } catch (e) {}
+  tools(); key(); chart(); draw(); words();
+}
+$("worlds").innerHTML = WORLDS.map(w => `<button role="tab" data-v="${w.id}">${w.name}</button>`).join("");
+$("worlds").onclick = e => { if (e.target.dataset.v) open_(e.target.dataset.v); };
+let said = 0;
+function tick(now){
+  requestAnimationFrame(tick); const dt = Math.min(.1, (now - last) / 1000); last = now;
+  if (playing && D){ t = Math.min(end(), t + dt * speed); draw(); hand(); if (now - said > 160){ said = now; words(); } if (t >= end()){ if (!D.people && life < D.lives.length - 1){ life++; t = 0; chart(); } else setPlay(false); words(); } }
+}
+window.onresize = () => D && draw();
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+mode("day"); press("speed", speed); open_(WORLDS.some(w => "#" + w.id === location.hash) ? location.hash.slice(1) : WORLDS[0].id); setPlay(!calm); requestAnimationFrame(tick);
+if (document.fonts) document.fonts.ready.then(() => draw());
+</script>
+</body>
+</html>
