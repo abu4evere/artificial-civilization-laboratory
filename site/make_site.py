@@ -59,7 +59,7 @@ from make_notes import (LINE, WASH, Sketch, _person, build as build_notes, nice,
                         posts as note_posts)
 
 NAV = [("Home", "", "home"), ("Notes", "notes/", "notes"), ("Thoughts", "thoughts.html", "thoughts"), ("Projects", "projects.html", "projects"),
-       ("About", "about.html", "about")]
+       ("Watch Bob", "atlas.html", "atlas"), ("About", "about.html", "about")]
 GITHUB_ME = "https://github.com/abu4evere"
 MEDIUM = "https://medium.com/@pro100gamer0009"
 
@@ -128,7 +128,7 @@ def shell(path, title, desc, body, ld, body_class, og_type="website", extra_head
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Patrick+Hand&family=Alegreya+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=56">
+<link rel="stylesheet" href="style.css?v=57">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body class="{body_class}">
@@ -193,6 +193,14 @@ SIDE = (f"""<div class="side-main">{side_button("projects.html", "Projects", "pr
         f"""{side_button("notes/", "Notes", "notes")}</div>
 <div class="side-more">{side_button("acl.html#film", "The ACL film", "film")}{side_button(AMAZON, "The book", "book")}"""
         f"""{side_button(MEDIUM, "Medium", "medium")}{side_button(GITHUB_ME, "GitHub", "github")}{side_button("about.html", "About me", "about")}</div>""")
+# Bob's atlas, where nobody can miss it (31 Dec 2026, the creator: "put that somewhere noticable"): a piece of his land that moves, right after the question.
+WATCH = """<div class="watch" data-land="atlas/window.json">
+<a class="watch-land" href="atlas.html?night" aria-label="Watch Bob: open his atlas"><canvas></canvas></a>
+<button class="watch-stop" type="button" hidden>Pause</button>
+<div class="watch-row"><p>A recording of some Bobs looking for food. Orange fruit feeds them, purple makes them hungrier. Nobody told them.</p><a class="watch-go" href="atlas.html?night">Watch Bob</a></div>
+</div>
+<script src="watch.js?v=1" defer></script>"""
+
 HOME_BODY = f"""{site_header("", "home")}
 <main class="me">
 <div class="me-grid">
@@ -202,13 +210,14 @@ HOME_BODY = f"""{site_header("", "home")}
 New York. I've been working on this since September 2026.</p>
 <p class="ask">I want to find out one thing: <span>can a mind that thinks for itself, and a culture that builds on itself, grow from
 nothing but simple laws of nature, with no answers written in?</span></p>
+{WATCH}
 <p>So first I built <a href="acl.html">a world of early people</a> where only nature is programmed. They survived for
 centuries, but about nine in ten of their useful inventions died with the person who made them. The world was fine.
 The minds were too simple.</p>
 <p>Now I'm building <a href="bob.html">Bob</a>, a small brain that learns only from his own life. There is no language
 model inside him, and nobody tells him what anything means. He has lived as a button presser, a snake, a snake in
 3D, and a <a href="notes/without-eyes.html">snake with no eyes</a>. If you want to feel how little he gets, <a
-href="be-bob.html">be Bob for three minutes</a>. Or <a href="atlas.html">watch him in seven small worlds</a>.</p>
+href="be-bob.html">be Bob for three minutes</a>.</p>
 <p>I write down what happens, including what fails, in my <a href="notes/">notes from the lab</a>. My main studies
 are planned and frozen before there is any data, attacked by a panel of AI reviewers, and checked twice. Most answers are
 \u201cno\u201d, and they stay in the record.</p>
@@ -286,7 +295,7 @@ but most of their inventions died with them. The world is frozen while the minds
 <h3><a href="bob.html">Bob's brain</a></h3>
 <p>A small neural network that learns only from his own life, with no language model inside. One shared core moves
 from body to body: a button presser, a snake, a snake in 3D, and a snake with no eyes.</p>
-<p class="more"><a href="bob.html">Project page &rarr;</a><a href="notes/">Notes &rarr;</a><a href="{MINDLAB}">Code and records &rarr;</a></p>
+<p class="more"><a href="bob.html">Project page &rarr;</a><a href="atlas.html">Watch Bob &rarr;</a><a href="notes/">Notes &rarr;</a><a href="{MINDLAB}">Code and records &rarr;</a></p>
 </div>
 </article>
 <article class="card">
@@ -350,7 +359,7 @@ def article(path, title, description, body, ld, active="", robots=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Alegreya+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=56">
+<link rel="stylesheet" href="style.css?v=57">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body class="reading">

@@ -383,7 +383,7 @@ function tick(now){
 }
 window.onresize = () => D && draw();
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-mode("day"); press("speed", speed); open_(WORLDS.some(w => "#" + w.id === location.hash) ? location.hash.slice(1) : WORLDS[0].id); setPlay(!calm); requestAnimationFrame(tick);
+mode(location.search === "?night" ? "night" : "day"); press("speed", speed); open_(WORLDS.some(w => "#" + w.id === location.hash) ? location.hash.slice(1) : WORLDS[0].id); setPlay(!calm); requestAnimationFrame(tick);
 if (document.fonts) document.fonts.ready.then(() => draw());
 </script>
 </body>
