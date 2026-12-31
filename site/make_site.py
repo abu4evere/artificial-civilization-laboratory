@@ -128,7 +128,7 @@ def shell(path, title, desc, body, ld, body_class, og_type="website", extra_head
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Patrick+Hand&family=Alegreya+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=57">
+<link rel="stylesheet" href="style.css?v=58">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body class="{body_class}">
@@ -201,6 +201,18 @@ WATCH = """<div class="watch" data-land="atlas/window.json">
 </div>
 <script src="watch.js?v=1" defer></script>"""
 
+# One real family's brain, moving (31 Dec 2026, the creator: "put that picture into website ... build and add some animations"); family.js draws it.
+RECORDS = "https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/"
+FAMILY = """<figure class="fig family" data-family="family.json" hidden>
+<div class="fam-top"><canvas class="fam-brain" aria-hidden="true"></canvas>
+<div class="fam-say"><p class="fam-gen">The first parent</p>
+<p><b class="fam-cells">24</b> brain cells</p><p>keeps <b class="fam-moments">5,000</b> moments</p><p><b class="fam-size">1.0 times</b> the size of the first parent&rsquo;s brain</p>
+<button type="button">Play</button></div></div>
+<div class="fam-plot"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="81" step="1" value="0" aria-label="Generation"></div>
+<figcaption>Each dot is a brain cell, orange when it is new. Each mark on the ring is 100 moments he can keep. The blue line is
+the size of the whole brain, cells and memory together; the thin lines are families in 13 other lands. Drag to go back and forth.</figcaption></figure>
+<script src="family.js?v=1" defer></script>"""
+
 HOME_BODY = f"""{site_header("", "home")}
 <main class="me">
 <div class="me-grid">
@@ -245,6 +257,15 @@ does, even though it would be worth it. This is an early look. So my question ri
 further ahead?</li>
 </ul>
 <p class="updated">Updated {nice(NOW_DATE)}</p>
+</section>
+
+<section class="me-sec">
+<h2 id="family">One family, 81 generations</h2>
+<p class="sec-lede">Bobs have children in their land. A child gets the way its parent's brain is built, with small random changes, but not
+what the parent learned. This is one real family, from the first parent to the newest child.</p>
+{FAMILY}
+<p class="aside-line">Nobody told the brains to grow. Here a bigger brain cost nothing. But I could not see that the bigger ones lived better. <a
+href="bob.html#family">More about it</a></p>
 </section>
 
 <section class="me-sec">
@@ -359,7 +380,7 @@ def article(path, title, description, body, ld, active="", robots=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Alegreya+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=57">
+<link rel="stylesheet" href="style.css?v=58">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body class="reading">
@@ -467,6 +488,15 @@ made him look smarter than he was. So I started the portable brain from scratch,
 written list. The story is in <a href="notes/secret-help.html">When I was secretly helping my AI</a>.</p>
 </aside>
 
+<h2 id="family">One family, 81 generations</h2>
+<p>Many Bobs live in one land, where food is limited and a child costs food. A child gets the way its parent's brain is built, with
+small random changes, but not what the parent learned. This is one real family, from the first parent to the newest child.</p>
+{FAMILY}
+<p>Nobody told the brains to grow. In this land a bigger brain cost nothing, and in all 14 lands that lived on, brains ended bigger than the
+first parent's: about 2.6 times in the middle, more than luck alone makes them. Where a bigger brain cost a lot of food, they shrank. But
+bigger was not better yet: I could not see that the bigger ones lived better (<a href="{RECORDS}long_look_v1.md">the record</a>). This
+family stopped at 96 cells for a while, because that is the most my program allows.</p>
+
 <h2>What he can do now</h2>
 <ul class="can">
 <li><strong>Find food with only a nose.</strong> Without eyes, new Bobs learned which smell is good and which is bad. They
@@ -542,11 +572,7 @@ than 250 pre-registered studies.</p>
 
 <aside class="callout next">
 <h2>Next</h2>
-<p>Children. Many Bobs live in one land, where food is limited and a child costs food. A child gets the way its parent's brain is
-built, with small random changes, but not what the parent learned. In a first long look, about 85 generations, brains became
-about 2.6 times as big where a bigger brain cost nothing, and shrank where it cost a lot of food, but I could not see that the
-bigger ones lived better (<a href="https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/long_look_v1.md">the record</a>).</p>
-<p>Then I let children inherit one more thing: how much they trust a new part that learns what each move brings. The first ones
+<p>Children, again. After <a href="#family">the family above</a> I let children inherit one more thing: how much they trust a new part that learns what each move brings. The first ones
 did not use it at all. After about 40 generations, all 15 lands that lived on were full of Bobs who trust it
 (<a href="https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/fifth_number_v1.md">the record</a>). I built the part and opened the door. The land did the choosing. It was
 one step, not endless growth.</p>

@@ -704,3 +704,30 @@ body { font-size: 18px; line-height: 1.5; }
 .watch a:focus-visible, .watch-stop:focus-visible { outline: 3px solid #f0855c; outline-offset: -3px; }
 .intro a.watch-go:focus-visible { outline-color: #e6decd; }
 @media (max-width: 560px) { .watch-row { flex-direction: column; align-items: stretch; gap: 14px; } .intro a.watch-go { text-align: center; } .watch canvas { height: 220px; } }
+
+/* --------------------------------------------------------------------------
+   One family's brain over 81 generations (31 Dec 2026): family.js draws it on the home page and on Bob's page
+   -------------------------------------------------------------------------- */
+.family[hidden] { display: none; }
+.fam-top { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); align-items: center; gap: 34px; margin-bottom: 26px; }
+.fam-brain { display: block; width: 100%; aspect-ratio: 1; }
+.fam-say p, .sheet .fam-say p:not([class]) { margin: 0 0 5px; font-size: 19px; line-height: 1.4; color: var(--brown); font-variant-numeric: tabular-nums; }
+.fam-say b { font-weight: 600; color: var(--charcoal); }
+.fam-say p.fam-gen { margin-bottom: 12px; font-family: var(--font-display); font-weight: 500; font-size: 34px; line-height: 1.15; color: var(--charcoal); font-variant-numeric: lining-nums tabular-nums; }
+.fam-say button { margin-top: 13px; min-width: 116px; min-height: 44px; padding: 0 18px; border: 1px solid var(--bronze); border-radius: 3px; background: transparent; color: var(--charcoal);
+  font: 600 17px/1 var(--font-text); cursor: pointer; }
+.fam-say button:hover { background: rgba(143, 107, 62, 0.12); }
+.fam-say button:focus-visible { outline: 3px solid #2563ae; outline-offset: 2px; }
+.fam-plot { position: relative; }
+.fam-plot canvas { display: block; width: 100%; height: 350px; }
+.fam-plot input { position: absolute; top: 0; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; -webkit-appearance: none; appearance: none; }
+.fam-plot input::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 350px; }
+.fam-plot input::-moz-range-thumb { width: 1px; height: 350px; border: 0; }
+.fam-plot:focus-within:has(input:focus-visible) { outline: 3px solid #2563ae; outline-offset: 4px; }
+@media (max-width: 560px) {
+  .fam-top { grid-template-columns: minmax(0, 44%) minmax(0, 1fr); gap: 16px; margin-bottom: 18px; padding: 0 12px; }
+  .fam-say p, .sheet .fam-say p:not([class]) { font-size: 16.5px; }
+  .fam-say p.fam-gen { margin-bottom: 7px; font-size: 25px; }
+  .fam-plot canvas { height: 290px; }
+}
+@media print { .fam-say button { display: none; } }
