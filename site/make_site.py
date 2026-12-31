@@ -31,7 +31,7 @@ AUTHOR_ALT = ["Abdurashid Khudayberdiyev", "Abdurashid Khudoyberdiyev", "Abduras
 MINDLAB = "https://github.com/abu4evere/mindlab-brain"
 CRADLE = "https://github.com/abu4evere/cradle"
 TODAY = date.today().isoformat()
-NOW_DATE = "2026-12-29"  # the day the "What I'm working on now" text was last changed: set by hand, it is not the day of the build
+NOW_DATE = "2026-12-30"  # the day the "What I'm working on now" text was last changed: set by hand, it is not the day of the build
 # about.html is a real page again (11 Dec 2026); the others stay tiny redirects so shared links do not break
 OLD_PAGES = ["book.html", "method.html", "faq.html",
              "findings/why-inventions-disappear.html", "findings/why-small-worlds-die-out.html"]
@@ -221,15 +221,19 @@ mine.</p>
 <section class="me-sec">
 <h2>What I'm working on now</h2>
 <ul class="now">
-<li><strong>The brains grew, where growing was free.</strong> Bobs lived, had children and died in small lands for about 85 generations. A child gets
-how its parent's brain is built, with small changes, and nothing the parent knew. Nobody picked the winners. Where a bigger
-brain cost nothing, brains became about 2.6 times as big, more than luck alone would make them. Where it cost a lot of food,
-they shrank. This is an early look. Now I'm testing the important part: does the bigger brain also live better?</li>
-<li><strong>When Bob needs nothing, he wants nothing.</strong> I made a copy of his land where he is always full. He looked for
-nobody, had no favorite place, and went round in small circles. So what makes a mind want something when it needs nothing?
-That is my question right now.</li>
-<li><strong>Two Bobs, one hard fruit.</strong> Some fruits are too hard for one Bob alone. Sometimes two of them opened one
-together, but I found no sign that they learned to use each other. They just stood at the same tree.</li>
+<li><strong>A copy of Bob did better in all three of his worlds.</strong> This copy learns straight from relief: what he sensed and
+did just before his hunger went down. I tested it with 120 new Bobs and 24 new lands, and the plan was locked before the first
+one was born. In Snake the copy ate about 9 apples a life, against about 6. In Button World he was much less hungry, and in the
+land he had almost four times as many children. But random presses are still better than him in Button World. This way of
+learning is not my invention, and my main Bob has not changed yet.</li>
+<li><strong>The land chose, not me.</strong> Children could inherit how much they trust a new part of the brain, one that learns
+what each move brings. The first ones did not use it at all. After about 40 generations, every land that lived on was full of
+Bobs who trust it. I built the part, the land did the choosing. Bigger brains were a different story: they grew where growing
+was free, but I could not see that they lived better.</li>
+<li><strong>Something bad now, something good later.</strong> I made a land with cold water. Going in makes Bob hungrier at once, and
+a meal comes after it. When the meal comes right away, he goes in. When it comes 5 or 20 steps later, I could not show that he
+does, even though it would be worth it. This is an early look. So my question right now is: how does a mind learn to look
+further ahead?</li>
 </ul>
 <p class="updated">Updated {nice(NOW_DATE)}</p>
 </section>
@@ -462,6 +466,11 @@ exam</a>).</li>
 Bobs he lives <span class="num">164 steps</span> a life in Snake after his trips to another world, against 122 before the
 change, and eats 5.2 apples, against 3.4 (<a href="{MINDLAB}/blob/master/design/portable_brain/findings_who_lives_best.md">the
 test</a>).</li>
+<li><strong>Learn straight from relief (a copy of him).</strong> The copy connects what he sensed and did with his hunger going
+down. In a test with 120 new Bobs and 24 new lands, planned before the first one was born, he ate <span class="num">9.4</span> apples a
+life in Snake against 5.6 for my main Bob, was less hungry in Button World (4.9 of 100 against 11.2), and had 233 children for
+every 100 Bobs against 60. When I mixed up his reliefs, all of it was gone. Random presses still do better in Button World (4.0)
+(<a href="https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/life_lines_v2.md">the test</a>). My main Bob has not changed.</li>
 <li><strong>Learn Snake from nothing.</strong> Random moves get about 0.3 apples per life. Bob got 0.85 at first, and
 <span class="num">7.83</span> after I fixed a bug that made crashing look better than staying alive (<a
 href="notes/death-loophole.html">the story</a>).</li>
@@ -479,7 +488,8 @@ stuck and survived 81% of his lives. Now the longer he hasn't tried something, t
 survives 97% (<a href="{MINDLAB}/blob/master/portable/studies/curiosity_wake/findings.md">the test</a>). But random presses
 still survive every life, and I see no sign yet that he learns the new jobs any better.</li>
 <li><strong>Be good at everything with one brain.</strong> The Bob who passed the worm exam finds 36% fewer apples in Snake than
-my main Bob. I tried one who might do both, and he came out a little worse in two things. So there are still two.</li>
+my main Bob. I tried one who might do both, and he came out a little worse in two things. The new copy is better in
+three worlds, but he has not taken the worm exam yet.</li>
 <li><strong>Want something when he needs nothing.</strong> In a land where he is always full, he looks for nobody, has no
 favorite place and goes round in small circles (<a href="{MINDLAB}/blob/master/design/portable_brain/stays_full_v1.md">the
 record</a>).</li>
@@ -494,7 +504,10 @@ test.)</li>
 Snake. What carried over was a general warm start, not Snake skill.</li>
 <li><strong>Tell situations apart by himself.</strong> His curiosity still lumps "lamp on" and "lamp off" together. A
 fix (version 1.2) was tested in December and did not work yet.</li>
-<li><strong>Plan ahead or choose goals of his own.</strong> The new brain has not been tested on these yet.</li>
+<li><strong>Look far ahead.</strong> He steps into cold water, which makes him hungrier, when a meal comes right after it. When the
+meal comes 5 or 20 steps later, I could not show that he does, even though it would be worth it. (An early look, not a full test:
+<a href="https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/hungry_ground_v1.md">the record</a>.)</li>
+<li><strong>Choose goals of his own.</strong> Nothing I have seen shows it yet.</li>
 </ul>
 
 <h2>Older results, being run again</h2>
@@ -518,11 +531,16 @@ than 250 pre-registered studies.</p>
 
 <aside class="callout next">
 <h2>Next</h2>
-<p>Children. Many Bobs now live in one land, where food is limited, a child costs food, and a bigger brain costs energy. A
-child gets the way its parent's brain is built, with small random changes, but not what the parent learned. In a first long
-look, about 85 generations, brains became about 2.6 times as big where a bigger brain cost nothing, and shrank where it cost
-a lot of food (<a href="{MINDLAB}/blob/master/design/portable_brain/long_look_v1.md">the record</a>). Do the bigger ones also
-live better? I'm testing that now. One day, a real robot body.</p>
+<p>Children. Many Bobs live in one land, where food is limited and a child costs food. A child gets the way its parent's brain is
+built, with small random changes, but not what the parent learned. In a first long look, about 85 generations, brains became
+about 2.6 times as big where a bigger brain cost nothing, and shrank where it cost a lot of food, but I could not see that the
+bigger ones lived better (<a href="https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/long_look_v1.md">the record</a>).</p>
+<p>Then I let children inherit one more thing: how much they trust a new part that learns what each move brings. The first ones
+did not use it at all. After about 40 generations, all 15 lands that lived on were full of Bobs who trust it
+(<a href="https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/fifth_number_v1.md">the record</a>). I built the part and opened the door. The land did the choosing. It was
+one step, not endless growth.</p>
+<p>Now I'm looking for a way he can look further ahead. After that, I want to know if he can tell others apart, and give
+him a voice with no meaning written in it. One day, a real robot body.</p>
 </aside>
 
 <p class="links"><a href="notes/">Notes from the lab</a> · <a href="{MINDLAB}">Mind Lab code and every study record</a>
