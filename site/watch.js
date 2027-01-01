@@ -1,4 +1,4 @@
-// The small moving land on the home page (31 Dec 2026, the creator: "put that somewhere noticable"): 500 recorded steps of the people's land,
+// The small moving land on the home page (31 Dec 2026): 500 recorded steps of the people's land,
 // atlas/window.json, written by Mind Lab's portable/view/build.py. A recording: nothing is computed here but the drawing.
 (() => {
 const box = document.querySelector(".watch"), cv = box.querySelector("canvas"), g = cv.getContext("2d"), stop = box.querySelector(".watch-stop");

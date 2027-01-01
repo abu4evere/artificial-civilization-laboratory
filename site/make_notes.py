@@ -189,14 +189,14 @@ def bars(sk: Sketch, x0, y0, w, h, items, vmax, fmt, bar_w=86, size=26):
 # --------------------------------------------------------------------------------------------------------------------
 # The pictures
 def fig_rule() -> str:
-    sk = Sketch(720, 440, 11, "Two lists. What I write: a body, hunger, pain and tiredness, senses, the physics of the "
+    sk = Sketch(720, 440, 11, "Two lists. What I write: a body, feelings like hunger, senses, the physics of the "
                               "world, ways to learn. What Bob must find out: what anything means, what is food, what to "
                               "do, when to do it.")
     sk.box(18, 70, 324, 340, fill=WASH["sage"], color=LINE["sage"])
     sk.box(378, 70, 324, 340, fill=WASH["slate"], color=LINE["slate"])
     sk.text(180, 38, "What I write", size=34, color=LINE["sage"])
     sk.text(540, 38, "What Bob finds out", size=34, color=LINE["slate"])
-    for i, t in enumerate(["a body", "hunger, pain, tiredness", "senses", "the physics of the world", "ways to learn"]):
+    for i, t in enumerate(["a body", "feelings, like hunger", "senses", "the physics of the world", "ways to learn"]):
         sk.text(44, 122 + i * 56, "+  " + t, size=27, anchor="start")
     for i, t in enumerate(["what anything means", "what is food", "what to do", "when to do it"]):
         sk.text(404, 122 + i * 56, "?  " + t, size=27, anchor="start")
@@ -625,50 +625,6 @@ def photo(src: str, alt: str, caption: str, w: int, h: int) -> str:
 # The posts, in reading order (the list shows them newest first)
 def posts(github: str, mindlab: str) -> list[dict]:
     return [
-        {"slug": "worm-exam", "date": "2026-12-27",
-         "title": "Bob passed his worm exam",
-         "summary": "No eyes, only a nose. Can he find food, learn which smell is bad, and still know it after living "
-                    "somewhere else? This time the answer is yes, with a price.",
-         # source: Mind Lab portable/studies/quiet_wires/exam_rules_out.txt and exam_harm_out.txt (96 new Bobs, 5056..5151),
-         # design/portable_brain/worm_exam_secret_worlds.md (72 new Bobs, 5152..5223); blind second counts for all six rules
-         "body": f"""
-<p>A few days ago I took away Bob\u2019s eyes and gave him a nose. <a href="without-eyes.html">The answer was too close to
-call</a>. So I changed his brain, wrote a harder exam, and tried again with new Bobs.</p>
-
-<h2>The exam</h2>
-<p>Bob lives in a small dark room. There is good food and bad food, and each has its own smell. The smells are mixed, so
-good and bad feel almost alike. He has no eyes, only a nose with a left and a right side, a feeling when something stops
-him, and his hunger. Nobody tells him what any of it means.</p>
-{fig(fig_worm_exam())}
-<p>To pass, he had to do four things:</p>
-<ul class="honest">
-<li>Find food by its smell.</li>
-<li>Learn which smell is bad.</li>
-<li>Still know it after living somewhere else, with other smells.</li>
-<li>Do all of it as one Bob, in one life, with nothing changed by me on the way.</li>
-</ul>
-<p>I wrote down what counts as passing before the first new Bob was born. I also made up three worlds myself and kept
-them secret until his brain was locked.</p>
-
-<h2>What happened</h2>
-{fig(fig_worm_bars(), "96 new Bobs. 0 means guessing, 100 means he always goes to the good food first.")}
-<p>He passed all of it, my three secret worlds too. A second count from the raw files, by a separate AI that had not
-seen the first count, gave the same answer.</p>
-<p>And it was not a gift from me. Newborn Bobs only guess. Bobs whose hunger lied to them learned nothing.</p>
-
-<h2>What it does not mean</h2>
-<ul class="honest">
-<li><strong>He is not a worm.</strong> He can do what a worm does in these four things. A real worm does much more.</li>
-<li><strong>Not every Bob can do it.</strong> 75 of 96 managed everything alone. In my secret worlds it was 42 of 72.</li>
-<li><strong>It has a price.</strong> This Bob finds 36% fewer apples in Snake than my main Bob. So he is a second Bob for
-now, and the main one stays.</li>
-</ul>
-
-<h2>What comes next</h2>
-<p>I want one Bob who is good at both. I have a candidate, and he is being tested now.</p>
-<p>Then comes the question I care about most. Can a small brain like this grow into something bigger over many
-generations, inside one world, the way life on Earth did? I don\u2019t know. I am starting to build that world.</p>
-"""},
         {"slug": "what-im-building", "date": "2026-12-22",
          "title": "What I\u2019m building, and why",
          "summary": "I tried to grow a civilization from nature alone. The people survived, but they never built on "
@@ -704,6 +660,10 @@ small extra part for each new body. So far he has lived as a button presser, as 
 also tried him as a <a href="without-eyes.html">snake with no eyes</a>. The goal is a brain that keeps learning in any world, with any body.
 Then he goes back to ACL, and one day, I hope, into a real robot.</p>
 <p>This is where I write down what happens, in plain words. The full records are on <a href="{github}">GitHub</a>.</p>
+<aside class="callout next">
+<h2>Corrected on January 1, 2027</h2>
+<p>The first picture said that I write hunger, pain and tiredness. Bob has only hunger. I never gave him pain.</p>
+</aside>
 """},
         {"slug": "death-loophole", "date": "2026-12-22",
          "title": "Bob found a loophole: dying looked cheaper than being hungry",
@@ -761,6 +721,10 @@ try things again.</p>
 <p>I won\u2019t build random presses into him. That would be me acting for him. The next step is a curiosity that wakes up
 when his own predictions stop working. (<a
 href="{mindlab}/blob/master/portable/studies/button_random/findings.md">The full test</a>. It was a quick look for the cause, not a frozen study.)</p>
+<p><strong>Added January 1, 2027:</strong> I tested that the same night. Waking up when he is surprised did not beat waking up at random
+moments. What helped was simpler: the longer ago he tried a button, the more it pulls him again. With that he survives 97% of his lives
+there. Random presses still survive all of them (<a
+href="{mindlab}/blob/master/portable/studies/curiosity_wake/findings.md">the test</a>).</p>
 <p>I like this story anyway. My job is to close the holes in how he learns, without telling him what to do.</p>
 <aside class="callout next">
 <h2>Corrected on December 22, 2026</h2>
@@ -845,6 +809,9 @@ sense or thing means. Nothing about what to try or when.</p>
 <p>Some of my older results came from a Bob with these strings attached. They don\u2019t count until I run them again,
 clean.</p>
 <p>It hurt to find this. But a result is only worth something if the help is gone.</p>
+<p><strong>Added January 1, 2027:</strong> since December 23 one more thing is built in. The longer ago he tried something, the more it
+pulls him again. It is the same pull for everything, and it does not say what any of it is good for. But it does push him to try, so
+\u201cnothing about when\u201d is not quite true anymore.</p>
 """},
         {"slug": "worm-to-child", "date": "2026-12-22",
          "title": "Worm, insect, mouse, child: where Bob really is",
@@ -981,6 +948,50 @@ written without seeing my answers, got the same numbers. It also caught a hole: 
 being far away. So I ran all 32 Bobs again with that question added, and corrected the numbers. (<a
 href="{mindlab}/blob/smell-snake/portable/studies/look_inside/findings.md">The full record</a>.)</p>
 """},
+        {"slug": "worm-exam", "date": "2026-12-27",
+         "title": "Bob passed his worm exam",
+         "summary": "No eyes, only a nose. Can he find food, learn which smell is bad, and still know it after living "
+                    "somewhere else? This time the answer is yes, with a price.",
+         # source: Mind Lab portable/studies/quiet_wires/exam_rules_out.txt and exam_harm_out.txt (96 new Bobs, 5056..5151),
+         # design/portable_brain/worm_exam_secret_worlds.md (72 new Bobs, 5152..5223); blind second counts for all six rules
+         "body": f"""
+<p>A few days ago I took away Bob\u2019s eyes and gave him a nose. <a href="without-eyes.html">The answer was too close to
+call</a>. So I changed his brain, wrote a harder exam, and tried again with new Bobs.</p>
+
+<h2>The exam</h2>
+<p>Bob lives in a small dark room. There is good food and bad food, and each has its own smell. The smells are mixed, so
+good and bad feel almost alike. He has no eyes, only a nose with a left and a right side, a feeling when something stops
+him, and his hunger. Nobody tells him what any of it means.</p>
+{fig(fig_worm_exam())}
+<p>To pass, he had to do four things:</p>
+<ul class="honest">
+<li>Find food by its smell.</li>
+<li>Learn which smell is bad.</li>
+<li>Still know it after living somewhere else, with other smells.</li>
+<li>Do all of it as one Bob, in one life, with nothing changed by me on the way.</li>
+</ul>
+<p>I wrote down what counts as passing before the first new Bob was born. I also made up three worlds myself and kept
+them secret until his brain was locked.</p>
+
+<h2>What happened</h2>
+{fig(fig_worm_bars(), "96 new Bobs. 0 means guessing, 100 means he always goes to the good food first.")}
+<p>He passed all of it, my three secret worlds too. A second count from the raw files, by a separate AI that had not
+seen the first count, gave the same answer.</p>
+<p>And it was not a gift from me. Newborn Bobs only guess. Bobs whose hunger lied to them learned nothing.</p>
+
+<h2>What it does not mean</h2>
+<ul class="honest">
+<li><strong>He is not a worm.</strong> He can do what a worm does in these four things. A real worm does much more.</li>
+<li><strong>Not every Bob can do it.</strong> 75 of 96 managed everything alone. In my secret worlds it was 42 of 72.</li>
+<li><strong>It has a price.</strong> This Bob finds 36% fewer apples in Snake than my main Bob. So he is a second Bob for
+now, and the main one stays.</li>
+</ul>
+
+<h2>What comes next</h2>
+<p>I want one Bob who is good at both. I have a candidate, and he is being tested now.</p>
+<p>Then comes the question I care about most. Can a small brain like this grow into something bigger over many
+generations, inside one world, the way life on Earth did? I don\u2019t know. I am starting to build that world.</p>
+"""},
     ]
 
 
@@ -1015,7 +1026,7 @@ def page(path: str, title: str, desc: str, body: str, ld, base: str, header, foo
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Patrick+Hand&family=Alegreya+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-{extra_head}<link rel="stylesheet" href="../style.css?v=58">
+{extra_head}<link rel="stylesheet" href="../style.css?v=59">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body class="{body_class}">

@@ -9,7 +9,8 @@ BOB = f"""<p><strong>Bob forgot his home.</strong> 48 Bobs lived in two houses l
 right food 95% of the time. Then he moved, and learned the second house too: 83%. Back home he was right only <strong>35%</strong> of the
 time. That is worse than guessing, which gives 50%: he now followed the second house's rule at home. Bobs who never moved were still right 97% of the
 time.</p>
-<p class="small">This is a first look, in two small houses. <a href="{RECORD}">The full record</a></p>"""
+<p class="small">This is a first look, in two small houses, with an earlier Bob. <a href="{RECORD}">The full record</a>. A changed Bob later kept
+most of what he knew in <a href="notes/worm-exam.html">his worm exam</a>.</p>"""
 
 STYLE = """<style>
 .game { --c0: #e8b04b; --c1: #6fb7c9; --c2: #e07a5f; --c3: #a5c882; --night: #2c2622; margin: 26px 0 8px; }

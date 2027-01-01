@@ -25,7 +25,7 @@ ORCID = "https://orcid.org/0009-0005-9088-1546"
 ABOUT_CHANGED = "2026-12-29T11:36:00-05:00"  # when the text of the About page last changed; Google wants the time and time zone too, a bare date is "invalid"
 NAME = "Artificial Civilization Laboratory (ACL)"
 AUTHOR = "Abdurashid Khudoyberdiev"
-# The same name in the spellings people use (the creator's passport, emails and introductions differ)
+# The same name in the spellings people use (spellings differ)
 AUTHOR_ALT = ["Abdurashid Khudayberdiyev", "Abdurashid Khudoyberdiyev", "Abdurashid Khudayberdiev",
               "Abdurashid Xudoyberdiyev"]
 MINDLAB = "https://github.com/abu4evere/mindlab-brain"
@@ -39,7 +39,7 @@ OLD_PAGES = ["book.html", "method.html", "faq.html",
 TITLE = "Artificial Civilization Laboratory (ACL)"
 DESCRIPTION = ("The Artificial Civilization Laboratory (ACL) is an artificial civilization simulation that tests whether "
                "civilization and intelligence can emerge from nature alone. An independent research project: open code "
-               "and records, preregistered experiments, and a book.")
+               "and records, experiments with plans frozen before the data, and a book.")
 
 LD = [{"@context": "https://schema.org", "@type": "ResearchProject", "name": "Artificial Civilization Laboratory",
        "alternateName": ["ACL", "Artificial Civilization Lab"], "url": BASE + "acl.html", "description": DESCRIPTION,
@@ -128,7 +128,7 @@ def shell(path, title, desc, body, ld, body_class, og_type="website", extra_head
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Patrick+Hand&family=Alegreya+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=58">
+<link rel="stylesheet" href="style.css?v=59">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body class="{body_class}">
@@ -199,7 +199,7 @@ WATCH = """<div class="watch" data-land="atlas/window.json">
 <button class="watch-stop" type="button" hidden>Pause</button>
 <div class="watch-row"><p>A recording of some Bobs looking for food. Orange fruit feeds them, purple makes them hungrier. Nobody told them.</p><a class="watch-go" href="atlas.html?night">Watch Bob</a></div>
 </div>
-<script src="watch.js?v=1" defer></script>"""
+<script src="watch.js?v=2" defer></script>"""
 
 # One real family's brain, moving (31 Dec 2026, the creator: "put that picture into website ... build and add some animations"); family.js draws it.
 RECORDS = "https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/"
@@ -211,12 +211,13 @@ FAMILY = """<figure class="fig family" data-family="family.json" hidden>
 <div class="fam-plot"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="81" step="1" value="0" aria-label="Generation"></div>
 <figcaption>Each dot is a brain cell, orange when it is new. Each mark on the ring is 100 moments he can keep. The blue line is
 the size of the whole brain, cells and memory together; the thin lines are families in 13 other lands. Drag to go back and forth.</figcaption></figure>
-<script src="family.js?v=1" defer></script>"""
+<script src="family.js?v=2" defer></script>"""
 
 HOME_BODY = f"""{site_header("", "home")}
 <main class="me">
 <div class="me-grid">
 <div class="me-main intro">
+<h1 class="only-read">Abdurashid Khudoyberdiev, independent researcher</h1>
 <p class="hi">Hi,</p>
 <p>My name is <a href="about.html">{AUTHOR}</a>. I'm a student and an independent researcher in
 New York. I've been working on this since September 2026.</p>
@@ -252,9 +253,9 @@ what each move brings. The first ones did not use it at all. After about 40 gene
 Bobs who trust it. I built the part, the land did the choosing. Bigger brains were a different story: they grew where growing
 was free, but I could not see that they lived better.</li>
 <li><strong>Something bad now, something good later.</strong> I made a land with cold water. Going in makes Bob hungrier at once, and
-a meal comes after it. When the meal comes right away, he goes in. When it comes 5 or 20 steps later, I could not show that he
-does, even though it would be worth it. This is an early look. So my question right now is: how does a mind learn to look
-further ahead?</li>
+a meal comes after it. When the meal came right away, he went in. I asked again with new Bobs, and for him I could not show it a second
+time. When it comes 5 or 20 steps later, I could not show it in either look, even though it would be worth it. These are early
+looks. So my question is still: how does a mind learn to look further ahead?</li>
 </ul>
 <p class="updated">Updated {nice(NOW_DATE)}</p>
 </section>
@@ -380,7 +381,7 @@ def article(path, title, description, body, ld, active="", robots=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Alegreya+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=58">
+<link rel="stylesheet" href="style.css?v=59">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body class="reading">
@@ -459,9 +460,10 @@ minds were. So in November 2026 I froze the world and started building a mind fr
 
 <h2>What Bob is</h2>
 <p>Bob is a very small neural network, about ten thousand numbers, nothing like a large AI model, and <strong>no language
-model inside</strong>. Nobody tells him what anything means. Only two things are built in: his body's feelings (like
-hunger), and a pull toward things he is still getting better at, a kind of curiosity based on Pierre-Yves Oudeyer's
-idea of learning progress. Everything else he has to learn by living.</p>
+model inside</strong>. Nobody tells him what anything means. Only two things push him: his body's feelings (today that is
+only hunger), and a pull toward things he is still getting better at or has not tried for a long time, a kind of curiosity based on
+Pierre-Yves Oudeyer's idea of learning progress. How he learns, remembers and looks a few steps ahead is built in too. What anything means is
+not. That he has to find out by living.</p>
 <p>His brain is <strong>portable</strong>: one shared core of 6,777 numbers that can move from body to body, with a
 small extra part for each new body. So far he has lived as a button presser, as a snake, and as a snake in 3D. The goal
 is a brain that keeps learning in any world, with any body, and then goes back to ACL.</p>
@@ -512,6 +514,12 @@ down. In a test with 120 new Bobs and 24 new lands, planned before the first one
 life in Snake against 5.6 for my main Bob, was less hungry in Button World (4.9 of 100 against 11.2), and had 233 children for
 every 100 Bobs against 60. When I mixed up his reliefs, all of it was gone. Random presses still do better in Button World (4.0)
 (<a href="https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/life_lines_v2.md">the test</a>). My main Bob has not changed.</li>
+<li><strong>Tell neighbors apart by smell (the copy, an early look).</strong> I put him between two other bodies. One always took the
+food, the other always left it. Nobody told him which was which. After a while he went to the side of the one who leaves it, and when they
+swapped roles, he learned it again the other way round. He did not learn to stay away from the one who takes
+(<a href="https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/who_is_who_v1.md">the record</a>).</li>
+<li><strong>Come to a call (the copy, an early look).</strong> A sound means nothing to him until something good follows it. About half of
+24 Bobs learned to come when another body calls (<a href="https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/voice_v1.md">the record</a>).</li>
 <li><strong>Learn Snake from nothing.</strong> Random moves get about 0.3 apples per life. Bob got 0.85 at first, and
 <span class="num">7.83</span> after I fixed a bug that made crashing look better than staying alive (<a
 href="notes/death-loophole.html">the story</a>).</li>
@@ -536,6 +544,8 @@ favorite place and goes round in small circles (<a href="{MINDLAB}/blob/master/d
 record</a>).</li>
 <li><strong>Use another Bob.</strong> Some fruits are too hard for one body. Two Bobs do open them together sometimes, but
 nothing shows that they learned it (<a href="{MINDLAB}/blob/master/design/portable_brain/new_acl_v1.md">the record</a>).</li>
+<li><strong>Call for help himself.</strong> I gave the copy one more move, a sound, and a fruit that takes two to open. He comes when
+others call, but I could not show that he learned to call (<a href="https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/voice_v1.md">the record</a>).</li>
 <li><strong>Keep all he learned.</strong> After his first trip to another world my main Bob has about half of his Snake skill
 left. He gets it back quickly, but he does lose it.</li>
 <li><strong>Survive in Crafter.</strong> In this small Minecraft-like game every Bob lives only a little longer than random moves.
@@ -545,9 +555,11 @@ test.)</li>
 Snake. What carried over was a general warm start, not Snake skill.</li>
 <li><strong>Tell situations apart by himself.</strong> His curiosity still lumps "lamp on" and "lamp off" together. A
 fix (version 1.2) was tested in December and did not work yet.</li>
-<li><strong>Look far ahead.</strong> He steps into cold water, which makes him hungrier, when a meal comes right after it. When the
-meal comes 5 or 20 steps later, I could not show that he does, even though it would be worth it. (An early look, not a full test:
-<a href="https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/hungry_ground_v1.md">the record</a>.)</li>
+<li><strong>Look far ahead.</strong> Cold water makes him hungrier at once, and a meal comes after it. When the meal came right away, he
+went in the first time I looked, but with new Bobs I could not show it again. When it comes 5 or 20 steps later, I could not show
+it in either look, even though it would be worth it. Copies who look further ahead did not clearly do better. (Early looks, not full tests:
+<a href="https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/hungry_ground_v1.md">the first</a>, <a
+href="https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/look_further_v1.md">the second</a>.)</li>
 <li><strong>Choose goals of his own.</strong> Nothing I have seen shows it yet.</li>
 </ul>
 
@@ -568,7 +580,7 @@ were scrambled. The records stay public, with the audit beside them.</p>
 <li>Failures stay in the record. Most studies answer "no", and corrections are added openly, never rewritten.</li>
 </ul>
 <p>Across ACL, Mind Lab and Cradle (a sister project: can a learning child grow up among AI people?) there are now more
-than 250 pre-registered studies.</p>
+than 250 plans that were frozen before the runs.</p>
 
 <aside class="callout next">
 <h2>Next</h2>
@@ -576,8 +588,8 @@ than 250 pre-registered studies.</p>
 did not use it at all. After about 40 generations, all 15 lands that lived on were full of Bobs who trust it
 (<a href="https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/fifth_number_v1.md">the record</a>). I built the part and opened the door. The land did the choosing. It was
 one step, not endless growth.</p>
-<p>Now I'm looking for a way he can look further ahead. After that, I want to know if he can tell others apart, and give
-him a voice with no meaning written in it. One day, a real robot body.</p>
+<p>Now, in a practice land, children inherit how much they remember and how far back a lesson reaches, and I watch what birth and
+death choose. It is still running. One day, a real robot body.</p>
 </aside>
 
 <p class="links"><a href="notes/">Notes from the lab</a> · <a href="{MINDLAB}">Mind Lab code and every study record</a>

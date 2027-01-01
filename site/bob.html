@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Alegreya+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=58">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Bob: building a mind one part at a time", "description": "Bob is a tiny neural network brain that learns only from its own life: no language model, no answers written in. What it can do, what it cannot do yet, and how each step is tested.", "url": "https://khudoyberdiev.com/bob.html", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Abdurashid Khudoyberdiev", "alternateName": ["Abdurashid Khudayberdiyev", "Abdurashid Khudoyberdiyev", "Abdurashid Khudayberdiev", "Abdurashid Xudoyberdiyev"], "url": "https://khudoyberdiev.com/about.html"}, "about": ["artificial intelligence", "neural networks", "cognitive architecture", "artificial life"]}]</script>
+<link rel="stylesheet" href="style.css?v=59">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Bob: building a mind one part at a time", "description": "Bob is a tiny neural network brain that learns only from its own life: no language model, no answers written in. What it can do, what it cannot do yet, and how each step is tested.", "url": "https://khudoyberdiev.com/bob.html", "dateModified": "2027-01-01", "author": {"@type": "Person", "name": "Abdurashid Khudoyberdiev", "alternateName": ["Abdurashid Khudayberdiyev", "Abdurashid Khudoyberdiyev", "Abdurashid Khudayberdiev", "Abdurashid Xudoyberdiyev"], "url": "https://khudoyberdiev.com/about.html"}, "about": ["artificial intelligence", "neural networks", "cognitive architecture", "artificial life"]}]</script>
 </head>
 <body class="reading">
 <header class="site-head"><div class="wrap"><a class="brand" href="./"><span class="brand-mark">Abdurashid Khudoyberdiev</span></a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button><nav class="site-nav" id="site-nav" aria-label="Site"><a href="./">Home</a><a href="notes/">Notes</a><a href="thoughts.html">Thoughts</a><a href="projects.html" aria-current="page">Projects</a><a href="atlas.html">Watch Bob</a><a href="about.html">About</a><a href="https://github.com/abu4evere">GitHub &#8599;</a></nav></div><script>(function(h){var b=h.querySelector(".menu-btn");b.hidden=false;h.classList.add("folds");b.onclick=function(){b.setAttribute("aria-expanded",h.classList.toggle("open"))};h.onkeydown=function(e){if(e.key==="Escape"&&h.classList.contains("open")){b.click();b.focus()}}})(document.currentScript.parentNode)</script></header>
@@ -34,9 +34,10 @@ minds were. So in November 2026 I froze the world and started building a mind fr
 
 <h2>What Bob is</h2>
 <p>Bob is a very small neural network, about ten thousand numbers, nothing like a large AI model, and <strong>no language
-model inside</strong>. Nobody tells him what anything means. Only two things are built in: his body's feelings (like
-hunger), and a pull toward things he is still getting better at, a kind of curiosity based on Pierre-Yves Oudeyer's
-idea of learning progress. Everything else he has to learn by living.</p>
+model inside</strong>. Nobody tells him what anything means. Only two things push him: his body's feelings (today that is
+only hunger), and a pull toward things he is still getting better at or has not tried for a long time, a kind of curiosity based on
+Pierre-Yves Oudeyer's idea of learning progress. How he learns, remembers and looks a few steps ahead is built in too. What anything means is
+not. That he has to find out by living.</p>
 <p>His brain is <strong>portable</strong>: one shared core of 6,777 numbers that can move from body to body, with a
 small extra part for each new body. So far he has lived as a button presser, as a snake, and as a snake in 3D. The goal
 is a brain that keeps learning in any world, with any body, and then goes back to ACL.</p>
@@ -74,7 +75,7 @@ small random changes, but not what the parent learned. This is one real family, 
 <div class="fam-plot"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="81" step="1" value="0" aria-label="Generation"></div>
 <figcaption>Each dot is a brain cell, orange when it is new. Each mark on the ring is 100 moments he can keep. The blue line is
 the size of the whole brain, cells and memory together; the thin lines are families in 13 other lands. Drag to go back and forth.</figcaption></figure>
-<script src="family.js?v=1" defer></script>
+<script src="family.js?v=2" defer></script>
 <p>Nobody told the brains to grow. In this land a bigger brain cost nothing, and in all 14 lands that lived on, brains ended bigger than the
 first parent's: about 2.6 times in the middle, more than luck alone makes them. Where a bigger brain cost a lot of food, they shrank. But
 bigger was not better yet: I could not see that the bigger ones lived better (<a href="https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/long_look_v1.md">the record</a>). This
@@ -95,6 +96,12 @@ down. In a test with 120 new Bobs and 24 new lands, planned before the first one
 life in Snake against 5.6 for my main Bob, was less hungry in Button World (4.9 of 100 against 11.2), and had 233 children for
 every 100 Bobs against 60. When I mixed up his reliefs, all of it was gone. Random presses still do better in Button World (4.0)
 (<a href="https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/life_lines_v2.md">the test</a>). My main Bob has not changed.</li>
+<li><strong>Tell neighbors apart by smell (the copy, an early look).</strong> I put him between two other bodies. One always took the
+food, the other always left it. Nobody told him which was which. After a while he went to the side of the one who leaves it, and when they
+swapped roles, he learned it again the other way round. He did not learn to stay away from the one who takes
+(<a href="https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/who_is_who_v1.md">the record</a>).</li>
+<li><strong>Come to a call (the copy, an early look).</strong> A sound means nothing to him until something good follows it. About half of
+24 Bobs learned to come when another body calls (<a href="https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/voice_v1.md">the record</a>).</li>
 <li><strong>Learn Snake from nothing.</strong> Random moves get about 0.3 apples per life. Bob got 0.85 at first, and
 <span class="num">7.83</span> after I fixed a bug that made crashing look better than staying alive (<a
 href="notes/death-loophole.html">the story</a>).</li>
@@ -119,6 +126,8 @@ favorite place and goes round in small circles (<a href="https://github.com/abu4
 record</a>).</li>
 <li><strong>Use another Bob.</strong> Some fruits are too hard for one body. Two Bobs do open them together sometimes, but
 nothing shows that they learned it (<a href="https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/new_acl_v1.md">the record</a>).</li>
+<li><strong>Call for help himself.</strong> I gave the copy one more move, a sound, and a fruit that takes two to open. He comes when
+others call, but I could not show that he learned to call (<a href="https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/voice_v1.md">the record</a>).</li>
 <li><strong>Keep all he learned.</strong> After his first trip to another world my main Bob has about half of his Snake skill
 left. He gets it back quickly, but he does lose it.</li>
 <li><strong>Survive in Crafter.</strong> In this small Minecraft-like game every Bob lives only a little longer than random moves.
@@ -128,9 +137,11 @@ test.)</li>
 Snake. What carried over was a general warm start, not Snake skill.</li>
 <li><strong>Tell situations apart by himself.</strong> His curiosity still lumps "lamp on" and "lamp off" together. A
 fix (version 1.2) was tested in December and did not work yet.</li>
-<li><strong>Look far ahead.</strong> He steps into cold water, which makes him hungrier, when a meal comes right after it. When the
-meal comes 5 or 20 steps later, I could not show that he does, even though it would be worth it. (An early look, not a full test:
-<a href="https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/hungry_ground_v1.md">the record</a>.)</li>
+<li><strong>Look far ahead.</strong> Cold water makes him hungrier at once, and a meal comes after it. When the meal came right away, he
+went in the first time I looked, but with new Bobs I could not show it again. When it comes 5 or 20 steps later, I could not show
+it in either look, even though it would be worth it. Copies who look further ahead did not clearly do better. (Early looks, not full tests:
+<a href="https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/hungry_ground_v1.md">the first</a>, <a
+href="https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/look_further_v1.md">the second</a>.)</li>
 <li><strong>Choose goals of his own.</strong> Nothing I have seen shows it yet.</li>
 </ul>
 
@@ -151,7 +162,7 @@ were scrambled. The records stay public, with the audit beside them.</p>
 <li>Failures stay in the record. Most studies answer "no", and corrections are added openly, never rewritten.</li>
 </ul>
 <p>Across ACL, Mind Lab and Cradle (a sister project: can a learning child grow up among AI people?) there are now more
-than 250 pre-registered studies.</p>
+than 250 plans that were frozen before the runs.</p>
 
 <aside class="callout next">
 <h2>Next</h2>
@@ -159,8 +170,8 @@ than 250 pre-registered studies.</p>
 did not use it at all. After about 40 generations, all 15 lands that lived on were full of Bobs who trust it
 (<a href="https://github.com/abu4evere/mindlab-brain/blob/master/design/portable_brain/fifth_number_v1.md">the record</a>). I built the part and opened the door. The land did the choosing. It was
 one step, not endless growth.</p>
-<p>Now I'm looking for a way he can look further ahead. After that, I want to know if he can tell others apart, and give
-him a voice with no meaning written in it. One day, a real robot body.</p>
+<p>Now, in a practice land, children inherit how much they remember and how far back a lesson reaches, and I watch what birth and
+death choose. It is still running. One day, a real robot body.</p>
 </aside>
 
 <p class="links"><a href="notes/">Notes from the lab</a> · <a href="https://github.com/abu4evere/mindlab-brain">Mind Lab code and every study record</a>
@@ -179,7 +190,7 @@ Artificial Civilization Laboratory and Bob.</p><p class="f-motto">Nature is prog
 <li><a href="https://github.com/abu4evere/cradle">Cradle</a></li><li><a href="https://www.amazon.com/dp/B0HNVKRLFL">The book</a></li></ul></div>
 <div><h4>Code</h4><ul><li><a href="https://github.com/abu4evere">GitHub</a></li><li><a href="https://github.com/abu4evere/artificial-civilization-laboratory">ACL records</a></li>
 <li><a href="https://github.com/abu4evere/mindlab-brain">Mind Lab records</a></li></ul></div>
-<p class="f-small">&copy; 2026 Abdurashid Khudoyberdiev &middot; updated 2026-12-31</p>
+<p class="f-small">&copy; 2026 Abdurashid Khudoyberdiev &middot; updated 2027-01-01</p>
 </div></footer>
 <script data-goatcounter="https://khudoyberdiev.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

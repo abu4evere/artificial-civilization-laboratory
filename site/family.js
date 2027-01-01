@@ -1,4 +1,4 @@
-// One family's brain over 81 generations, moving (31 Dec 2026, the creator: "build and add some animations in web"). family.json holds the kept lives
+// One family's brain over 81 generations, moving (31 Dec 2026). family.json holds the kept lives
 // of one land, written by Mind Lab's portable/studies/growing/family_picture.py: how many cells and moments each brain has, and its size against the first
 // parent's; of the other 13 lands one family each, size only. Nothing is computed here but the drawing. Without the numbers the words on the page stay.
 (() => {

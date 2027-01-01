@@ -96,7 +96,7 @@ body.reading { background: var(--parchment); }
 }
 
 /* --------------------------------------------------------------------------
-   Colour for emphasis on reading pages (12 Dec 2026, the creator: "use different colors to focus more"):
+   Colour for emphasis on reading pages (12 Dec 2026):
    green = what Bob can do, rust = not yet, slate blue = next; a highlighted card for the newest result.
    -------------------------------------------------------------------------- */
 :root {
@@ -166,7 +166,7 @@ body.reading { background: var(--parchment); }
 }
 
 /* --------------------------------------------------------------------------
-   Site chrome (22 Dec 2026, the creator: "more like a research website"): the menu bar and footer on every page
+   Site chrome (22 Dec 2026): the menu bar and footer on every page
    -------------------------------------------------------------------------- */
 .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
 .site-head { position: sticky; top: 0; z-index: 10; background: rgba(242, 234, 219, 0.95);
@@ -334,8 +334,8 @@ body.home { background: var(--ivory); }
 }
 
 /* --------------------------------------------------------------------------
-   The personal site (22 Dec 2026, the creator: "more like this portfolio website", after danielmiessler.com):
-   the name in the menu bar, a hello in the creator's voice, link buttons down the side, a projects page
+   The personal site (22 Dec 2026):
+   the name in the menu bar, a hello, link buttons down the side, a projects page
    -------------------------------------------------------------------------- */
 .site-head .brand-mark { font-size: 17px; letter-spacing: 0.12em; }
 .site-foot .brand-mark { font-size: 16px; letter-spacing: 0.12em; }
@@ -444,7 +444,7 @@ body.me-page { background: var(--ivory); }
 @media (max-width: 760px) { .site-foot .wrap { grid-template-columns: 1fr 1fr; } .site-foot .f-brand { grid-column: 1 / -1; } }
 
 /* --------------------------------------------------------------------------
-   Link lettering after danielmiessler.com (22 Dec 2026, the creator: "use exactly this bold text style"): links in
+   Link lettering after danielmiessler.com (22 Dec 2026): links in
    running text in bold small capitals of a humanist sans with a thick dark underline; the side buttons and the menu
    in the same letters, spaced out. Miessler's own face is commercial; Alegreya Sans SC (free) is the closest match.
    -------------------------------------------------------------------------- */
@@ -472,8 +472,7 @@ body.me-page { background: var(--ivory); }
 }
 
 /* --------------------------------------------------------------------------
-   Bigger sentences (22 Dec 2026, the creator: "just the text sentences i meant bigger ... keep other things remain same
-   as old one"): only running text. The menu, buttons, headings, labels, dates and column widths keep their sizes.
+   Bigger sentences (22 Dec 2026): only running text. The menu, buttons, headings, labels, dates and column widths keep their sizes.
    -------------------------------------------------------------------------- */
 .intro { font-size: 26.5px; }
 .intro .hi { font-size: 29px; }
@@ -495,7 +494,7 @@ body.me-page { background: var(--ivory); }
 }
 
 /* --------------------------------------------------------------------------
-   One size smaller (22 Dec 2026, the creator: "make other things more little like -1 size"): everything that is not a
+   One size smaller (22 Dec 2026): everything that is not a
    sentence. Small text 1px down, big headings about 5%. Labels already at 11px stay: below that they are hard to read.
    -------------------------------------------------------------------------- */
 .site-head .brand-mark { font-size: 16px; }
@@ -536,8 +535,7 @@ body.me-page { background: var(--ivory); }
 }
 
 /* --------------------------------------------------------------------------
-   Like a page of a book (23 Dec 2026, the creator: "Source Serif 4 at 20px, line-height 1.5, a 620px text column, and more
-   subtle links ... an elegant book rather than a large presentation"). Replaces the bigger sentences and the bold link
+   Like a page of a book (23 Dec 2026). Replaces the bigger sentences and the bold link
    lettering in running text. The cream paper, the Cinzel labels, the side buttons and the menu stay.
    -------------------------------------------------------------------------- */
 body { font-size: 18px; line-height: 1.5; }
@@ -619,7 +617,7 @@ body { font-size: 18px; line-height: 1.5; }
 .sheet ul.after li:first-child { border-top: 0; }
 
 /* --------------------------------------------------------------------------
-   One menu button on phones, the big question, three main buttons (26 Dec 2026, after the three advisers, chosen by the creator)
+   One menu button on phones, the big question, three main buttons (26 Dec 2026, after the three advisers)
    -------------------------------------------------------------------------- */
 .menu-btn, .menu-btn[hidden] { display: none; }
 .intro .ask { margin: 28px 0 30px; }
@@ -731,3 +729,6 @@ body { font-size: 18px; line-height: 1.5; }
   .fam-plot canvas { height: 290px; }
 }
 @media print { .fam-say button { display: none; } }
+
+/* read aloud and found by search engines, not drawn */
+.only-read { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
